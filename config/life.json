@@ -1,0 +1,37 @@
+{
+  "enabled": true,
+  "showOnAcademicHome": true,
+  "homePreviewCount": 4,
+  "title": "Life & Field Notes",
+  "titleZh": "生活与随记",
+  "subtitle": "Everyday moments beyond research — photography, travel, and field notes.",
+  "subtitleZh": "科研与学习之外的日常——光影、行旅与随记。",
+  "categories": [
+    {
+      "id": "all",
+      "label": "All",
+      "labelZh": "全部"
+    },
+    {
+      "id": "photography",
+      "label": "Photography",
+      "labelZh": "光影"
+    },
+    {
+      "id": "travel",
+      "label": "Travel",
+      "labelZh": "行旅"
+    },
+    {
+      "id": "daily",
+      "label": "Daily",
+      "labelZh": "日常"
+    },
+    {
+      "id": "notes",
+      "label": "Notes",
+      "labelZh": "随记"
+    }
+  ],
+  "posts": []
+}

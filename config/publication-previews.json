@@ -1,0 +1,89 @@
+{
+  "solver-2026": {
+    "template": "comparison",
+    "abstractExpanded": false,
+    "blendFigureBackground": false,
+    "name": "SOLVER",
+    "category": "EMBODIED AI · VISION-LANGUAGE-ACTION RECURSIVE SELF-IMPROVEMENT",
+    "labels": {
+      "idea": "Collapse Diagnosis & Core Insight",
+      "method": "Three-Stage Scale-Free Architecture",
+      "results": "Paired CRN Evaluation (1.0× Inference)",
+      "abstract": "Original abstract",
+      "reference": "Best RSI Baseline"
+    },
+    "takeaway": "Why do generalist VLA models collapse under binary-outcome self-training—and how can a single 1.0× Action-Expert LoRA keep improving monotonically without forgetting?",
+    "intro": "Directly applying outcome-broadcast RL or positive self-training to Vision-Language-Action (VLA) policies triggers two coupled failures: binary episode outcomes erode valid shared prefixes after post-divergence mistakes, while self-collected wins skew toward easy tasks and bend mastered Flow-ODE velocity fields inside one shared Action Expert. SOLVER resolves both purely from self-collected binary-outcome rollouts without VLM judges, human interventions, or test-time overhead.",
+    "highlight": "+12.08 pp",
+    "highlightLabel": "4-Gen Monotonic LIBERO-10 Gain",
+    "highlightContext": "Reaches 73.33% ± 3.82% on Target-4 (p = 0.00034) and 88.00% on the Full 10-Task Gen-4 Audit (5.17% M6 forgetting) at 1.0× base inference latency.",
+    "headline": "Three scale-free operators consolidated into one standalone Action-Expert LoRA",
+    "figure": "assets/publications/solver-architecture.png",
+    "figureCaption": "Figure 2 · Closed-loop SOLVER architecture uniting Stage-1 trajectory splitting & proprioceptive gripper guard, Stage-2 Flow-ODE velocity anchoring, and Stage-3 multi-anchor polar-cone dual-QP consolidation.",
+    "steps": [
+      {
+        "title": "Trajectory-Divergence Splitting & Gripper Causal Guard",
+        "text": "Protects completed closed-gripper subgoals on multi-stage successes and localizes post-divergence failure cliffs in standardized proprioceptive coordinates across 7-, 12-, and 14-DoF embodiments without external VLM judges."
+      },
+      {
+        "title": "Empirical-Bayes Partition & Flow-ODE Velocity Anchoring",
+        "text": "Partitions Core Anchors from Frontiers using observed rollout success counts, applies an automatic base-competence gate (p̄₀ ≤ 50%), and bounds integrated H-step action-chunk drift under a Flow-ODE Grönwall bound."
+      },
+      {
+        "title": "Multi-Anchor Polar-Cone Dual-QP Consolidation",
+        "text": "Projects frontier updates onto the polar cone of all M Core-Anchor velocity-drift gradients (< 0.1 ms/step) with an inward Lyapunov restoring barrier, deploying as one FP32 Action-Expert LoRA at 1.0× inference."
+      }
+    ],
+    "method": "Evaluated across GR00T-N1.5-3B (3.0B), π0.5 / π0.5-RT (3.3B), and compact SmolVLA (450M) spanning 7-DoF Franka (LIBERO-10 / LIBERO-90 / LIBERO-PRO), 12-DoF mobile manipulation (RoboCasa365), and 14-DoF bimanual manipulation (RoboTwin 2.0).",
+    "resultTitle": "Cross-scale & cross-embodiment manipulation benchmarks",
+    "resultNote": "Normalized task success rates (0–1 scale, where 0.880 = 88.00%) comparing SOLVER against the strongest prior RSI baseline on each suite under paired SHA-256 Common-Random-Numbers seeds at 1.0× inference.",
+    "metricTitle": "Success Rate · scale 0–1",
+    "rows": [
+      {
+        "label": "Full 10-Task Audit Gen 4 (GR00T-3B)",
+        "referenceLabel": "SimpleVLA-RL (77.00% vs. 88.00%)",
+        "reference": "0.770",
+        "value": "0.880"
+      },
+      {
+        "label": "4-Gen Target-4 LIBERO-10 (GR00T-3B)",
+        "referenceLabel": "SimpleVLA-RL (63.75% vs. 73.33%)",
+        "reference": "0.638",
+        "value": "0.733"
+      },
+      {
+        "label": "3-Task LIBERO 3-Seed (π0.5, 3.3B)",
+        "referenceLabel": "ConSFT (56.25% vs. 63.75%)",
+        "reference": "0.563",
+        "value": "0.638"
+      },
+      {
+        "label": "10-Task Generalist LIBERO (π0.5, 3-Seed)",
+        "referenceLabel": "SimpleVLA-RL (43.79% vs. 46.21%)",
+        "reference": "0.438",
+        "value": "0.462"
+      },
+      {
+        "label": "24-Task Zero-Shot LIBERO-PRO (π0.5)",
+        "referenceLabel": "ReST (42.36% vs. 45.83%, 98.31% Ret.)",
+        "reference": "0.424",
+        "value": "0.458"
+      },
+      {
+        "label": "14-DoF Bimanual RoboTwin 2.0 (π0.5-RT)",
+        "referenceLabel": "SimpleVLA-RL (38.57% vs. 40.00% S1)",
+        "reference": "0.386",
+        "value": "0.400"
+      },
+      {
+        "label": "12-DoF Unseen RoboCasa365 (SmolVLA 450M)",
+        "referenceLabel": "ReST+PCGrad (15.00% vs. 19.72%)",
+        "reference": "0.150",
+        "value": "0.197"
+      }
+    ],
+    "footnote": "All 7 evaluation suites use paired SHA-256 CRN seeds at 1.0× base inference latency without test-time search or VLM verifiers. Values shown as normalized success rates (1.00 = 100%).",
+    "source": "https://arxiv.org/abs/2612.46774",
+    "sourceLabel": "View paper on arXiv (2612.46774)"
+  }
+}

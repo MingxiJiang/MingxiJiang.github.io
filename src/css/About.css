@@ -1,0 +1,139 @@
+/* ======== Hero Stage Editorial Thesis Module ======== */
+.about-thesis-block {
+  margin: 0;
+  padding: 0;
+}
+
+.about-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.about-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.84rem;
+  border-radius: 980px;
+  border: 0;
+  background: rgba(52, 199, 89, 0.13);
+  color: #1c7c35;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:root[data-theme="dark"] .about-status-pill {
+  background: rgba(48, 209, 88, 0.18);
+  color: #6ce88d;
+}
+
+.about-status-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #34c759;
+  flex: 0 0 auto;
+}
+
+.about-headline {
+  margin: 0 0 1.3rem;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.85vw, 2.48rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--page-text);
+  text-wrap: balance;
+}
+
+.about-headline em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--theme-color);
+}
+
+.about-headline strong {
+  font-weight: 700;
+  color: var(--page-text);
+}
+
+:root[data-lang="zh"] .about-headline {
+  font-size: clamp(1.66rem, 2.5vw, 2.24rem);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.018em;
+}
+
+.intro-text {
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--page-secondary);
+  max-width: 60ch;
+}
+
+.intro-text p {
+  margin: 0 0 0.9rem;
+}
+
+.intro-text p:last-child {
+  margin-bottom: 0;
+}
+
+.intro-text strong {
+  color: var(--page-text);
+  font-weight: 600;
+}
+
+.intro-text a {
+  color: var(--theme-text-color);
+}
+
+.intro-text a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.45rem;
+}
+
+.pillar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.44rem 0.92rem;
+  border-radius: 980px;
+  border: 0;
+  background: var(--card-on-stone);
+  color: var(--page-text);
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  font-weight: 560;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.045);
+}
+
+.pillar-chip:hover {
+  background: var(--theme-color-surface);
+  color: var(--theme-text-color);
+}
+
+.pillar-chip-icon {
+  width: 0.84rem;
+  height: 0.84rem;
+  flex: 0 0 auto;
+  color: var(--theme-text-color);
+  stroke-width: 1.9;
+}

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460" role="img" aria-label="Editorial scholar portrait placeholder for M. J.">
+  <title>Editorial Scholar Portrait Placeholder — M. J.</title>
+  <defs>
+    <clipPath id="portrait-viewport-clip">
+      <rect x="28" y="28" width="344" height="362" rx="2"/>
+    </clipPath>
+    <clipPath id="arch-interior-clip">
+      <path d="M102 390 V215 A98 98 0 0 1 298 215 V390 Z"/>
+    </clipPath>
+    <clipPath id="head-right-half-clip">
+      <rect x="200" y="128" width="60" height="110"/>
+    </clipPath>
+    <clipPath id="shoulders-right-half-clip">
+      <rect x="200" y="250" width="130" height="145"/>
+    </clipPath>
+  </defs>
+
+  <!-- Explicit warm archival paper mat background (Dark-Mode safe) -->
+  <rect width="100%" height="100%" fill="#F5F6FA"/>
+
+  <!-- Outer museum-plate hairline border -->
+  <rect x="16" y="16" width="368" height="428" rx="3" fill="none" stroke="#D6D3C9" stroke-width="1"/>
+
+  <!-- Corner archival registration ticks -->
+  <g stroke="#94A3B8" stroke-width="0.9" fill="none" opacity="0.65">
+    <path d="M10 16 H14 M16 10 V14"/>
+    <path d="M386 16 H390 M384 10 V14"/>
+    <path d="M10 444 H14 M16 446 V450"/>
+    <path d="M386 444 H390 M384 446 V450"/>
+  </g>
+
+  <!-- Inner artwork plate -->
+  <g clip-path="url(#portrait-viewport-clip)">
+    <!-- Soft paper recess backdrop -->
+    <rect x="28" y="28" width="344" height="362" fill="#F2EFE7"/>
+
+    <!-- Subtle architectural drafting grid -->
+    <g stroke="#E5E3DC" stroke-width="0.75">
+      <line x1="85" y1="28" x2="85" y2="390"/>
+      <line x1="142" y1="28" x2="142" y2="390"/>
+      <line x1="200" y1="28" x2="200" y2="390"/>
+      <line x1="258" y1="28" x2="258" y2="390"/>
+      <line x1="315" y1="28" x2="315" y2="390"/>
+      <line x1="28" y1="95" x2="372" y2="95"/>
+      <line x1="28" y1="165" x2="372" y2="165"/>
+      <line x1="28" y1="235" x2="372" y2="235"/>
+      <line x1="28" y1="305" x2="372" y2="305"/>
+    </g>
+
+    <!-- Classical campus colonnade archway (outer architectural masonry) -->
+    <path d="M74 390 V215 A126 126 0 0 1 326 215 V390 Z" fill="#EAE6DA" stroke="#CBD5E1" stroke-width="1"/>
+    <path d="M88 390 V215 A112 112 0 0 1 312 215 V390 Z" fill="#F5F3EC" stroke="#58609B" stroke-opacity="0.16" stroke-width="1"/>
+    <path d="M102 390 V215 A98 98 0 0 1 298 215 V390 Z" fill="#F5F6FA" stroke="#58609B" stroke-opacity="0.28" stroke-width="1.2"/>
+
+    <!-- Bauhaus sunlight & shadow geometric split inside arch (exact shared diagonal seam) -->
+    <g clip-path="url(#arch-interior-clip)">
+      <!-- Warm morning light shaft -->
+      <polygon points="102,115 224,115 176,390 102,390" fill="#FEF3C7" opacity="0.54"/>
+      <!-- Muted Oxford Blue architectural shadow plane -->
+      <polygon points="224,115 298,115 298,390 176,390" fill="#DBEAFE" opacity="0.44"/>
+      <!-- Subtle perspective arch floor horizon -->
+      <line x1="102" y1="322" x2="298" y2="322" stroke="#58609B" stroke-opacity="0.14" stroke-width="1"/>
+    </g>
+
+    <!-- Radial voussoir stone joint ticks along the Romanesque arch -->
+    <g stroke="#58609B" stroke-opacity="0.20" stroke-width="1">
+      <line x1="200" y1="89" x2="200" y2="117"/>
+      <line x1="137" y1="106" x2="151" y2="130"/>
+      <line x1="263" y1="106" x2="249" y2="130"/>
+      <line x1="91" y1="152" x2="115" y2="166"/>
+      <line x1="309" y1="152" x2="285" y2="166"/>
+    </g>
+
+    <!-- Architectural impost capitals & column fluting lines -->
+    <g stroke="#64748B" stroke-opacity="0.35" stroke-width="1">
+      <line x1="28" y1="215" x2="104" y2="215"/>
+      <line x1="296" y1="215" x2="372" y2="215"/>
+      <line x1="28" y1="221" x2="100" y2="221"/>
+      <line x1="300" y1="221" x2="372" y2="221"/>
+    </g>
+    <g stroke="#94A3B8" stroke-opacity="0.28" stroke-width="0.9">
+      <line x1="58" y1="221" x2="58" y2="390"/>
+      <line x1="66" y1="221" x2="66" y2="390"/>
+      <line x1="334" y1="221" x2="334" y2="390"/>
+      <line x1="342" y1="221" x2="342" y2="390"/>
+    </g>
+
+    <!-- Scholarly geometric orbital construction arc & vermilion focal point -->
+    <circle cx="200" cy="182" r="76" fill="none" stroke="#58609B" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3.5 4"/>
+    <line x1="200" y1="106" x2="260" y2="135" stroke="#7467DF" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="2.5 3"/>
+    <circle cx="256" cy="131" r="3.8" fill="#7467DF"/>
+    <circle cx="256" cy="131" r="7" fill="none" stroke="#7467DF" stroke-opacity="0.38" stroke-width="1"/>
+
+    <!-- Refined Bauhaus / Editorial Scholar Bust Silhouette -->
+    <!-- Tapered architectural neck seamlessly tucked behind head & collar -->
+    <path d="M183 220 L217 220 L221 272 L179 272 Z" fill="#475569"/>
+    <path d="M200 220 L217 220 L221 272 L200 272 Z" fill="#1E293B" opacity="0.42"/>
+
+    <!-- Tailored shoulders & academic coat (sunlit slate left + deep Oxford Blue right) -->
+    <path d="M96 390 C102 320, 128 282, 174 268 L200 264 L226 268 C272 282, 298 320, 304 390 Z" fill="#334155"/>
+    <path d="M96 390 C102 320, 128 282, 174 268 L200 264 L226 268 C272 282, 298 320, 304 390 Z" fill="#58609B" clip-path="url(#shoulders-right-half-clip)"/>
+
+    <!-- Crisp editorial shirt V-collar & subtle tailored lapels -->
+    <polygon points="178,266 200,308 222,266" fill="#F5F6FA"/>
+    <path d="M174 268 L194 316 L200 308 M226 268 L206 316 L200 308" fill="none" stroke="#F5F6FA" stroke-opacity="0.45" stroke-width="1.3"/>
+    <line x1="200" y1="308" x2="200" y2="390" stroke="#F5F6FA" stroke-opacity="0.22" stroke-width="1"/>
+
+    <!-- Geometric Head Silhouette with two-tone architectural lighting -->
+    <ellipse cx="200" cy="182" rx="40" ry="49" fill="#334155"/>
+    <ellipse cx="200" cy="182" rx="40" ry="49" fill="#58609B" clip-path="url(#head-right-half-clip)"/>
+    <!-- Delicate sunlit rim arc on left temple -->
+    <path d="M167 166 A40 49 0 0 1 196 135" fill="none" stroke="#F5F6FA" stroke-opacity="0.48" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Subtle inner viewport border -->
+    <rect x="28" y="28" width="344" height="362" fill="none" stroke="#D6D3C9" stroke-width="1"/>
+  </g>
+
+  <!-- Museum Plate Footer Caption -->
+  <line x1="28" y1="390" x2="372" y2="390" stroke="#D6D3C9" stroke-width="1"/>
+  <text x="32" y="423" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" letter-spacing="1.6" fill="#18181B">M. J.</text>
+  <circle cx="90" cy="417" r="2.8" fill="#7467DF"/>
+  <text x="368" y="421" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="9.5" letter-spacing="1.2" fill="#64748B">ARCHIVE PLATE · 01</text>
+</svg>

@@ -1,0 +1,28 @@
+[
+  {
+    "organization": "structures-autonomy-lab · Zhejiang University",
+    "logo": "assets/orgs/zju-sal.svg",
+    "period": "2026.09 — Present",
+    "location": "ZJUI Institute 1C 102",
+    "role": "M.S. Student",
+    "details": [
+      {
+        "label": "Overview:",
+        "text": "Humanoid robot whole-body control, indoor navigation, and structural crack detection."
+      }
+    ]
+  },
+  {
+    "organization": "Agricultural Robot Laboratory · Huazhong Agricultural University",
+    "logo": "assets/orgs/hzau-arl.svg",
+    "period": "2021.09 — 2026.08",
+    "location": "New Engineering Building G203",
+    "role": "Research Assistant",
+    "details": [
+      {
+        "label": "Overview:",
+        "text": "Crop phenotyping algorithm R&D and visual perception algorithms for agricultural harvesting robots."
+      }
+    ]
+  }
+]

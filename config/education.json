@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "items": [
+    {
+      "institution": "Zhejiang University",
+      "degree": "M.S. in Engineering (Expected in 2029)",
+      "field": "",
+      "period": "",
+      "location": "",
+      "description": ""
+    },
+    {
+      "institution": "Huazhong Agricultural University",
+      "degree": "B.Eng.",
+      "field": "",
+      "period": "",
+      "location": "",
+      "description": ""
+    }
+  ]
+}

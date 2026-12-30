@@ -1,0 +1,420 @@
+/* ======== Header & macOS Segmented Control ======== */
+.publications-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin: 0 0 36px;
+}
+
+.publications-header .card-title {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.pub-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 980px;
+  background: rgba(118, 118, 128, 0.12);
+}
+
+:root[data-theme="dark"] .pub-filter-bar {
+  background: rgba(118, 118, 128, 0.24);
+}
+
+.pub-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.36rem 0.9rem;
+  border: 0;
+  border-radius: 980px;
+  background: transparent;
+  color: var(--page-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 220ms var(--ease-apple), color 200ms var(--ease-apple), box-shadow 220ms var(--ease-apple);
+}
+
+.pub-filter-pill:hover {
+  color: var(--page-text);
+}
+
+.pub-filter-pill.is-active {
+  background: var(--card-on-stone);
+  color: var(--page-text);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="dark"] .pub-filter-pill.is-active {
+  background: #3a3a3c;
+  color: #f5f5f7;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.pub-filter-count {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+/* ======== Full-Stage Apple Product Feature Publication Cards ======== */
+.publications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.publication-card {
+  display: grid;
+  grid-template-columns: 376px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 34px 40px;
+  background: var(--card-on-white);
+  border: 0;
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
+  transition: transform 320ms var(--ease-apple), box-shadow 320ms var(--ease-apple);
+}
+
+:root[data-theme="dark"] .publication-card {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.publication-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ======== Keynote Figure Mount ======== */
+.publication-figure-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+}
+
+.publication-figure-frame.is-interactive {
+  cursor: pointer;
+}
+
+.publication-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  transition: transform 420ms var(--ease-apple);
+}
+
+.publication-card:hover .publication-image {
+  transform: scale(1.02);
+}
+
+.publication-figure-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.86);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-apple);
+  pointer-events: none;
+}
+
+.publication-figure-frame.is-interactive:hover .publication-figure-hint,
+.publication-figure-frame.is-interactive:focus-visible .publication-figure-hint {
+  opacity: 1;
+}
+
+/* ======== Card Content ======== */
+.publication-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.publication-venue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.venue-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 980px;
+  background: var(--card-on-stone);
+  color: var(--theme-text-color);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.venue-tag.preprint,
+.venue-tag.ccf {
+  background: var(--card-on-stone);
+  color: var(--page-secondary);
+  font-weight: 560;
+}
+
+.publication-author-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 980px;
+  background: rgba(191, 72, 0, 0.1);
+  color: var(--apple-new-badge);
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+:root[data-theme="dark"] .publication-author-tag {
+  background: rgba(255, 159, 10, 0.16);
+}
+
+.publication-author-tag.is-citation {
+  background: var(--card-on-stone);
+  color: var(--page-secondary);
+  font-weight: 560;
+}
+
+.publication-title {
+  margin: 0.72rem 0 0;
+  color: var(--page-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.85vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.publication-abstract-trigger {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 180ms var(--ease-apple);
+}
+
+.publication-abstract-trigger:hover {
+  color: var(--theme-text-color);
+}
+
+.publication-author-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.publication-authors {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.publication-authors strong {
+  color: var(--page-text);
+  font-weight: 600;
+}
+
+.publication-summary {
+  margin: 0.62rem 0 0;
+  color: var(--page-secondary);
+  font-size: 0.94rem;
+  line-height: 1.66;
+  max-width: 62ch;
+}
+
+.publication-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.78rem;
+}
+
+.tag-item-show {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--page-muted);
+  padding: 3px 10px;
+  border-radius: 980px;
+  background: var(--card-on-stone);
+}
+
+.tag-item-show.is-matched {
+  color: var(--theme-text-color);
+  background: var(--theme-color-surface);
+  font-weight: 600;
+}
+
+/* ======== Apple.com/iPhone Primary + Secondary Action Row ======== */
+.publication-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+}
+
+.publication-links a,
+.publication-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.46rem 1.05rem;
+  border: 0;
+  border-radius: 980px;
+  background: var(--card-on-stone);
+  color: var(--page-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 560;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.045);
+}
+
+.publication-links .publication-preview-btn {
+  background: var(--theme-action-color);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.publication-links a:hover,
+.publication-links button:hover {
+  background: var(--surface-pill);
+  color: var(--page-text);
+}
+
+.publication-links .publication-preview-btn:hover {
+  background: var(--theme-action-hover);
+  color: #ffffff;
+}
+
+.publication-links svg {
+  width: 0.86rem;
+  height: 0.86rem;
+  stroke-width: 1.85;
+  flex: 0 0 auto;
+}
+
+.publication-links button.is-copied {
+  background: rgba(52, 199, 89, 0.14);
+  color: #1c7c35;
+}
+
+:root[data-theme="dark"] .publication-links button.is-copied {
+  background: rgba(48, 209, 88, 0.18);
+  color: #6ce88d;
+}
+
+.publication-citation-preview {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 20;
+  width: min(460px, 84vw);
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--card-on-stone);
+  color: var(--page-secondary);
+  box-shadow: var(--shadow-card-hover);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-apple);
+}
+
+.publication-citation-preview.is-bibtex {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.48;
+}
+
+.publication-links:has(.publication-cite:hover) .publication-citation-preview,
+.publication-links:has(.publication-cite:focus-visible) .publication-citation-preview {
+  opacity: 1;
+  visibility: visible;
+}
+
+:root[data-theme="dark"] .publication-figure-frame {
+  background: #ececf0;
+}
+
+:root[data-theme="dark"] .publication-image {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 960px) {
+  .publication-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 26px 24px;
+    border-radius: 26px;
+  }
+
+  .publication-figure-frame {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .publications-header {
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .publication-card {
+    padding: 20px 18px;
+    border-radius: 22px;
+  }
+}

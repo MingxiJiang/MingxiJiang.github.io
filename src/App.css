@@ -1,0 +1,131 @@
+/* ======== Global ======== */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--band-white);
+  color: var(--page-text);
+  line-height: 1.62;
+  font-size: 0.96rem;
+}
+
+html,
+body {
+  overflow-x: clip;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* ======== Apple.com/iPhone Full-Viewport Alternating Bands ======== */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--band-white);
+}
+
+.apple-main {
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.apple-band {
+  width: 100%;
+  padding: 88px 0;
+  box-sizing: border-box;
+}
+
+.apple-band.is-carousel-band {
+  overflow-x: clip;
+}
+
+.apple-band.is-white {
+  background: var(--band-white);
+}
+
+.apple-band.is-stone {
+  background: var(--band-stone);
+}
+
+.apple-band.is-hero-band {
+  padding: 96px 0 78px;
+}
+
+.apple-band.is-closing-band {
+  padding: 88px 0 56px;
+}
+
+.apple-band.is-life-band {
+  padding: 84px 0 72px;
+  flex: 1 0 auto;
+}
+
+.apple-stage {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.apple-stage.is-life-stage {
+  max-width: 980px;
+}
+
+section,
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+/* ======== Responsive Rhythm ======== */
+@media (max-width: 960px) {
+  .apple-band {
+    padding: 68px 0;
+  }
+
+  .apple-band.is-hero-band {
+    padding: 78px 0 56px;
+  }
+
+  .apple-band.is-closing-band {
+    padding: 68px 0 44px;
+  }
+
+  .apple-band.is-life-band {
+    padding: 72px 0 56px;
+  }
+
+  .apple-stage {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .apple-band {
+    padding: 56px 0;
+  }
+
+  .apple-band.is-hero-band {
+    padding: 68px 0 44px;
+  }
+
+  .apple-band.is-closing-band {
+    padding: 56px 0 36px;
+  }
+
+  .apple-band.is-life-band {
+    padding: 64px 0 44px;
+  }
+
+  .apple-stage {
+    padding: 0 18px;
+  }
+}

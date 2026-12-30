@@ -1,0 +1,48 @@
+{
+  "name": "Mingxi Jiang",
+  "title": "M.S. in Structural Engineering",
+  "profileImage": "assets/avatar-v1jfu.webp",
+  "brandLogo": "assets/brand-logo.svg",
+  "descriptions": [
+    {
+      "icon": "layers",
+      "text": "Focus: Embodied AI, Robotics, Self-Evolution & SHM"
+    },
+    {
+      "icon": "landmark",
+      "text": "Zhejiang University · structures-autonomy-lab"
+    },
+    {
+      "icon": "compass",
+      "text": "Hangzhou & Haining, Zhejiang, China"
+    }
+  ],
+  "primaryLinks": [
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=ZAEcA6cAAAAJ&hl=en"
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:mingxi.26@intl.zju.edu.cn"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/MingxiJiang"
+    },
+    {
+      "label": "Google Scholar",
+      "icon": "scholar",
+      "url": "https://scholar.google.com/citations?user=ZAEcA6cAAAAJ&hl=en"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/mingxi421/"
+    }
+  ]
+}

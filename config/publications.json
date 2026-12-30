@@ -1,0 +1,33 @@
+[
+  {
+    "id": "solver-2026",
+    "image": "assets/publications/solver-overview.png",
+    "title": "Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations",
+    "summary": "SOLVER evolves generalist Vision-Language-Action policies purely from self-collected binary-outcome rollouts into a single Action-Expert LoRA at 1.0× inference latency, sustaining monotonic 4-generation gains (+12.08 pp on LIBERO-10, 88.00% full 10-task audit) while curbing skill forgetting across 7-, 12-, and 14-DoF embodiments.",
+    "abstract": "Self-training from verifiable outcome rewards has substantially improved the reasoning capabilities of large language models, yet directly applying this paradigm to recursive self-improvement (RSI) of generalist Vision-Language-Action (VLA) policies often induces performance degradation and skill forgetting. We trace this collapse to two coupled mechanisms: binary outcomes confound valid prefixes with post-divergence errors, driving prefix erosion under clipped outcome-broadcast RL; meanwhile, self-collected wins skew toward easy tasks and bend shared velocity fields inside a single Action Expert. We propose SOLVER, a scale-free framework updating a single Action-Expert LoRA from binary outcomes without test-time overhead by uniting divergence splitting with a proprioceptive gripper guard, competence-gated velocity anchoring under a Flow-ODE Grönwall bound, and multi-anchor polar-cone dual-QP consolidation. Across diverse VLA scales, manipulation suites, and zero-shot counterfactual transfer, SOLVER sustains monotonic recursive gains while curbing forgetting and compact-model collapse.",
+    "authors": [
+      {
+        "text": "Mingxi Jiang",
+        "strong": true
+      },
+      {
+        "text": ", Zikang Chen, Xinran Yu, Yasutaka Narazaki†, Ziying Song†"
+      }
+    ],
+    "venue": "arXiv:2612.46774 [cs.RO]",
+    "venueType": "preprint",
+    "authorTag": {
+      "label": "First Author",
+      "type": "first"
+    },
+    "tags": [
+      "Embodied AI & Robotics",
+      "Self-Evolving Agents"
+    ],
+    "link": "https://arxiv.org/abs/2612.46774",
+    "pdfUrl": "https://arxiv.org/pdf/2612.46774",
+    "project": "https://mingxijiang.github.io/SOLVER/",
+    "code": "https://github.com/MingxiJiang/SOLVER",
+    "citation": "@article{jiang2026solver,\n  title={Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations},\n  author={Jiang, Mingxi and Chen, Zikang and Yu, Xinran and Narazaki, Yasutaka and Song, Ziying},\n  journal={arXiv preprint arXiv:2612.46774},\n  year={2026},\n  eprint={2612.46774},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO}\n}"
+  }
+]

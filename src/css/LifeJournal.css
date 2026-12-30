@@ -1,0 +1,653 @@
+/* ======== Dedicated Apple Newsroom / Shot-on-iPhone Life Journal View ======== */
+.life-journal {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 16px;
+}
+
+.life-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 40px 32px;
+  border-radius: 30px;
+  background: var(--card-on-stone);
+  box-shadow: var(--shadow-card);
+}
+
+.life-masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.life-back-link,
+.life-compose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 980px;
+  border: 0;
+  font-size: 0.82rem;
+  font-weight: 560;
+}
+
+.life-back-link {
+  background: var(--surface-elevated);
+  color: var(--page-text);
+}
+
+.life-back-link:hover {
+  background: var(--surface-pill);
+}
+
+.life-compose-btn {
+  background: var(--theme-action-color);
+  color: #ffffff;
+}
+
+.life-compose-btn:hover {
+  background: var(--theme-action-hover);
+}
+
+.life-heading {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  color: var(--page-text);
+}
+
+.life-subtitle {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.66;
+  color: var(--page-secondary);
+}
+
+/* macOS Segmented Control for Life Categories */
+.life-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 980px;
+  background: rgba(118, 118, 128, 0.12);
+}
+
+:root[data-theme="dark"] .life-filter-bar {
+  background: rgba(118, 118, 128, 0.24);
+}
+
+.life-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 980px;
+  border: 0;
+  background: transparent;
+  color: var(--page-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.life-filter-pill:hover {
+  color: var(--page-text);
+}
+
+.life-filter-pill.is-active {
+  background: var(--card-on-stone);
+  color: var(--page-text);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="dark"] .life-filter-pill.is-active {
+  background: #3a3a3c;
+  color: #f5f5f7;
+}
+
+.life-filter-count {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ======== Apple Newsroom Journal Stream ======== */
+.life-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.life-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px 36px 36px;
+  border-radius: 28px;
+  background: var(--card-on-stone);
+  box-shadow: var(--shadow-card);
+}
+
+.life-entry-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.life-entry-meta-left,
+.life-entry-meta-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.life-entry-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--page-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.life-entry-category,
+.life-entry-pin,
+.life-entry-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 11px;
+  border-radius: 980px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--surface-elevated);
+  color: var(--page-secondary);
+}
+
+.life-entry-category {
+  background: var(--theme-color-surface);
+  color: var(--theme-text-color);
+}
+
+.life-entry-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--page-muted);
+}
+
+.life-entry-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  color: var(--page-text);
+}
+
+.life-entry-text {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--page-secondary);
+  white-space: pre-line;
+}
+
+.life-entry.is-text-only .life-entry-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--page-text);
+}
+
+.life-photo-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.life-photo-grid.count-1 { grid-template-columns: minmax(0, 1fr); }
+.life-photo-grid.count-2,
+.life-photo-grid.count-3,
+.life-photo-grid.count-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.life-photo-grid.count-3 .life-photo-trigger:first-child { grid-column: 1 / -1; }
+
+.life-photo-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+
+.life-photo-grid.count-1 .life-photo-trigger {
+  aspect-ratio: 16 / 10;
+}
+
+.life-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 480ms var(--ease-apple);
+}
+
+.life-photo-trigger:hover .life-photo-img {
+  transform: scale(1.025);
+}
+
+.life-empty-state {
+  padding: 44px 24px;
+  text-align: center;
+  border-radius: 28px;
+  background: var(--card-on-stone);
+  color: var(--page-muted);
+  box-shadow: var(--shadow-card);
+}
+
+/* ======== Apple Lightbox Dialog ======== */
+.life-lightbox {
+  max-width: min(1040px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: var(--card-on-stone);
+  color: var(--page-text);
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+}
+
+.life-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.life-lightbox-frame {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 34px);
+}
+
+.life-lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.life-lightbox-meta,
+.life-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.life-lightbox-date,
+.life-lightbox-counter {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--page-muted);
+}
+
+.life-lightbox-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--page-secondary);
+}
+
+.life-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--surface-elevated);
+  color: var(--page-text);
+}
+
+.life-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  min-height: 240px;
+  max-height: 68dvh;
+}
+
+.life-lightbox-img {
+  max-width: 100%;
+  max-height: 68dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.life-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+.life-lightbox-nav.is-prev { left: 16px; }
+.life-lightbox-nav.is-next { right: 16px; }
+
+.life-lightbox-caption {
+  padding: 18px 24px 22px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.life-lightbox-caption h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 660;
+}
+
+.life-lightbox-caption p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--page-secondary);
+}
+
+/* ======== Academic Homepage Bottom "Shot on Life" Full-Bleed Apple Gallery Carousel ======== */
+.life-home-strip {
+  margin-top: 0;
+}
+
+.life-home-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.life-home-header .card-title {
+  margin: 0;
+}
+
+.life-home-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.life-home-compose,
+.life-home-browse {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 15px;
+  border-radius: 980px;
+  font-size: 0.82rem;
+  font-weight: 560;
+  border: 0;
+}
+
+.life-home-compose {
+  background: var(--card-on-stone);
+  color: var(--page-text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.life-home-compose:hover {
+  background: var(--surface-pill);
+}
+
+.life-home-browse {
+  background: transparent;
+  color: var(--theme-text-color);
+  padding: 7px 6px;
+}
+
+.life-home-browse:hover {
+  color: var(--theme-color-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: transparent;
+}
+
+.life-carousel-card {
+  position: relative;
+  width: min(426px, calc(100vw - 44px));
+  height: 432px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 26px 28px;
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  background: var(--card-on-stone);
+  box-shadow: var(--shadow-card);
+  transition: transform 340ms var(--ease-apple), box-shadow 340ms var(--ease-apple);
+}
+
+.life-carousel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.life-carousel-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 560ms var(--ease-apple);
+}
+
+.life-carousel-card:hover .life-carousel-bg {
+  transform: scale(1.04);
+}
+
+.life-carousel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.04) 36%,
+    rgba(0, 0, 0, 0.42) 64%,
+    rgba(0, 0, 0, 0.84) 100%
+  );
+  pointer-events: none;
+}
+
+.life-carousel-top,
+.life-carousel-body {
+  position: relative;
+  z-index: 2;
+}
+
+.life-carousel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.life-carousel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 980px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-elevated);
+  color: var(--page-secondary);
+}
+
+.life-carousel-card.is-photo .life-carousel-pill {
+  background: rgba(29, 29, 31, 0.44);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.life-carousel-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.life-carousel-corner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  color: var(--page-text);
+  transition: transform 240ms var(--ease-apple), background-color 240ms var(--ease-apple);
+}
+
+.life-carousel-card.is-photo .life-carousel-corner {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+}
+
+.life-carousel-card:hover .life-carousel-corner {
+  transform: scale(1.06);
+}
+
+.life-carousel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.life-carousel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.26;
+  color: var(--page-text);
+}
+
+.life-carousel-card.is-photo .life-carousel-title {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+.life-carousel-excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--page-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.life-carousel-card.is-photo .life-carousel-excerpt {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.life-carousel-card.is-note .life-carousel-body {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 14px;
+}
+
+.life-carousel-card.is-note .life-carousel-excerpt {
+  -webkit-line-clamp: 6;
+  font-size: 0.98rem;
+  line-height: 1.72;
+}
+
+.life-carousel-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  color: var(--theme-text-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .life-masthead {
+    padding: 26px 22px;
+    border-radius: 24px;
+  }
+
+  .life-entry {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
+  .life-photo-grid.count-2,
+  .life-photo-grid.count-3,
+  .life-photo-grid.count-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .life-home-header {
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .life-carousel-card {
+    width: calc(100vw - 36px);
+    height: 390px;
+    padding: 20px 20px 24px;
+    border-radius: 24px;
+  }
+}

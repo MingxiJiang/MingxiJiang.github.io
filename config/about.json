@@ -1,0 +1,81 @@
+{
+  "affiliation": "Zhejiang University · structures-autonomy-lab",
+  "status": "Open to Research Collaborations & Industry Internships",
+  "headline": [
+    {
+      "text": "Through gradient oscillation, I escape local optima."
+    }
+  ],
+  "pillars": [
+    {
+      "label": "Embodied AI & Humanoid Robotics",
+      "tag": "Embodied AI & Robotics"
+    },
+    {
+      "label": "Continual Learning & Self-Evolution",
+      "tag": "Self-Evolving Agents"
+    },
+    {
+      "label": "Structural Health Monitoring & Vision",
+      "tag": "SHM & Robot Vision"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "Hello, I am "
+      },
+      {
+        "text": "Mingxi Jiang",
+        "strong": true
+      },
+      {
+        "text": ", an "
+      },
+      {
+        "text": "M.S. student in Structural Engineering",
+        "strong": true
+      },
+      {
+        "text": " at the Zhejiang University–University of Illinois Urbana-Champaign Institute (ZJUI), Zhejiang University, advised by Dr. Yasutaka Narazaki, after receiving my bachelor's degree from the College of Engineering at Huazhong Agricultural University. My research focuses on "
+      },
+      {
+        "text": "embodied intelligence and humanoid robotics",
+        "strong": true
+      },
+      {
+        "text": ", particularly on how agents continually learn and self-evolve through interaction with the physical world, while exploring applications of embodied AI in structural health monitoring."
+      }
+    ],
+    [
+      {
+        "text": "My earlier research focused on visual perception for agricultural robotics, covering vision unit development for harvesting robots as well as optimization of object detection and instance segmentation networks. To date, I have published "
+      },
+      {
+        "text": "3 SCI/EI-indexed papers",
+        "strong": true
+      },
+      {
+        "text": ", and received the "
+      },
+      {
+        "text": "National Grand Prize",
+        "strong": true
+      },
+      {
+        "text": " at the 10th \"Swan Cup\" International Collegiate Intelligent Agricultural Equipment Innovation Competition and the "
+      },
+      {
+        "text": "National Third Prize",
+        "strong": true
+      },
+      {
+        "text": " at the 15th National University Student Social Practice and Science Contest on Energy Saving and Emission Reduction."
+      }
+    ]
+  ],
+  "quote": {
+    "text": "Where there is a valley, mountains are inlaid.",
+    "author": ""
+  }
+}

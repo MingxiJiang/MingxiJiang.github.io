@@ -1,0 +1,26 @@
+{
+  "enabled": false,
+  "reviewing": {
+    "role": {
+      "en": "Academic Service & Reviewing (To be filled)",
+      "zh": "学术服务与审稿（待填写）"
+    },
+    "summary": {
+      "en": "Journal or conference peer reviewing and academic community service (To be filled).",
+      "zh": "期刊与会议审稿、学术组织或志愿服务信息（待填写）。"
+    },
+    "venues": [
+      "To be filled / 待填写"
+    ]
+  },
+  "teaching": [
+    {
+      "period": "To be filled",
+      "periodZh": "待填写",
+      "course": "Course or Teaching Assistantship (To be filled)",
+      "courseZh": "助教课程或教学实践（待填写）",
+      "role": "Role & Institution (To be filled)",
+      "roleZh": "角色与所属院校（待填写）"
+    }
+  ]
+}

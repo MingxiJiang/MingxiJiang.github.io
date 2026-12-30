@@ -1,0 +1,232 @@
+.experience {
+  margin-top: 0;
+}
+
+.timeline-container {
+  position: relative;
+  padding-left: 4.8rem;
+}
+
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  left: 3.7rem;
+  top: 0;
+  height: var(--timeline-track-height, calc(100% - 1rem));
+  width: 2px;
+  background: var(--theme-color);
+  transform: translateX(-50%) scaleY(var(--timeline-progress, 0));
+  transform-origin: top;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 2.15rem;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--band-white);
+  border-radius: 50%;
+  background: var(--border-strong);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0;
+  bottom: -20px;
+  width: 1.5px;
+  background: var(--border-hairline);
+  transform: translateX(-50%);
+}
+
+.timeline-item:last-child::after {
+  bottom: 0;
+}
+
+.timeline-item.is-passed::before,
+.timeline-item.is-current::before {
+  background: var(--theme-color);
+}
+
+.timeline-year {
+  position: absolute;
+  left: -4.8rem;
+  top: 2.15rem;
+  width: 2.95rem;
+  color: var(--page-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.timeline-item.is-current .timeline-year {
+  color: var(--theme-text-color);
+}
+
+.timeline-content {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 1.35rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px 34px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--card-on-white);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  transition: transform 300ms var(--ease-apple), box-shadow 300ms var(--ease-apple);
+}
+
+:root[data-theme="dark"] .timeline-content {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.timeline-content:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.org-logo-container {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+.org-logo {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: var(--card-on-stone);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  object-fit: contain;
+}
+
+.exp-container {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.exp-organization {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.exp-organization-name {
+  color: var(--page-text);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.exp-role {
+  margin-top: 0.16rem;
+  color: var(--theme-text-color);
+  font-size: 0.9rem;
+  font-weight: 560;
+}
+
+.exp-period {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  color: var(--page-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exp-location {
+  margin-top: 0.16rem;
+  color: var(--page-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.exp-details {
+  margin: 0.82rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--page-secondary);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.exp-details li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.exp-details li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.66em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--theme-color-pale);
+}
+
+.exp-project-name {
+  color: var(--page-text);
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .timeline-container { padding-left: 0; }
+  .timeline-container::before,
+  .timeline-item::before,
+  .timeline-item::after,
+  .timeline-year { display: none; }
+
+  .timeline-content {
+    flex-direction: column;
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .exp-period {
+    align-items: flex-start;
+  }
+}

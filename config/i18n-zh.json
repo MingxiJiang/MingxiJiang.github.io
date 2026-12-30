@@ -1,0 +1,276 @@
+{
+  "ui": {
+    "nav": {
+      "about": "关于我",
+      "news": "动态",
+      "publications": "论文",
+      "experience": "经历",
+      "education": "教育",
+      "awards": "荣誉",
+      "projects": "项目",
+      "daily-papers": "论文速递",
+      "service": "服务",
+      "life": "生活"
+    },
+    "sections": {
+      "news": "最新动态",
+      "publications": "发表论文",
+      "experience": "科研与工作经历",
+      "education": "教育背景",
+      "awards": "荣誉与奖项",
+      "projects": "精选项目",
+      "dailyPapers": "前沿论文速递",
+      "relatedPapers": "相关前沿论文",
+      "service": "学术服务与教学",
+      "life": "生活与随记",
+      "beyondResearch": "科研之外 · 生活随记",
+      "moreToCome": "持续更新中",
+      "moreToComeText": "更多研究项目与工作正在整理上线中。"
+    },
+    "actions": {
+      "copyEmail": "复制邮箱",
+      "emailCopied": "已复制",
+      "preview": "论文速览",
+      "paper": "论文 PDF",
+      "code": "代码",
+      "project": "项目主页",
+      "cite": "引用",
+      "copied": "已复制",
+      "retry": "重试",
+      "feedUnavailable": "实时论文推荐在当前网络环境下暂不可用。",
+      "citedBy": "引用数",
+      "lastUpdated": "最近更新",
+      "backToTop": "返回顶部",
+      "more": "展开更多",
+      "switchToLight": "切换到浅色模式",
+      "switchToDark": "切换到深色模式",
+      "switchLang": "Switch to English",
+      "postMoment": "发日常",
+      "browseAllMoments": "查看全部生活随记",
+      "backToAcademic": "返回学术主页",
+      "openStudio": "编辑主页"
+    },
+    "publications": {
+      "filters": {
+        "all": "全部",
+        "Embodied AI & Robotics": "具身智能与人形机器人",
+        "Self-Evolving Agents": "持续学习与自进化智能体",
+        "SHM & Robot Vision": "结构健康监测与机器视觉"
+      }
+    }
+  },
+  "hero": {
+    "name": "蒋明锡",
+    "title": "结构工程硕士",
+    "descriptions": [
+      {
+        "icon": "layers",
+        "text": "研究方向：具身智能、机器人、自进化、结构健康监测"
+      },
+      {
+        "icon": "landmark",
+        "text": "浙江大学/ 课题组：structures-autonomy-lab"
+      },
+      {
+        "icon": "compass",
+        "text": "所在城市：浙江杭州、海宁"
+      }
+    ],
+    "primaryLinks": {
+      "Curriculum Vitae": "学术简历 (PDF 预览)",
+      "Google Scholar": "Google Scholar"
+    }
+  },
+  "about": {
+    "affiliation": "浙江大学structures-autonomy-lab",
+    "status": "寻求：科研合作、公司实习",
+    "headline": [
+      {
+        "text": "因为梯度震荡，我走出局部最优"
+      }
+    ],
+    "pillars": [
+      {
+        "label": "具身智能与人形机器人",
+        "tag": "Embodied AI & Robotics"
+      },
+      {
+        "label": "持续学习与自进化智能体",
+        "tag": "Self-Evolving Agents"
+      },
+      {
+        "label": "结构健康监测与机器视觉",
+        "tag": "SHM & Robot Vision"
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "text": "你好，我是"
+        },
+        {
+          "text": "蒋明锡（Mingxi Jiang）",
+          "strong": true
+        },
+        {
+          "text": "，"
+        },
+        {
+          "text": "结构工程硕士",
+          "strong": true
+        },
+        {
+          "text": "。\n我是蒋明锡（Mingxi Jiang），本科毕业于华中农业大学工学院，现于浙江大学 ZJUI 学院攻读硕士学位，师从 Yasutaka Narazaki 博士。我的研究聚焦于"
+        },
+        {
+          "text": "具身智能与人形机器人",
+          "strong": true
+        },
+        {
+          "text": "，尤其关注智能体如何在与物理世界的交互中持续学习与自我进化，同时探索具身智能在结构健康监测领域的应用。"
+        }
+      ],
+      [
+        {
+          "text": "我早期的研究主要聚焦于农业机器人的视觉感知，涉及采摘机器人视觉单元开发、目标检测与实例分割网络优化。迄今已发表SCI、EI 收录论文共 "
+        },
+        {
+          "text": "3 篇",
+          "strong": true
+        },
+        {
+          "text": "，曾获“天鹅杯”第十届国际大学生智能农业装备创新大赛"
+        },
+        {
+          "text": "全国特等奖",
+          "strong": true
+        },
+        {
+          "text": "、“六百光年林”第十五届全国大学生节能减排社会实践与科技竞赛"
+        },
+        {
+          "text": "全国三等奖",
+          "strong": true
+        },
+        {
+          "text": "。"
+        }
+      ]
+    ],
+    "quote": {
+      "text": "有凹陷，就会有高山镶嵌。",
+      "author": ""
+    }
+  },
+  "publications": {
+    "solver-2026": {
+      "summary": "提出无尺度具身 VLA 递归自进化框架 SOLVER：仅凭自采样二元成败轨迹，在单一 Action-Expert LoRA 上融合本体夹爪因果守护与分歧切分、Flow-ODE 速度场锚定及多锚点极锥对偶二次规划，在零额外测试开销（1.0× 推理）下实现跨 7/12/14 自由度构型的单调性能提升并显著抑制技能遗忘（LIBERO-10 四代提升 +12.08 pp，全 10 任务达 88.00%）。"
+    }
+  },
+  "news": [
+    {
+      "date": "2026.12",
+      "segments": [
+        {
+          "text": "具身 VLA 自进化预印本论文 "
+        },
+        {
+          "text": "SOLVER: Keep What You Know, Fix As You Go",
+          "strong": true,
+          "href": "https://arxiv.org/abs/2612.46774"
+        },
+        {
+          "text": " 已上线 arXiv（"
+        },
+        {
+          "text": "arXiv:2612.46774",
+          "href": "https://arxiv.org/abs/2612.46774"
+        },
+        {
+          "text": "），同步开源 "
+        },
+        {
+          "text": "交互式项目主页",
+          "strong": true,
+          "href": "https://mingxijiang.github.io/SOLVER/"
+        },
+        {
+          "text": " 与 "
+        },
+        {
+          "text": "代码仓库",
+          "href": "https://github.com/MingxiJiang/SOLVER"
+        },
+        {
+          "text": "。"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "organization": "structures-autonomy-lab/浙江大学",
+      "period": "2026.09-至今",
+      "location": "ZJUI institute 1C 102",
+      "role": "M.S/ 硕士研究生",
+      "details": [
+        {
+          "label": "内容概述：",
+          "text": "人形机器人全身控制、室内导航、裂缝检测"
+        }
+      ]
+    },
+    {
+      "organization": "Agricultural Robot Laboratory /华中农业大学",
+      "period": "2021.09-2026.08",
+      "location": "新工科大楼G203",
+      "role": "Research Assistant",
+      "details": [
+        {
+          "label": "内容概述：",
+          "text": "农作物表型算法研发、农业采摘机器人视觉算法研究。"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "浙江大学",
+      "degree": "Expected in 2029 工学硕士学位",
+      "field": "",
+      "period": "",
+      "location": "",
+      "description": ""
+    },
+    {
+      "institution": "华中农业大学",
+      "degree": "工学学士学位",
+      "field": "",
+      "period": "",
+      "location": "",
+      "description": ""
+    }
+  ],
+  "awards": [
+    {
+      "title": "“天鹅杯”第十届国际大学生智能农业装备创新大赛-全国特等奖",
+      "organization": "",
+      "year": "2025.05",
+      "description": ""
+    },
+    {
+      "title": "“六百光年林”第十五届全国大学生节能减排社会实践与科技竞赛-全国三等奖",
+      "organization": "",
+      "year": "2022.03",
+      "description": ""
+    }
+  ],
+  "projects": [
+    {
+      "title": "SOLVER — 面向通用视觉-语言-动作（VLA）模型的无尺度递归自进化框架",
+      "meta": "具身智能 · VLA 自进化",
+      "text": "开源具身 VLA 自进化训练、配对 CRN 评测与交互式项目主页，仅凭自采样二元结果轨迹更新单一 Action-Expert LoRA（1.0× 原生推理延迟），覆盖 GR00T-3B、π0.5 与 SmolVLA-450M 及 LIBERO、RoboCasa365、RoboTwin 2.0 与零样本 LIBERO-PRO 基准。",
+      "note": "arXiv:2612.46774 · 7 / 12 / 14 自由度跨构型"
+    }
+  ]
+}

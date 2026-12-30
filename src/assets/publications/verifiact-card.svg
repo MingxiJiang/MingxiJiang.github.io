@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-label="VerifiAct proof-carrying action graph with symbolic safety invariant gate and rollback replanning observatory plate">
+  <title>VerifiAct — Proof-Carrying Action Graph &amp; Invariant Gate</title>
+  <defs>
+    <!-- Deep-space observatory canvas gradient -->
+    <linearGradient id="va-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F5F7"/>
+      <stop offset="52%" stop-color="#F5F5F7"/>
+      <stop offset="100%" stop-color="#F2F2F7"/>
+    </linearGradient>
+
+    <!-- Subtle radial celeste ambient aura -->
+    <radialGradient id="va-aura-cel" cx="46%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#0071E3" stop-opacity="0.04"/>
+      <stop offset="65%" stop-color="#0071E3" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0071E3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Aurora emerald aura behind Gate φ -->
+    <radialGradient id="va-aura-em" cx="56.6%" cy="37.6%" r="16%">
+      <stop offset="0%" stop-color="#248A3D" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#248A3D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Astrometric 16px dot-matrix -->
+    <pattern id="va-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.75" fill="#9AA6BC" fill-opacity="0.11"/>
+    </pattern>
+
+    <!-- Node surface gradients -->
+    <linearGradient id="va-policy-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6F0FF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="va-exec-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2F4F0"/>
+      <stop offset="100%" stop-color="#EBF7F5"/>
+    </linearGradient>
+
+    <!-- Offset darkroom drop shadow -->
+    <filter id="va-shadow" x="-15%" y="-15%" width="134%" height="142%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1D1D1F" flood-opacity="0.06"/>
+    </filter>
+
+    <!-- Crisp arrowheads -->
+    <marker id="va-arrow-cel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 L2.8 5 Z" fill="#0071E3"/>
+    </marker>
+    <marker id="va-arrow-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 L2.8 5 Z" fill="#248A3D"/>
+    </marker>
+    <marker id="va-arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 L2.8 5 Z" fill="#D70015"/>
+    </marker>
+    <marker id="va-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 L2.8 5 Z" fill="#C96A00"/>
+    </marker>
+  </defs>
+
+  <!-- Full-bleed deep-space observatory plate -->
+  <rect width="480" height="300" fill="url(#va-bg)"/>
+  <rect width="480" height="300" fill="url(#va-aura-cel)"/>
+  <rect width="480" height="300" fill="url(#va-aura-em)"/>
+
+  <!-- Astrometric working-frame dot-matrix -->
+  <rect x="18" y="54" width="444" height="226" rx="4" fill="url(#va-dots)"/>
+
+  <!-- Plate border & header divider -->
+  <rect x="10" y="10" width="460" height="280" rx="8" fill="none" stroke="#9AA6BC" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="20" y1="50" x2="460" y2="50" stroke="#9AA6BC" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Corner coordinate registration hairlines -->
+  <g stroke="#9AA6BC" stroke-opacity="0.32" stroke-width="1" fill="none">
+    <path d="M18 64 L18 54 L28 54"/>
+    <path d="M452 54 L462 54 L462 64"/>
+    <path d="M18 270 L18 280 L28 280"/>
+    <path d="M452 280 L462 280 L462 270"/>
+  </g>
+
+  <!-- TOP HEADER: Observatory reticle emblem + title + highlight pill -->
+  <g transform="translate(29, 30)">
+    <circle cx="0" cy="0" r="5" fill="none" stroke="#0071E3" stroke-width="1.2" stroke-opacity="0.85"/>
+    <line x1="-8" y1="0" x2="-3.5" y2="0" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <line x1="3.5" y1="0" x2="8" y2="0" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <line x1="0" y1="-8" x2="0" y2="-3.5" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <line x1="0" y1="3.5" x2="0" y2="8" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <circle cx="0" cy="0" r="1.6" fill="#248A3D"/>
+  </g>
+  <text x="44" y="35" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.8" fill="#1D1D1F">VERIFIACT</text>
+
+  <g>
+    <rect x="316" y="18" width="142" height="24" rx="12" fill="#248A3D" fill-opacity="0.12" stroke="#248A3D" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="387" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#248A3D">−89% Violations</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- NODE 1 (LEFT): Policy π Observatory Card                  -->
+  <!-- ========================================================= -->
+  <g filter="url(#va-shadow)">
+    <rect x="24" y="114" width="90" height="68" rx="10" fill="url(#va-policy-grad)" stroke="#0071E3" stroke-opacity="0.68" stroke-width="1.35"/>
+    <line x1="34" y1="114.8" x2="104" y2="114.8" stroke="#1D1D1F" stroke-opacity="0.22" stroke-width="0.9"/>
+    <text x="69" y="144" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1D1D1F">Policy π</text>
+    <text x="69" y="164" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11" font-weight="500" fill="#6E6E73">Action Plan</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- TOP SAFE BRANCH: a₁ -> Gate φ (∀t: safe(s_t)) -> Exec     -->
+  <!-- ========================================================= -->
+  <!-- Branch curve: Policy -> a1 -->
+  <path d="M114 134 C136 134, 136 113, 158 113" fill="none" stroke="#0071E3" stroke-width="2" stroke-linecap="round" marker-end="url(#va-arrow-cel)"/>
+
+  <!-- Action Node a1 -->
+  <g filter="url(#va-shadow)">
+    <rect x="162" y="93" width="44" height="40" rx="9" fill="#EAF3FF" stroke="#0071E3" stroke-width="1.45"/>
+    <text x="184" y="116.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#1D1D1F">a<tspan dy="3" font-size="9.5">1</tspan></text>
+  </g>
+
+  <!-- Arrow: a1 -> Gate φ -->
+  <line x1="206" y1="113" x2="237" y2="113" stroke="#248A3D" stroke-width="2" stroke-linecap="round" marker-end="url(#va-arrow-em)"/>
+
+  <!-- Gate φ Invariant Formula Pill above diamond -->
+  <g>
+    <rect x="180" y="55" width="184" height="23" rx="11.5" fill="#248A3D" fill-opacity="0.1" stroke="#248A3D" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="272" y="70" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#248A3D">Gate φ · ∀t: safe(s<tspan dy="2.5" font-size="9.5">t</tspan><tspan dy="-2.5" font-size="11">)</tspan></text>
+  </g>
+
+  <!-- Crisp Aurora Emerald Diamond Gate φ with Checkmark -->
+  <g filter="url(#va-shadow)">
+    <path d="M275 87 L299 110 Q302 113 299 116 L275 139 Q272 142 269 139 L245 116 Q242 113 245 110 L269 87 Q272 84 275 87 Z" fill="#E5F5F1" stroke="#248A3D" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M274.5 91 L295 110.5 Q297.5 113 295 115.5 L274.5 134.5 Q272 137 269.5 134.5 L249 115.5 Q246.5 113 249 110.5 L269.5 91 Q272 88.5 274.5 91 Z" fill="none" stroke="#248A3D" stroke-opacity="0.25" stroke-width="0.9"/>
+    <!-- Crisp vector checkmark -->
+    <path d="M261 113 L269 121 L284 105" fill="none" stroke="#248A3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Solid Emerald Arrow: Gate φ -> Verified Exec -->
+  <line x1="302" y1="113" x2="336" y2="113" stroke="#248A3D" stroke-width="2.4" stroke-linecap="round" marker-end="url(#va-arrow-em)"/>
+
+  <!-- Verified Exec Terminal Node -->
+  <g filter="url(#va-shadow)">
+    <rect x="342" y="91" width="116" height="44" rx="22" fill="url(#va-exec-grad)" stroke="#248A3D" stroke-opacity="0.72" stroke-width="1.45"/>
+    <rect x="345" y="94" width="110" height="38" rx="19" fill="none" stroke="#248A3D" stroke-opacity="0.2" stroke-width="0.9"/>
+    <text x="400" y="117.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1D1D1F">Verified Exec</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM UNSAFE BRANCH: a′₁ -> ✗ Halted -> Rollback Replan  -->
+  <!-- ========================================================= -->
+  <!-- Dashed unsafe branch curve: Policy -> a'1 -->
+  <path d="M114 162 C136 162, 136 184, 158 184" fill="none" stroke="#D70015" stroke-width="1.9" stroke-dasharray="4.5 3" stroke-linecap="round" marker-end="url(#va-arrow-rose)"/>
+
+  <!-- Unsafe Action Candidate a'1 -->
+  <g filter="url(#va-shadow)">
+    <rect x="162" y="164" width="44" height="40" rx="9" fill="#FBF3E4" stroke="#C96A00" stroke-width="1.4"/>
+    <text x="179" y="187.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#C96A00">a</text>
+    <line x1="186.5" y1="176.5" x2="184.7" y2="181.5" stroke="#C96A00" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="189.5" y="191" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#C96A00">1</text>
+  </g>
+
+  <!-- Dashed Arrow: a'1 -> ✗ Halted -->
+  <line x1="206" y1="184" x2="238" y2="184" stroke="#D70015" stroke-width="1.9" stroke-dasharray="4 3" stroke-linecap="round" marker-end="url(#va-arrow-rose)"/>
+
+  <!-- Rose Dark-Glass ✗ Halted Node -->
+  <g filter="url(#va-shadow)">
+    <rect x="244" y="162" width="108" height="44" rx="10" fill="#FCECEE" stroke="#D70015" stroke-opacity="0.88" stroke-width="1.5"/>
+    <!-- Crisp vector X icon -->
+    <g stroke="#D70015" stroke-width="2.4" stroke-linecap="round">
+      <line x1="260" y1="178.5" x2="271" y2="189.5"/>
+      <line x1="271" y1="178.5" x2="260" y2="189.5"/>
+    </g>
+    <text x="309" y="188.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#D70015">Halted</text>
+  </g>
+
+  <!-- Physical execution stop barrier -->
+  <line x1="352" y1="184" x2="388" y2="184" stroke="#6E6E73" stroke-opacity="0.7" stroke-width="1.6" stroke-dasharray="3.5 3"/>
+  <line x1="392" y1="170" x2="392" y2="198" stroke="#D70015" stroke-width="3" stroke-linecap="round"/>
+  <text x="427" y="188" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#D70015">Blocked</text>
+
+  <!-- Clean Dashed Curved Rollback Loop -> Replan -> Policy π -->
+  <path d="M298 206 L298 224 Q298 236 286 236 L81 236 Q69 236 69 224 L69 188" fill="none" stroke="#C96A00" stroke-width="2" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#va-arrow-gold)"/>
+
+  <!-- Replan Pill centered on rollback loop -->
+  <g filter="url(#va-shadow)">
+    <rect x="140" y="223" width="88" height="25" rx="12.5" fill="#FAF3E6" stroke="#C96A00" stroke-opacity="0.72" stroke-width="1.15"/>
+    <text x="184" y="239.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#C96A00">Replan</text>
+  </g>
+
+  <!-- BOTTOM CAPTION -->
+  <text x="240" y="273" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6E6E73">Proof-Carrying Policy Execution · Symbolic Invariant Verification</text>
+</svg>

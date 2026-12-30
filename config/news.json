@@ -1,0 +1,40 @@
+[
+  {
+    "date": "2026.12",
+    "segments": [
+      {
+        "text": "Released our preprint "
+      },
+      {
+        "text": "SOLVER: Keep What You Know, Fix As You Go",
+        "strong": true,
+        "href": "https://arxiv.org/abs/2612.46774"
+      },
+      {
+        "text": " on arXiv ("
+      },
+      {
+        "text": "arXiv:2612.46774",
+        "href": "https://arxiv.org/abs/2612.46774"
+      },
+      {
+        "text": "), together with the interactive "
+      },
+      {
+        "text": "project page",
+        "strong": true,
+        "href": "https://mingxijiang.github.io/SOLVER/"
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "open-source code",
+        "href": "https://github.com/MingxiJiang/SOLVER"
+      },
+      {
+        "text": " for scale-free recursive self-improvement of Vision-Language-Action models."
+      }
+    ]
+  }
+]

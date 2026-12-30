@@ -1,0 +1,161 @@
+.daily-papers {
+  --study-ink: var(--page-text);
+  --study-muted: var(--page-muted);
+  --study-line: var(--border-hairline);
+  margin-top: 64px;
+  margin-bottom: 0;
+  border-top: 0;
+  padding: 0;
+}
+
+.daily-papers .related-heading .card-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+}
+
+.daily-papers .related-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 14px 0 18px;
+}
+
+.daily-papers .related-keyword-tags {
+  display: contents;
+}
+
+.daily-papers .related-keyword-tag {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 980px;
+  background: var(--card-on-stone);
+  color: var(--page-secondary);
+  font-size: 0.76rem;
+  font-weight: 560;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.daily-papers .related-meta-row .related-updated {
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  font-size: 0.76rem;
+  color: var(--page-muted);
+}
+
+.daily-papers .related-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 20px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--page-text);
+  border: 0;
+  border-radius: 22px;
+  background: var(--card-on-stone);
+  box-shadow: var(--shadow-card);
+  transition: transform 280ms var(--ease-apple), box-shadow 280ms var(--ease-apple);
+}
+
+.daily-papers .related-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.daily-papers .related-copy strong {
+  color: var(--page-text);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 640;
+  letter-spacing: -0.014em;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.daily-papers .related-authors {
+  font-size: 0.76rem;
+}
+
+.daily-papers .related-cover {
+  background: transparent;
+}
+
+.daily-papers .related-figure {
+  filter: url(#daily-remove-white);
+}
+
+.related-papers .related-status.is-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin: 0;
+  padding: 16px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card-on-stone);
+  box-shadow: var(--shadow-card);
+  color: var(--page-muted);
+  font-size: 0.84rem;
+}
+
+.related-papers .related-status-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.related-papers .related-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-color);
+}
+
+.related-papers .related-status .related-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.9rem;
+  border: 0;
+  border-radius: 980px;
+  background: var(--theme-color-surface);
+  color: var(--theme-text-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.daily-more-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.daily-papers .daily-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 980px;
+  background: transparent;
+  color: var(--theme-text-color);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.daily-papers .daily-more:hover:not(:disabled) {
+  background: var(--theme-color-surface);
+}
+
+.daily-papers .daily-more svg {
+  width: 14px;
+  height: 14px;
+}

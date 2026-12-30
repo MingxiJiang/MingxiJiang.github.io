@@ -1,0 +1,12 @@
+[
+  {
+    "title": "SOLVER — Scale-Free Recursive Self-Improvement for VLA Policies",
+    "image": "assets/projects/solver-setup.png",
+    "meta": "Embodied AI",
+    "text": "Open-source training, paired CRN evaluation, and interactive project suite for evolving generalist Vision-Language-Action models (GR00T-N1.5-3B, π0.5, SmolVLA-450M) purely from self-collected binary-outcome rollouts into a single 1.0× Action-Expert LoRA across LIBERO, RoboCasa365, RoboTwin 2.0, and zero-shot LIBERO-PRO.",
+    "note": "arXiv:2612.46774 · 7 / 12 / 14-DoF",
+    "action": "github",
+    "link": "https://github.com/MingxiJiang/SOLVER",
+    "homepage": "https://mingxijiang.github.io/SOLVER/"
+  }
+]

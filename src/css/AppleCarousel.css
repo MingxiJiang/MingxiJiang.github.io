@@ -1,0 +1,172 @@
+/* ======== Authentic Apple.com/iPhone Full-Bleed Horizontal Carousel ======== */
+.apple-carousel {
+  --carousel-gutter: max(32px, calc((100% - 1200px) / 2 + 32px));
+  --carousel-gap: 22px;
+  width: 100%;
+  position: relative;
+}
+
+.apple-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--carousel-gap);
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px var(--carousel-gutter) 20px;
+  scroll-padding-inline: var(--carousel-gutter);
+  cursor: grab;
+}
+
+.apple-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.apple-carousel-track:focus-visible {
+  outline: 2px solid var(--theme-color);
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.apple-carousel-track.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.apple-carousel-slide {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.apple-carousel-slide:last-child {
+  scroll-snap-align: end;
+}
+
+/* ======== Apple Frosted Pill-Dot Bar + Circular Paddles ======== */
+.apple-carousel-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.apple-carousel-dots {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 980px;
+  background: rgba(226, 226, 232, 0.76);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+:root[data-theme="dark"] .apple-carousel-dots {
+  background: rgba(44, 44, 46, 0.84);
+}
+
+.apple-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.28);
+  cursor: pointer;
+  transition: width 300ms var(--ease-apple), background-color 220ms var(--ease-apple), opacity 200ms var(--ease-apple);
+}
+
+:root[data-theme="dark"] .apple-carousel-dot {
+  background: rgba(245, 245, 247, 0.32);
+}
+
+.apple-carousel-dot:hover {
+  background: rgba(29, 29, 31, 0.56);
+}
+
+:root[data-theme="dark"] .apple-carousel-dot:hover {
+  background: rgba(245, 245, 247, 0.62);
+}
+
+.apple-carousel-dot.is-active {
+  width: 28px;
+  background: var(--page-text);
+}
+
+.apple-carousel-paddles {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.apple-carousel-paddle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(210, 210, 215, 0.64);
+  color: var(--page-text);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-apple), opacity 200ms var(--ease-apple), transform 200ms var(--ease-apple);
+}
+
+:root[data-theme="dark"] .apple-carousel-paddle {
+  background: rgba(58, 58, 60, 0.74);
+  color: #f5f5f7;
+}
+
+.apple-carousel-paddle:hover:not(:disabled) {
+  background: rgba(210, 210, 215, 0.92);
+  transform: scale(1.04);
+}
+
+:root[data-theme="dark"] .apple-carousel-paddle:hover:not(:disabled) {
+  background: rgba(78, 78, 82, 0.92);
+}
+
+.apple-carousel-paddle:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+@media (max-width: 960px) {
+  .apple-carousel {
+    --carousel-gutter: max(24px, calc((100% - 1200px) / 2 + 24px));
+    --carousel-gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .apple-carousel {
+    --carousel-gutter: 18px;
+    --carousel-gap: 14px;
+  }
+
+  .apple-carousel-footer {
+    grid-template-columns: auto 1fr;
+  }
+
+  .apple-carousel-spacer {
+    display: none;
+  }
+
+  .apple-carousel-dots {
+    justify-self: start;
+  }
+}

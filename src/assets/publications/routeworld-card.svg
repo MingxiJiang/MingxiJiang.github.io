@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-label="RouteWorld entropy-guided spacetime visual token routing observatory plate">
+  <title>RouteWorld — Entropy-Guided Spacetime Visual Token Routing</title>
+  <defs>
+    <!-- Deep-space observatory canvas gradient -->
+    <linearGradient id="rw-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F5F7"/>
+      <stop offset="52%" stop-color="#F5F5F7"/>
+      <stop offset="100%" stop-color="#F2F2F7"/>
+    </linearGradient>
+
+    <!-- Subtle radial celeste ambient aura behind hero router -->
+    <radialGradient id="rw-aura-cel" cx="48%" cy="49%" r="36%">
+      <stop offset="0%" stop-color="#0071E3" stop-opacity="0.04"/>
+      <stop offset="60%" stop-color="#0071E3" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0071E3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Faint warm champagne aura behind final latent state -->
+    <radialGradient id="rw-aura-gold" cx="89%" cy="41%" r="16%">
+      <stop offset="0%" stop-color="#C96A00" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#C96A00" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Astrometric 16px dot-matrix -->
+    <pattern id="rw-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.75" fill="#9AA6BC" fill-opacity="0.11"/>
+    </pattern>
+
+    <!-- Panel & pill glass gradients -->
+    <linearGradient id="rw-node-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8EEDB"/>
+      <stop offset="100%" stop-color="#F7F2E8"/>
+    </linearGradient>
+    <linearGradient id="rw-skip-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6E6E73" stop-opacity="0.82"/>
+      <stop offset="72%" stop-color="#6E6E73" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#6E6E73" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Offset darkroom drop shadow -->
+    <filter id="rw-shadow" x="-15%" y="-15%" width="134%" height="142%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1D1D1F" flood-opacity="0.06"/>
+    </filter>
+
+    <!-- Crisp arrowheads -->
+    <marker id="rw-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 L2.8 5 Z" fill="#C96A00"/>
+    </marker>
+    <marker id="rw-arrow-cel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 L2.8 5 Z" fill="#0071E3"/>
+    </marker>
+  </defs>
+
+  <!-- Full-bleed deep-space observatory plate -->
+  <rect width="480" height="300" fill="url(#rw-bg)"/>
+  <rect width="480" height="300" fill="url(#rw-aura-cel)"/>
+  <rect width="480" height="300" fill="url(#rw-aura-gold)"/>
+
+  <!-- Astrometric working-frame dot-matrix -->
+  <rect x="18" y="54" width="444" height="226" rx="4" fill="url(#rw-dots)"/>
+
+  <!-- Plate border & header divider -->
+  <rect x="10" y="10" width="460" height="280" rx="8" fill="none" stroke="#9AA6BC" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="20" y1="50" x2="460" y2="50" stroke="#9AA6BC" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Corner coordinate registration hairlines -->
+  <g stroke="#9AA6BC" stroke-opacity="0.32" stroke-width="1" fill="none">
+    <path d="M18 64 L18 54 L28 54"/>
+    <path d="M452 54 L462 54 L462 64"/>
+    <path d="M18 270 L18 280 L28 280"/>
+    <path d="M452 280 L462 280 L462 270"/>
+  </g>
+
+  <!-- TOP HEADER: Observatory reticle emblem + title + highlight pill -->
+  <g transform="translate(29, 30)">
+    <circle cx="0" cy="0" r="5" fill="none" stroke="#0071E3" stroke-width="1.2" stroke-opacity="0.85"/>
+    <line x1="-8" y1="0" x2="-3.5" y2="0" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <line x1="3.5" y1="0" x2="8" y2="0" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <line x1="0" y1="-8" x2="0" y2="-3.5" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <line x1="0" y1="3.5" x2="0" y2="8" stroke="#0071E3" stroke-width="1" stroke-opacity="0.65"/>
+    <circle cx="0" cy="0" r="1.6" fill="#C96A00"/>
+  </g>
+  <text x="44" y="35" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.8" fill="#1D1D1F">ROUTEWORLD</text>
+
+  <g>
+    <rect x="334" y="18" width="124" height="24" rx="12" fill="#C96A00" fill-opacity="0.12" stroke="#C96A00" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="396" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#C96A00">3.4× FLOPs ↓</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 1 (LEFT): 3 Stacked Video Frames with 4×4 Patch Grid -->
+  <!-- ========================================================= -->
+  <!-- Frame t-2 (back) -->
+  <g transform="translate(24, 68)" filter="url(#rw-shadow)">
+    <rect x="0" y="0" width="86" height="86" rx="7" fill="#FFFFFF" stroke="#0066CC" stroke-opacity="0.38" stroke-width="1.1"/>
+    <g fill="#EDF4FF" stroke="#D2D2D7" stroke-opacity="0.6" stroke-width="0.6">
+      <rect x="7" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="7" width="15" height="15" rx="2.5" fill="#D6E6FF" stroke="#0066CC" stroke-opacity="0.65"/>
+      <rect x="45" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="64" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="7" y="26" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="26" width="15" height="15" rx="2.5" fill="#0071E3" stroke="#0071E3" stroke-opacity="0.7"/>
+      <rect x="45" y="26" width="15" height="15" rx="2.5" fill="#D6E6FF" stroke="#0066CC" stroke-opacity="0.65"/>
+      <rect x="64" y="26" width="15" height="15" rx="2.5"/>
+      <rect x="7" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="64" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="7" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="64" y="64" width="15" height="15" rx="2.5"/>
+    </g>
+  </g>
+
+  <!-- Frame t-1 (mid) -->
+  <g transform="translate(40, 90)" filter="url(#rw-shadow)">
+    <rect x="0" y="0" width="86" height="86" rx="7" fill="#FFFFFF" stroke="#0066CC" stroke-opacity="0.58" stroke-width="1.15"/>
+    <g fill="#EDF4FF" stroke="#D2D2D7" stroke-opacity="0.65" stroke-width="0.6">
+      <rect x="7" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="7" width="15" height="15" rx="2.5" fill="#D2E3FF" stroke="#0071E3" stroke-opacity="0.65"/>
+      <rect x="64" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="7" y="26" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="26" width="15" height="15" rx="2.5" fill="#0071E3" stroke="#0071E3" stroke-opacity="0.75"/>
+      <rect x="45" y="26" width="15" height="15" rx="2.5" fill="#F8EEDB" stroke="#C96A00" stroke-opacity="0.85"/>
+      <rect x="64" y="26" width="15" height="15" rx="2.5" fill="#D2E3FF" stroke="#0071E3" stroke-opacity="0.65"/>
+      <rect x="7" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="45" width="15" height="15" rx="2.5" fill="#0071E3" stroke="#0071E3" stroke-opacity="0.75"/>
+      <rect x="64" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="7" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="64" y="64" width="15" height="15" rx="2.5"/>
+    </g>
+  </g>
+
+  <!-- Frame t (front active frame) -->
+  <g transform="translate(56, 112)" filter="url(#rw-shadow)">
+    <rect x="0" y="0" width="86" height="86" rx="7" fill="#FFFFFF" stroke="#0071E3" stroke-opacity="0.88" stroke-width="1.4"/>
+    <line x1="8" y1="0.8" x2="78" y2="0.8" stroke="#1D1D1F" stroke-opacity="0.22" stroke-width="0.8"/>
+    <g fill="#E8F1FF" stroke="#C4D0E5" stroke-opacity="0.7" stroke-width="0.65">
+      <rect x="7" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="7" width="15" height="15" rx="2.5" fill="#D6E6FF" stroke="#0066CC" stroke-opacity="0.75"/>
+      <rect x="64" y="7" width="15" height="15" rx="2.5"/>
+      <rect x="7" y="26" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="26" width="15" height="15" rx="2.5" fill="#0071E3" stroke="#0071E3" stroke-opacity="0.85"/>
+      <rect x="45" y="26" width="15" height="15" rx="2.5" fill="#C96A00" fill-opacity="0.26" stroke="#C96A00" stroke-width="1.1"/>
+      <rect x="64" y="26" width="15" height="15" rx="2.5" fill="#0071E3" stroke="#0071E3" stroke-opacity="0.85"/>
+      <rect x="7" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="45" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="45" width="15" height="15" rx="2.5" fill="#C96A00" fill-opacity="0.26" stroke="#C96A00" stroke-width="1.1"/>
+      <rect x="64" y="45" width="15" height="15" rx="2.5" fill="#C96A00" fill-opacity="0.26" stroke="#C96A00" stroke-width="1.1"/>
+      <rect x="7" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="26" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="45" y="64" width="15" height="15" rx="2.5"/>
+      <rect x="64" y="64" width="15" height="15" rx="2.5"/>
+    </g>
+    <!-- Active high-entropy token cores -->
+    <circle cx="52.5" cy="33.5" r="2.2" fill="#9A4D00"/>
+    <circle cx="52.5" cy="52.5" r="2.2" fill="#9A4D00"/>
+    <circle cx="71.5" cy="52.5" r="2.2" fill="#9A4D00"/>
+  </g>
+
+  <!-- Frame stack index -->
+  <text x="99" y="222" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#6E6E73">t−2 · t−1 · t</text>
+
+  <!-- ========================================================= -->
+  <!-- ROUTING ARROWS: Active Tokens -> Router | Static Skipped  -->
+  <!-- ========================================================= -->
+  <!-- Mid-entropy stream -->
+  <path d="M126 104 C150 104, 162 106, 187 109" fill="none" stroke="#0071E3" stroke-width="1.7" stroke-linecap="round" marker-end="url(#rw-arrow-cel)"/>
+  <!-- High-entropy active routed streams (champagne gold) -->
+  <path d="M142 146 C162 146, 165 137, 187 137" fill="none" stroke="#C96A00" stroke-width="2.1" stroke-linecap="round" marker-end="url(#rw-arrow-gold)"/>
+  <path d="M142 165 C162 165, 165 159, 187 159" fill="none" stroke="#C96A00" stroke-width="2.1" stroke-linecap="round" marker-end="url(#rw-arrow-gold)"/>
+
+  <!-- Gently fading static skip path below router -->
+  <path d="M142 187 C163 187, 174 227, 206 227 L286 227" fill="none" stroke="url(#rw-skip-fade)" stroke-width="1.6" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
+  <text x="230" y="246" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6E6E73">Static Skipped</text>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 2 (CENTER): Observatory Entropy Router Pill         -->
+  <!-- ========================================================= -->
+  <g filter="url(#rw-shadow)">
+    <rect x="191" y="76" width="78" height="130" rx="39" fill="#EAF3FF" stroke="#0071E3" stroke-opacity="0.72" stroke-width="1.35"/>
+    <rect x="195" y="80" width="70" height="122" rx="35" fill="none" stroke="#9AA6BC" stroke-opacity="0.18" stroke-width="0.9"/>
+
+    <!-- Entropy score meter tracks & bars -->
+    <g transform="translate(212, 100)">
+      <rect x="0" y="0" width="36" height="4" rx="2" fill="#EAEEF5"/>
+      <rect x="0" y="0" width="32" height="4" rx="2" fill="#C96A00"/>
+
+      <rect x="0" y="8" width="36" height="4" rx="2" fill="#EAEEF5"/>
+      <rect x="0" y="8" width="23" height="4" rx="2" fill="#0071E3"/>
+
+      <rect x="0" y="16" width="36" height="4" rx="2" fill="#EAEEF5"/>
+      <rect x="0" y="16" width="11" height="4" rx="2" fill="#0066CC" fill-opacity="0.55"/>
+
+      <!-- Threshold hairline τ -->
+      <line x1="17" y1="-2.5" x2="17" y2="22.5" stroke="#248A3D" stroke-opacity="0.75" stroke-width="1.1" stroke-dasharray="2 1.8"/>
+    </g>
+
+    <!-- Router label -->
+    <text x="230" y="145" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#1D1D1F">Entropy</text>
+    <text x="230" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#1D1D1F">Router</text>
+    <text x="230" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#C96A00">H &gt; τ</text>
+  </g>
+
+  <!-- Active routed tokens arrow: Router -> Latent Rollout -->
+  <line x1="269" y1="141" x2="299" y2="141" stroke="#C96A00" stroke-width="2.3" stroke-linecap="round" marker-end="url(#rw-arrow-gold)"/>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 3 (RIGHT): Smooth 3-Node Autoregressive Trajectory  -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="303" y="70" width="155" height="168" rx="10" fill="#FFFFFF" stroke="#0066CC" stroke-opacity="0.36" stroke-width="1.1" filter="url(#rw-shadow)"/>
+    <line x1="315" y1="70.8" x2="446" y2="70.8" stroke="#9AA6BC" stroke-opacity="0.22" stroke-width="0.9"/>
+    <text x="317" y="92" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D1D1F">Latent Rollout</text>
+
+    <!-- Soft astrometric trajectory wash curve -->
+    <path d="M330 198 Q356 174, 380 161 T430 124" fill="none" stroke="#0071E3" stroke-opacity="0.14" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Autoregressive trajectory transitions -->
+    <path d="M345 186 Q354 177, 362 172" fill="none" stroke="#0071E3" stroke-width="2" stroke-linecap="round" marker-end="url(#rw-arrow-cel)"/>
+    <path d="M396 149 Q404 142, 411 137" fill="none" stroke="#C96A00" stroke-width="2.2" stroke-linecap="round" marker-end="url(#rw-arrow-gold)"/>
+
+    <!-- Node 1: z_t -->
+    <circle cx="330" cy="198" r="18.5" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.6"/>
+    <text x="330" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1D1D1F">z<tspan dy="3" font-size="9.5">t</tspan></text>
+
+    <!-- Node 2: z_{t+1} -->
+    <circle cx="380" cy="161" r="19.5" fill="#E3EEFF" stroke="#0071E3" stroke-width="1.8"/>
+    <text x="380" y="164" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#1D1D1F">z<tspan dy="3" font-size="9.5">t+1</tspan></text>
+
+    <!-- Node 3: z_{t+2} (highlighted horizon state) -->
+    <circle cx="430" cy="124" r="24.5" fill="none" stroke="#C96A00" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="2.5 3"/>
+    <circle cx="430" cy="124" r="19.5" fill="url(#rw-node-gold)" stroke="#C96A00" stroke-width="1.9"/>
+    <text x="430" y="127" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4D00">z<tspan dy="3" font-size="9.5">t+2</tspan></text>
+  </g>
+
+  <!-- BOTTOM STAGE CAPTIONS -->
+  <text x="86" y="273" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#6E6E73">Spacetime Grid</text>
+  <text x="230" y="273" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#6E6E73">Active Routing</text>
+  <text x="380" y="273" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#6E6E73">Latent Trajectory</text>
+</svg>
