@@ -23,21 +23,21 @@
   "paragraphs": [
     [
       {
-        "text": "Hello, I am "
+        "text": "I am "
       },
       {
         "text": "Mingxi Jiang",
         "strong": true
       },
       {
-        "text": ", an "
+        "text": ", currently pursuing an "
       },
       {
-        "text": "M.S. student in Structural Engineering",
+        "text": "M.S. in Structural Engineering",
         "strong": true
       },
       {
-        "text": " at the Zhejiang University–University of Illinois Urbana-Champaign Institute (ZJUI), Zhejiang University, advised by Dr. Yasutaka Narazaki, after receiving my bachelor's degree from the College of Engineering at Huazhong Agricultural University. My research focuses on "
+        "text": " at the Zhejiang University–University of Illinois Urbana-Champaign Institute (ZJUI), Zhejiang University, advised by Dr. Yasutaka Narazaki. Previously, I received my bachelor's degree from the College of Engineering at Huazhong Agricultural University. My research focuses on "
       },
       {
         "text": "embodied intelligence and humanoid robotics",
