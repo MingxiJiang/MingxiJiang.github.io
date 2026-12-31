@@ -22,6 +22,7 @@ function githubHeaders(token, accept = "application/vnd.github+json") {
 
 async function githubJson(url, token, options = {}) {
   const response = await fetch(url, {
+    cache: "no-store",
     ...options,
     headers: {
       ...githubHeaders(token),
@@ -81,7 +82,7 @@ export async function loadRemoteConfigs({ token, owner, repo, branch = "main", f
       try {
         const res = await fetch(
           `${GITHUB_API}/repos/${cleanOwner}/${cleanRepo}/contents/config/${encodeURIComponent(filename)}?ref=${ref}`,
-          { headers: githubHeaders(token, "application/vnd.github.raw+json") },
+          { cache: "no-store", headers: githubHeaders(token, "application/vnd.github.raw+json") },
         );
         if (!res.ok) return;
         const raw = await res.text();
@@ -115,11 +116,6 @@ export async function publishAtomicCommit({
   const cleanRepo = encodeURIComponent(repo.trim());
   const baseUrl = `${GITHUB_API}/repos/${cleanOwner}/${cleanRepo}`;
 
-  const refData = await githubJson(`${baseUrl}/git/ref/heads/${encodeURIComponent(branch)}`, token);
-  const headCommitSha = refData.object.sha;
-  const headCommit = await githubJson(`${baseUrl}/git/commits/${headCommitSha}`, token);
-  const baseTreeSha = headCommit.tree.sha;
-
   const blobEntries = [];
 
   for (const [filename, data] of Object.entries(configs || {})) {
@@ -149,29 +145,48 @@ export async function publishAtomicCommit({
     });
   }
 
-  const newTree = await githubJson(`${baseUrl}/git/trees`, token, {
-    method: "POST",
-    body: JSON.stringify({ base_tree: baseTreeSha, tree: blobEntries }),
-  });
+  const commitOntoLatestHead = async () => {
+    const refData = await githubJson(
+      `${baseUrl}/git/ref/heads/${encodeURIComponent(branch)}?t=${Date.now()}`,
+      token,
+    );
+    const headCommitSha = refData.object.sha;
+    const headCommit = await githubJson(`${baseUrl}/git/commits/${headCommitSha}`, token);
+    const baseTreeSha = headCommit.tree.sha;
 
-  const newCommit = await githubJson(`${baseUrl}/git/commits`, token, {
-    method: "POST",
-    body: JSON.stringify({
-      message: message || "Update homepage content via Owner Studio",
-      tree: newTree.sha,
-      parents: [headCommitSha],
-    }),
-  });
+    const newTree = await githubJson(`${baseUrl}/git/trees`, token, {
+      method: "POST",
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: blobEntries }),
+    });
 
-  await githubJson(`${baseUrl}/git/refs/heads/${encodeURIComponent(branch)}`, token, {
-    method: "PATCH",
-    body: JSON.stringify({ sha: newCommit.sha, force: false }),
-  });
+    const newCommit = await githubJson(`${baseUrl}/git/commits`, token, {
+      method: "POST",
+      body: JSON.stringify({
+        message: message || "Update homepage content via Owner Studio",
+        tree: newTree.sha,
+        parents: [headCommitSha],
+      }),
+    });
 
-  return {
-    commitSha: newCommit.sha,
-    commitUrl: `https://github.com/${owner.trim()}/${repo.trim()}/commit/${newCommit.sha}`,
+    await githubJson(`${baseUrl}/git/refs/heads/${encodeURIComponent(branch)}`, token, {
+      method: "PATCH",
+      body: JSON.stringify({ sha: newCommit.sha, force: false }),
+    });
+
+    return {
+      commitSha: newCommit.sha,
+      commitUrl: `https://github.com/${owner.trim()}/${repo.trim()}/commit/${newCommit.sha}`,
+    };
   };
+
+  try {
+    return await commitOntoLatestHead();
+  } catch (error) {
+    if (error?.status === 422 || /fast forward/i.test(error?.message || "")) {
+      return await commitOntoLatestHead();
+    }
+    throw error;
+  }
 }
 
 export async function pollLatestWorkflowRun({ token, owner, repo, commitSha }) {
