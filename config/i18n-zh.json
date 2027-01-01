@@ -69,7 +69,7 @@
       },
       {
         "icon": "landmark",
-        "text": "浙江大学/ 课题组：structures-autonomy-lab"
+        "text": "浙江大学 ZJUI · structures-autonomy-lab"
       },
       {
         "icon": "compass",
@@ -82,7 +82,7 @@
     }
   },
   "about": {
-    "affiliation": "浙江大学structures-autonomy-lab",
+    "affiliation": "浙江大学 · structures-autonomy-lab",
     "status": "寻求：科研合作、公司实习",
     "headline": [
       {
@@ -132,7 +132,7 @@
       ],
       [
         {
-          "text": "我早期的研究主要聚焦于农业机器人的视觉感知，涉及采摘机器人视觉单元开发、目标检测与实例分割网络优化。迄今已发表SCI、EI 收录论文共 "
+          "text": "我早期的研究主要聚焦于农业机器人的视觉感知，涉及采摘机器人视觉单元开发、目标检测与实例分割网络优化。迄今已发表 SCI、EI 收录论文共 "
         },
         {
           "text": "3 篇",
@@ -209,10 +209,10 @@
   ],
   "experience": [
     {
-      "organization": "structures-autonomy-lab/浙江大学",
-      "period": "2026.09-至今",
-      "location": "ZJUI institute 1C 102",
-      "role": "M.S/ 硕士研究生",
+      "organization": "structures-autonomy-lab · 浙江大学",
+      "period": "2026.09 — 至今",
+      "location": "ZJUI Institute 1C 102",
+      "role": "硕士研究生",
       "details": [
         {
           "label": "内容概述：",
@@ -221,9 +221,9 @@
       ]
     },
     {
-      "organization": "Agricultural Robot Laboratory /华中农业大学",
-      "period": "2021.09-2026.08",
-      "location": "新工科大楼G203",
+      "organization": "Agricultural Robot Laboratory · 华中农业大学",
+      "period": "2021.09 — 2026.08",
+      "location": "新工科大楼 G203",
       "role": "Research Assistant",
       "details": [
         {
@@ -253,13 +253,13 @@
   ],
   "awards": [
     {
-      "title": "“天鹅杯”第十届国际大学生智能农业装备创新大赛-全国特等奖",
+      "title": "“天鹅杯”第十届国际大学生智能农业装备创新大赛 · 全国特等奖",
       "organization": "",
       "year": "2025.05",
       "description": ""
     },
     {
-      "title": "“六百光年林”第十五届全国大学生节能减排社会实践与科技竞赛-全国三等奖",
+      "title": "“六百光年林”第十五届全国大学生节能减排社会实践与科技竞赛 · 全国三等奖",
       "organization": "",
       "year": "2022.03",
       "description": ""

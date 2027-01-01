@@ -1,11 +1,11 @@
-/* ======== Global ======== */
+/* ======== Dayos Global Canvas, Top-Arc Dark Curtain & Choreography ======== */
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  background-color: var(--band-white);
+  font-family: var(--font-suisseintl);
+  background-color: var(--page-bg);
   color: var(--page-text);
-  line-height: 1.62;
-  font-size: 0.96rem;
+  line-height: 1.5;
+  font-size: 16px;
 }
 
 html,
@@ -22,12 +22,11 @@ video {
   user-select: none;
 }
 
-/* ======== Apple.com/iPhone Full-Viewport Alternating Bands ======== */
 .App {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--band-white);
+  background: var(--page-bg);
 }
 
 .apple-main {
@@ -37,9 +36,31 @@ video {
   flex-direction: column;
 }
 
+/* ======== Progressive Scroll Reveal (Subtle Studio Restraint) ======== */
+html.has-reveal [data-reveal] {
+  opacity: 0.16;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms var(--ease-apple) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-apple) var(--reveal-delay, 0ms);
+}
+
+html.has-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ======== Bands & Rhythm ======== */
 .apple-band {
   width: 100%;
-  padding: 88px 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -47,82 +68,130 @@ video {
   overflow-x: clip;
 }
 
-.apple-band.is-white {
-  background: var(--band-white);
-}
-
+.apple-band.is-canvas,
+.apple-band.is-white,
 .apple-band.is-stone {
-  background: var(--band-stone);
+  background: var(--page-bg);
 }
 
 .apple-band.is-hero-band {
-  padding: 96px 0 78px;
+  padding: 108px 0 60px;
+}
+
+/* Giant Continuous Carbon Black Top-Arc Curtain (00:03.00 -> 00:16.00) */
+.apple-band.dayos-dark-curtain {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 52px 52px 0 0;
+  padding: 88px 0 108px;
+}
+
+:root[data-theme="dark"] .apple-band.dayos-dark-curtain {
+  background: #000000;
+  border-top: 1px solid #242428;
+}
+
+.dayos-dark-curtain .card-title {
+  color: #ffffff;
+}
+
+.dayos-dark-curtain strong {
+  color: #ffffff;
+}
+
+.dayos-dark-curtain a:focus-visible,
+.dayos-dark-curtain button:focus-visible {
+  outline-color: var(--color-mint-chip);
+}
+
+.dayos-curtain-section {
+  margin-top: 96px;
+}
+
+.apple-band.is-cv-band {
+  padding: 92px 0 104px;
 }
 
 .apple-band.is-closing-band {
-  padding: 88px 0 56px;
+  padding: 0 0 96px;
 }
 
 .apple-band.is-life-band {
-  padding: 84px 0 72px;
+  padding: 120px 0 88px;
   flex: 1 0 auto;
+  background: var(--page-bg);
 }
 
 .apple-stage {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 28px;
   box-sizing: border-box;
 }
 
+.apple-stage.is-hero-stage {
+  max-width: 1300px;
+}
+
 .apple-stage.is-life-stage {
-  max-width: 980px;
+  max-width: 1000px;
 }
 
 section,
-section[id] {
-  scroll-margin-top: 64px;
+section[id],
+div[id] {
+  scroll-margin-top: 112px;
 }
 
 /* ======== Responsive Rhythm ======== */
 @media (max-width: 960px) {
-  .apple-band {
-    padding: 68px 0;
+  .apple-band.is-hero-band {
+    padding: 96px 0 48px;
   }
 
-  .apple-band.is-hero-band {
-    padding: 78px 0 56px;
+  .apple-band.dayos-dark-curtain {
+    border-radius: 40px 40px 0 0;
+    padding: 68px 0 84px;
+  }
+
+  .dayos-curtain-section {
+    margin-top: 76px;
+  }
+
+  .apple-band.is-cv-band {
+    padding: 72px 0 80px;
   }
 
   .apple-band.is-closing-band {
-    padding: 68px 0 44px;
+    padding: 0 0 76px;
   }
 
   .apple-band.is-life-band {
-    padding: 72px 0 56px;
-  }
-
-  .apple-stage {
-    padding: 0 24px;
+    padding: 104px 0 64px;
   }
 }
 
 @media (max-width: 600px) {
-  .apple-band {
-    padding: 56px 0;
+  .apple-band.is-hero-band {
+    padding: 88px 0 40px;
   }
 
-  .apple-band.is-hero-band {
-    padding: 68px 0 44px;
+  .apple-band.dayos-dark-curtain {
+    border-radius: 30px 30px 0 0;
+    padding: 52px 0 68px;
+  }
+
+  .dayos-curtain-section {
+    margin-top: 56px;
+  }
+
+  .apple-band.is-cv-band {
+    padding: 56px 0 64px;
   }
 
   .apple-band.is-closing-band {
-    padding: 56px 0 36px;
-  }
-
-  .apple-band.is-life-band {
-    padding: 64px 0 44px;
+    padding: 0 0 64px;
   }
 
   .apple-stage {

@@ -1,14 +1,14 @@
 {
-  "--theme-color": "#2d5a4c",
-  "--theme-text-color": "#2a5146",
-  "--theme-color-hover": "#25463f",
-  "--theme-color-soft": "#628379",
-  "--theme-color-pale": "#c4d1cd",
-  "--theme-color-border": "#9eb3ad",
-  "--theme-color-surface": "#ecf0ef",
-  "--theme-color-surface-soft": "#f5f7f6",
-  "--theme-color-surface-strong": "#e0e6e4",
-  "--theme-color-translucent": "rgba(45, 90, 76, 0.12)",
-  "--theme-action-color": "#2d5a4c",
-  "--theme-action-hover": "#274c43"
+  "--theme-color": "#000000",
+  "--theme-text-color": "#000000",
+  "--theme-color-hover": "#2f2f2f",
+  "--theme-color-soft": "#444444",
+  "--theme-color-pale": "#d1ffca",
+  "--theme-color-border": "#c6c6c6",
+  "--theme-color-surface": "#d1ffca",
+  "--theme-color-surface-soft": "#f3f3f3",
+  "--theme-color-surface-strong": "#d1ffca",
+  "--theme-color-translucent": "rgba(209, 255, 202, 0.7)",
+  "--theme-action-color": "#000000",
+  "--theme-action-hover": "#2f2f2f"
 }

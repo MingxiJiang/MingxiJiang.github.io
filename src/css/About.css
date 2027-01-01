@@ -1,85 +1,121 @@
-/* ======== Hero Stage Editorial Thesis Module ======== */
-.about-thesis-block {
-  margin: 0;
-  padding: 0;
+/* ======== Dark Curtain (#000000) — Typographic Research Pillars & Biography ======== */
+.dayos-curtain-opening {
+  width: 100%;
 }
 
-.about-meta-strip {
+/* Pure Typographic 3-Column Research Pillars */
+.dayos-pillars-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  align-items: start;
+}
+
+.dayos-pillar-col {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.15rem;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border-top: 1px solid #303038;
+  padding-top: 22px;
 }
 
-.about-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.84rem;
-  border-radius: 980px;
-  border: 0;
-  background: rgba(52, 199, 89, 0.13);
-  color: #1c7c35;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  line-height: 1.3;
+.dayos-pillar-index {
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #8e8e96;
+  margin-bottom: 12px;
 }
 
-:root[data-theme="dark"] .about-status-pill {
-  background: rgba(48, 209, 88, 0.18);
-  color: #6ce88d;
-}
-
-.about-status-dot {
-  width: 6.5px;
-  height: 6.5px;
-  border-radius: 50%;
-  background: #34c759;
-  flex: 0 0 auto;
-}
-
-.about-headline {
-  margin: 0 0 1.3rem;
-  max-width: 24ch;
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 2.85vw, 2.48rem);
+.dayos-pillar-title {
+  margin: 0;
+  font-family: var(--font-suisseintlcond);
+  font-size: clamp(2rem, 3vw, 2.65rem);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.03em;
-  color: var(--page-text);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
   text-wrap: balance;
 }
 
-.about-headline em {
-  font-style: normal;
-  font-weight: 700;
-  color: var(--theme-color);
+:root[data-lang="zh"] .dayos-pillar-title {
+  font-family: var(--font-suisseintl);
+  font-size: clamp(1.38rem, 2vw, 1.72rem);
+  font-weight: 750;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
 
-.about-headline strong {
-  font-weight: 700;
-  color: var(--page-text);
+/* Calm Asymmetric Editorial Biography */
+.dayos-bio-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.36fr) minmax(0, 0.64fr);
+  gap: 32px 56px;
+  align-items: start;
 }
 
-:root[data-lang="zh"] .about-headline {
-  font-size: clamp(1.66rem, 2.5vw, 2.24rem);
-  font-weight: 700;
-  line-height: 1.26;
-  letter-spacing: -0.018em;
+.dayos-pillars-trio + .dayos-bio-layout {
+  margin-top: 96px;
+  padding-top: 80px;
+  border-top: 1px solid #1f1f24;
+}
+
+.dayos-bio-aside {
+  min-width: 0;
+}
+
+.dayos-bio-aside .card-title {
+  margin: 0;
+}
+
+.dayos-epigraph {
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.dayos-epigraph blockquote {
+  margin: 0;
+  color: #8e8e96;
+  font-family: var(--font-suisseintl);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+.dayos-epigraph p {
+  margin: 0;
+}
+
+.dayos-epigraph footer {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #71717a;
+}
+
+.dayos-bio-main {
+  min-width: 0;
+  max-width: 64ch;
 }
 
 .intro-text {
   text-align: left;
-  font-size: 1rem;
-  line-height: 1.72;
-  color: var(--page-secondary);
-  max-width: 60ch;
+  font-family: var(--font-suisseintl);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.82;
+  color: #cccccc;
 }
 
 .intro-text p {
-  margin: 0 0 0.9rem;
+  margin: 0 0 20px;
 }
 
 .intro-text p:last-child {
@@ -87,53 +123,56 @@
 }
 
 .intro-text strong {
-  color: var(--page-text);
+  color: #ffffff;
   font-weight: 600;
 }
 
 .intro-text a {
-  color: var(--theme-text-color);
+  color: #e5e5e5;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(209, 255, 202, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 180ms var(--ease-apple),
+    text-decoration-color 180ms var(--ease-apple);
 }
 
 .intro-text a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: #d1ffca;
+  text-decoration-color: #d1ffca;
 }
 
-.about-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 1.45rem;
+@media (max-width: 900px) {
+  .dayos-pillars-trio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .dayos-bio-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .dayos-pillars-trio + .dayos-bio-layout {
+    margin-top: 72px;
+    padding-top: 64px;
+  }
 }
 
-.pillar-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.36rem;
-  padding: 0.44rem 0.92rem;
-  border-radius: 980px;
-  border: 0;
-  background: var(--card-on-stone);
-  color: var(--page-text);
-  font-family: var(--font-sans);
-  font-size: 0.81rem;
-  font-weight: 560;
-  line-height: 1.25;
-  cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.045);
-}
+@media (max-width: 640px) {
+  .dayos-pillars-trio {
+    gap: 32px;
+  }
 
-.pillar-chip:hover {
-  background: var(--theme-color-surface);
-  color: var(--theme-text-color);
-}
+  .dayos-pillars-trio + .dayos-bio-layout {
+    margin-top: 56px;
+    padding-top: 48px;
+  }
 
-.pillar-chip-icon {
-  width: 0.84rem;
-  height: 0.84rem;
-  flex: 0 0 auto;
-  color: var(--theme-text-color);
-  stroke-width: 1.9;
+  .intro-text {
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
 }

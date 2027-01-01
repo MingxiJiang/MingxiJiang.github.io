@@ -27,7 +27,7 @@ export default function Footer({ onOpenStudio }) {
   }, []);
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-header-theme="dark">
       <div className="site-footer-inner">
         <div className="footer-breadcrumb" aria-label="Breadcrumb">
           <span className="footer-brand-crumb">{isZh ? "学术主页" : "Academic Homepage"}</span>

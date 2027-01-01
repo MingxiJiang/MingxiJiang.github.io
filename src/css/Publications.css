@@ -1,162 +1,99 @@
-/* ======== Header & macOS Segmented Control ======== */
+/* ======== Dayos Carbon Black Curtain (#000000) — Flagship Publications & Figure Plates ======== */
+#publications {
+  padding-top: 84px;
+  border-top: 1px solid #222226;
+}
+
 .publications-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px 24px;
-  margin: 0 0 36px;
+  margin: 0 0 40px;
 }
 
 .publications-header .card-title {
   flex: 0 0 auto;
   margin: 0;
+  color: #ffffff;
 }
 
+/* Monochrome Filter Capsule with Mint Active Pill */
 .pub-filter-bar {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 980px;
-  background: rgba(118, 118, 128, 0.12);
-}
-
-:root[data-theme="dark"] .pub-filter-bar {
-  background: rgba(118, 118, 128, 0.24);
+  gap: 4px;
+  padding: 5px;
+  border-radius: 64px;
+  background: #141416;
+  border: 1px solid #2b2b30;
 }
 
 .pub-filter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.36rem 0.9rem;
+  gap: 5px;
+  padding: 7px 14px;
   border: 0;
-  border-radius: 980px;
+  border-radius: 64px;
   background: transparent;
-  color: var(--page-secondary);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
+  color: #b8b8be;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 220ms var(--ease-apple), color 200ms var(--ease-apple), box-shadow 220ms var(--ease-apple);
+  box-shadow: none;
+  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
 }
 
 .pub-filter-pill:hover {
-  color: var(--page-text);
+  background: #242429;
+  color: #ffffff;
 }
 
 .pub-filter-pill.is-active {
-  background: var(--card-on-stone);
-  color: var(--page-text);
+  background: var(--color-mint-chip);
+  color: #000000;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-:root[data-theme="dark"] .pub-filter-pill.is-active {
-  background: #3a3a3c;
-  color: #f5f5f7;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
 }
 
 .pub-filter-count {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-family: var(--font-suisseintlmono);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
-  opacity: 0.65;
+  opacity: 0.72;
 }
 
-/* ======== Full-Stage Apple Product Feature Publication Cards ======== */
+/* ======== 00:12.5 "INTRODUCING HERO" Open-Dark 2-Column Split ======== */
 .publications-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 64px;
 }
 
 .publication-card {
   display: grid;
-  grid-template-columns: 376px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 44px 56px;
   align-items: center;
-  padding: 34px 40px;
-  background: var(--card-on-white);
+  padding: 12px 0;
+  background: transparent;
   border: 0;
-  border-radius: 30px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
-  transition: transform 320ms var(--ease-apple), box-shadow 320ms var(--ease-apple);
+  border-radius: 0;
+  box-shadow: none;
 }
 
-:root[data-theme="dark"] .publication-card {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+.publication-card + .publication-card {
+  padding-top: 56px;
+  border-top: 1px solid #1f1f24;
 }
 
-.publication-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* ======== Keynote Figure Mount ======== */
-.publication-figure-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  margin: 0;
-  padding: 8px;
-  box-sizing: border-box;
-  overflow: hidden;
-  border: 0;
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
-}
-
-.publication-figure-frame.is-interactive {
-  cursor: pointer;
-}
-
-.publication-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 12px;
-  transition: transform 420ms var(--ease-apple);
-}
-
-.publication-card:hover .publication-image {
-  transform: scale(1.02);
-}
-
-.publication-figure-hint {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  padding: 5px 11px;
-  border: 0;
-  border-radius: 980px;
-  background: rgba(29, 29, 31, 0.86);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 600;
-  opacity: 0;
-  transition: opacity 200ms var(--ease-apple);
-  pointer-events: none;
-}
-
-.publication-figure-frame.is-interactive:hover .publication-figure-hint,
-.publication-figure-frame.is-interactive:focus-visible .publication-figure-hint {
-  opacity: 1;
-}
-
-/* ======== Card Content ======== */
+/* ======== Left Editorial Copy Column ======== */
 .publication-content {
   min-width: 0;
   display: flex;
@@ -167,62 +104,60 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 8px;
 }
 
 .venue-tag {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
-  border-radius: 980px;
-  background: var(--card-on-stone);
-  color: var(--theme-text-color);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 64px;
+  background: var(--color-mint-chip);
+  color: #000000;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.3;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
-.venue-tag.preprint,
 .venue-tag.ccf {
-  background: var(--card-on-stone);
-  color: var(--page-secondary);
-  font-weight: 560;
+  background: #242429;
+  color: #e5e5e5;
 }
 
 .publication-author-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 4px 11px;
-  border: 0;
-  border-radius: 980px;
-  background: rgba(191, 72, 0, 0.1);
-  color: var(--apple-new-badge);
-  font-size: 0.74rem;
-  font-weight: 650;
+  gap: 5px;
+  padding: 5px 13px;
+  border: 1px solid #32323a;
+  border-radius: 64px;
+  background: #1a1a1f;
+  color: #f4f4f5;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.3;
 }
 
-:root[data-theme="dark"] .publication-author-tag {
-  background: rgba(255, 159, 10, 0.16);
-}
-
 .publication-author-tag.is-citation {
-  background: var(--card-on-stone);
-  color: var(--page-secondary);
-  font-weight: 560;
+  background: #151519;
+  border-color: #2d2d34;
+  color: #c6c6cc;
+  font-weight: 500;
 }
 
 .publication-title {
-  margin: 0.72rem 0 0;
-  color: var(--page-text);
-  font-family: var(--font-display);
-  font-size: clamp(1.22rem, 1.85vw, 1.48rem);
-  font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.022em;
+  margin: 18px 0 0;
+  color: #ffffff;
+  font-family: var(--font-suisseintl);
+  font-size: clamp(1.42rem, 2.25vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -235,123 +170,127 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: color 180ms var(--ease-apple);
+  transition: color 160ms var(--ease-apple);
 }
 
 .publication-abstract-trigger:hover {
-  color: var(--theme-text-color);
+  color: var(--color-mint-chip);
 }
 
 .publication-author-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.45rem;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .publication-authors {
   margin: 0;
-  color: var(--page-muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
+  color: #97979f;
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 .publication-authors strong {
-  color: var(--page-text);
+  color: #ffffff;
   font-weight: 600;
 }
 
 .publication-summary {
-  margin: 0.62rem 0 0;
-  color: var(--page-secondary);
-  font-size: 0.94rem;
-  line-height: 1.66;
-  max-width: 62ch;
+  margin: 16px 0 0;
+  color: #c6c6cc;
+  font-size: 15.5px;
+  line-height: 1.68;
+  max-width: 58ch;
 }
 
 .publication-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.78rem;
+  gap: 6px;
+  margin-top: 18px;
 }
 
 .tag-item-show {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--page-muted);
-  padding: 3px 10px;
-  border-radius: 980px;
-  background: var(--card-on-stone);
+  font-family: var(--font-suisseintlmono);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #c6c6cc;
+  padding: 4px 12px;
+  border-radius: 64px;
+  background: #1a1a1e;
 }
 
 .tag-item-show.is-matched {
-  color: var(--theme-text-color);
-  background: var(--theme-color-surface);
+  color: #000000;
+  background: var(--color-mint-chip);
   font-weight: 600;
 }
 
-/* ======== Apple.com/iPhone Primary + Secondary Action Row ======== */
+/* Pure-White 8px Primary CTA (00:13.5 "Book an intro") + Dark Secondary Buttons (00:15.0) */
 .publication-links {
   position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1.1rem;
+  gap: 10px;
+  margin-top: 26px;
 }
 
 .publication-links a,
 .publication-links button {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.46rem 1.05rem;
-  border: 0;
-  border-radius: 980px;
-  background: var(--card-on-stone);
-  color: var(--page-text);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 560;
-  line-height: 1.25;
-  cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.045);
-}
-
-.publication-links .publication-preview-btn {
-  background: var(--theme-action-color);
+  gap: 6px;
+  padding: 10px 15px;
+  border: 1px solid #2d2d34;
+  border-radius: 8px;
+  background: #151519;
   color: #ffffff;
+  font-family: var(--font-suisseintl);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
   box-shadow: none;
+  transition: background-color 160ms var(--ease-apple), border-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
 }
 
 .publication-links a:hover,
 .publication-links button:hover {
-  background: var(--surface-pill);
-  color: var(--page-text);
+  background: #23232a;
+  border-color: #4a4a55;
+  color: var(--color-mint-chip);
+}
+
+.publication-links .publication-preview-btn {
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  box-shadow: none;
 }
 
 .publication-links .publication-preview-btn:hover {
-  background: var(--theme-action-hover);
-  color: #ffffff;
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .publication-links svg {
-  width: 0.86rem;
-  height: 0.86rem;
-  stroke-width: 1.85;
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.9;
   flex: 0 0 auto;
 }
 
 .publication-links button.is-copied {
-  background: rgba(52, 199, 89, 0.14);
-  color: #1c7c35;
-}
-
-:root[data-theme="dark"] .publication-links button.is-copied {
-  background: rgba(48, 209, 88, 0.18);
-  color: #6ce88d;
+  background: var(--color-mint-chip);
+  border-color: var(--color-mint-chip);
+  color: #000000;
 }
 
 .publication-citation-preview {
@@ -360,23 +299,24 @@
   bottom: calc(100% + 10px);
   z-index: 20;
   width: min(460px, 84vw);
-  padding: 0.85rem 1rem;
+  padding: 14px 16px;
   border-radius: 16px;
-  background: var(--card-on-stone);
-  color: var(--page-secondary);
-  box-shadow: var(--shadow-card-hover);
-  font-size: 0.76rem;
+  border: 1px solid #3a3a42;
+  background: #16161a;
+  color: #e5e5e5;
+  box-shadow: none;
+  font-size: 12px;
   line-height: 1.55;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 180ms var(--ease-apple);
+  transition: opacity 160ms var(--ease-apple);
 }
 
 .publication-citation-preview.is-bibtex {
   white-space: pre-wrap;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-suisseintlmono);
+  font-size: 11.5px;
   line-height: 1.48;
 }
 
@@ -386,24 +326,88 @@
   visibility: visible;
 }
 
-:root[data-theme="dark"] .publication-figure-frame {
-  background: #ececf0;
+/* ======== Right Scientific Figure Plate (Matte Paper Mount) ======== */
+.publication-plate {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-:root[data-theme="dark"] .publication-image {
-  filter: brightness(0.95);
+.publication-figure-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  margin: 0;
+  padding: 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: none;
 }
 
-@media (max-width: 960px) {
-  .publication-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 26px 24px;
-    border-radius: 26px;
+.publication-figure-frame.is-interactive {
+  cursor: pointer;
+}
+
+.publication-figure-frame.is-interactive:focus-visible {
+  outline: 2px solid var(--color-mint-chip);
+  outline-offset: 4px;
+}
+
+.publication-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+  transition: transform 320ms var(--ease-apple);
+}
+
+.publication-figure-frame.is-interactive:hover .publication-image {
+  transform: scale(1.012);
+}
+
+.publication-plate-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  padding: 0 2px;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  letter-spacing: -0.015em;
+  color: #8e8e96;
+}
+
+.publication-plate-hint {
+  transition: color 160ms var(--ease-apple);
+}
+
+.publication-plate:has(.publication-figure-frame.is-interactive:hover) .publication-plate-hint,
+.publication-plate:has(.publication-figure-frame.is-interactive:focus-visible) .publication-plate-hint {
+  color: var(--color-mint-chip);
+}
+
+@media (max-width: 980px) {
+  #publications {
+    padding-top: 64px;
   }
 
-  .publication-figure-frame {
-    max-width: 520px;
+  .publication-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .publication-plate {
+    max-width: 640px;
   }
 }
 
@@ -413,8 +417,8 @@
     margin-bottom: 24px;
   }
 
-  .publication-card {
-    padding: 20px 18px;
-    border-radius: 22px;
+  .publication-figure-frame {
+    padding: 12px;
+    border-radius: 16px;
   }
 }

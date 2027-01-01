@@ -5,10 +5,20 @@ import { FaGoogleScholar } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { RiInstagramFill } from "react-icons/ri";
 import { TbBrandOpenai } from "react-icons/tb";
-import { Camera, Check, ChevronRight, Compass, Copy, FileText, Landmark, Layers, Mail, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  Camera,
+  Check,
+  Compass,
+  Copy,
+  FileText,
+  Landmark,
+  Layers,
+  Mail,
+  Sparkles,
+} from "lucide-react";
 import { useSiteConfig } from "../siteConfig";
 import useLanguage from "../hooks/useLanguage";
-import About from "./About";
 
 const loadResumePreview = () => import("./ResumePreview");
 const ResumePreview = lazy(loadResumePreview);
@@ -39,19 +49,25 @@ export default function Hero() {
 
   const zhName = zh.hero?.name;
   const displayName = isZh && zhName ? zhName : hero.name;
-  const secondaryName = zhName && zhName !== hero.name
-    ? (isZh ? hero.name : zhName)
-    : null;
   const displayTitle = isZh && zh.hero?.title ? zh.hero.title : hero.title;
   const displayAffiliation = isZh && zh.about?.affiliation ? zh.about.affiliation : about.affiliation;
+  const displayStatus = isZh && zh.about?.status ? zh.about.status : about.status;
+  const displayHeadline = isZh && Array.isArray(zh.about?.headline) && zh.about.headline.length
+    ? zh.about.headline
+    : about.headline;
   const displayDescriptions = isZh && Array.isArray(zh.hero?.descriptions) && zh.hero.descriptions.length === hero.descriptions.length
     ? zh.hero.descriptions
     : hero.descriptions;
-  const quote = isZh && zh.about?.quote ? zh.about.quote : about.quote;
+
+  const roleLine = [displayTitle, displayAffiliation].filter(Boolean).join(" · ");
+  const headlineText = Array.isArray(displayHeadline)
+    ? displayHeadline.map((segment) => segment.text).join("").trim()
+    : "";
 
   const emailUrl = hero.socialLinks.find((item) => item.icon === "email")?.url;
   const emailAddress = emailUrl ? emailUrl.replace(/^mailto:/i, "").split("?")[0].trim() : "";
   const copiedLabel = isZh ? (zh.ui.actions?.emailCopied ?? "已复制") : "Copied";
+  const buildDate = import.meta.env.VITE_BUILD_DATE;
 
   useEffect(() => () => {
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
@@ -92,142 +108,145 @@ export default function Hero() {
     }
   };
 
-  const ctaBar = (
-    <div className="iphone-cta-row">
-      {hero.primaryLinks.map((link, index) => {
-        const label = isZh ? (zh.hero?.primaryLinks?.[link.label] ?? link.label) : link.label;
-        const isPrimary = index === 0;
-        return (
-          <a
-            className={isPrimary ? "iphone-cta-primary" : "iphone-cta-chevron"}
-            href={link.url}
-            target="_blank"
-            rel="noreferrer"
-            key={link.label}
-            aria-haspopup={link.preview === "pdf" ? "dialog" : undefined}
-            onPointerEnter={() => { if (link.preview === "pdf") void loadResumePreview(); }}
-            onFocus={() => { if (link.preview === "pdf") void loadResumePreview(); }}
-            onClick={(event) => {
-              if (link.preview === "pdf" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-                event.preventDefault();
-                setPreview(link);
-              }
-            }}
-          >
-            {isPrimary && link.preview === "pdf" && <FileText size={15} strokeWidth={1.85} aria-hidden="true" />}
-            {isPrimary && link.preview !== "pdf" && /scholar/i.test(link.label) && <FaGoogleScholar size={14} aria-hidden="true" />}
-            <span>{label}</span>
-            {!isPrimary && <ChevronRight className="cta-chevron-icon" size={16} strokeWidth={2.2} aria-hidden="true" />}
-          </a>
-        );
-      })}
-      {emailAddress && (
-        <button
-          type="button"
-          className={`email-copy-pill${emailCopied ? " is-copied" : ""}`}
-          onClick={handleCopyEmail}
-          aria-label={
-            emailCopied
-              ? copiedLabel
-              : (isZh ? `复制邮箱 ${emailAddress}` : `Copy email address ${emailAddress}`)
-          }
-          title={isZh ? "点击复制邮箱" : "Click to copy email"}
-        >
-          <Mail className="email-pill-icon" aria-hidden="true" />
-          <span className="email-pill-text">
-            {emailCopied ? copiedLabel : emailAddress}
-          </span>
-          <span className="email-pill-action" aria-hidden="true">
-            {emailCopied ? <Check /> : <Copy />}
-          </span>
-        </button>
-      )}
-    </div>
-  );
-
   return (
-    <section className="iphone-opening" id="about" aria-labelledby="hero-display-name">
-      <div className="iphone-stage-header">
-        <div className="iphone-title-col">
-          <h1 className="iphone-hero-title" id="hero-display-name">{displayName}</h1>
-          {secondaryName && (
-            <span className="iphone-hero-alt" lang={isZh ? "en" : "zh-CN"}>
-              {secondaryName}
+    <section className="dayos-open-hero" id="about" aria-labelledby="hero-display-name">
+      <div className="dayos-hero-copy">
+        {displayStatus && (
+          <div className="dayos-hero-meta">
+            <span className="about-status-pill">
+              <span className="about-status-dot" aria-hidden="true" />
+              <span>{displayStatus}</span>
+            </span>
+          </div>
+        )}
+
+        <div className="hero-identity-block">
+          <h1 className="iphone-hero-title" id="hero-display-name">
+            {displayName}
+          </h1>
+          {isZh && zhName && (
+            <span className="hero-en-subname" lang="en">
+              {hero.name}
             </span>
           )}
         </div>
-        <div className="iphone-tagline-col">
-          <div className="iphone-hero-tagline">{displayTitle}</div>
-          {displayAffiliation && (
-            <div className="iphone-hero-affiliation">{displayAffiliation}</div>
+
+        {roleLine && (
+          <p className="dayos-hero-role-line">{roleLine}</p>
+        )}
+
+        {headlineText && (
+          <p className="dayos-hero-motto">{headlineText}</p>
+        )}
+
+        <div className="iphone-cta-row">
+          {hero.primaryLinks.map((link, index) => {
+            const label = isZh ? (zh.hero?.primaryLinks?.[link.label] ?? link.label) : link.label;
+            const isPrimary = index === 0;
+            return (
+              <a
+                className={isPrimary ? "iphone-cta-primary" : "iphone-cta-chevron"}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                key={link.label}
+                aria-haspopup={link.preview === "pdf" ? "dialog" : undefined}
+                onPointerEnter={() => { if (link.preview === "pdf") void loadResumePreview(); }}
+                onFocus={() => { if (link.preview === "pdf") void loadResumePreview(); }}
+                onClick={(event) => {
+                  if (link.preview === "pdf" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+                    event.preventDefault();
+                    setPreview(link);
+                  }
+                }}
+              >
+                {isPrimary && link.preview === "pdf" && <FileText size={16} strokeWidth={1.85} aria-hidden="true" />}
+                {isPrimary && link.preview !== "pdf" && /scholar/i.test(link.label) && <FaGoogleScholar size={15} aria-hidden="true" />}
+                <span>{label}</span>
+                <ArrowUpRight className="cta-chevron-icon" size={16} strokeWidth={2} aria-hidden="true" />
+              </a>
+            );
+          })}
+          {emailAddress && (
+            <button
+              type="button"
+              className={`email-copy-pill${emailCopied ? " is-copied" : ""}`}
+              onClick={handleCopyEmail}
+              aria-label={
+                emailCopied
+                  ? copiedLabel
+                  : (isZh ? `复制邮箱 ${emailAddress}` : `Copy email address ${emailAddress}`)
+              }
+              title={isZh ? "点击复制邮箱" : "Click to copy email"}
+            >
+              <Mail className="email-pill-icon" aria-hidden="true" />
+              <span className="email-pill-text">
+                {emailCopied ? copiedLabel : emailAddress}
+              </span>
+              <span className="email-pill-action" aria-hidden="true">
+                {emailCopied ? <Check /> : <Copy />}
+              </span>
+            </button>
           )}
         </div>
       </div>
 
-      <div className="iphone-hero-billboard">
-        <div className="hero-billboard-copy">
-          <About ctaBar={ctaBar} />
+      <aside
+        className="dayos-hero-portrait-card"
+        aria-label={isZh ? "学者肖像与联系信息" : "Portrait and profile highlights"}
+      >
+        <div className="hero-portrait-frame">
+          <img
+            src={hero.profileImage}
+            alt={displayName}
+            className="hero-portrait-pic"
+            draggable={false}
+            fetchPriority="high"
+          />
         </div>
 
-        <aside className="hero-billboard-stage" aria-label={isZh ? "学者肖像与联系信息" : "Portrait and profile highlights"}>
-          <div className="profile-frame">
-            <img
-              src={hero.profileImage}
-              alt={displayName}
-              className="profile-pic"
-              draggable={false}
-              fetchPriority="high"
-            />
-          </div>
-
-          <div className="hero-spec-card">
-            <div className="meta-description">
+        <div className="hero-meta-tray">
+          {displayDescriptions.length > 0 && (
+            <div className="hero-meta-list">
               {displayDescriptions.map((item) => {
                 const Icon = descriptionIcons[item.icon];
                 return (
-                  <div className="meta-description-row" key={item.text}>
+                  <div className="hero-meta-row" key={item.text}>
                     {Icon && <Icon aria-hidden="true" />}
                     <span>{item.text}</span>
                   </div>
                 );
               })}
             </div>
+          )}
 
-            <div className="hero-spec-footer">
-              <div className="contact-small">
-                {hero.socialLinks.map((item) => {
-                  const Icon = socialIcons[item.icon];
-                  return (
-                    <a
-                      key={item.label}
-                      aria-label={item.label}
-                      title={item.label}
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="icon-link"
-                    >
-                      {Icon && <Icon />}
-                    </a>
-                  );
-                })}
-              </div>
-              <div className="small-text">
-                {isZh ? zh.ui.actions.lastUpdated : "Updated"} · {import.meta.env.VITE_BUILD_DATE}
-              </div>
+          <div className="hero-meta-footer">
+            <div className="hero-social-links">
+              {hero.socialLinks.map((item) => {
+                const Icon = socialIcons[item.icon];
+                return (
+                  <a
+                    key={item.label}
+                    aria-label={item.label}
+                    title={item.label}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hero-social-icon"
+                  >
+                    {Icon && <Icon aria-hidden="true" />}
+                  </a>
+                );
+              })}
             </div>
+            {buildDate && (
+              <div className="hero-updated-date">
+                {isZh ? (zh.ui?.actions?.lastUpdated ?? "最近更新") : "UPDATED"} · {buildDate}
+              </div>
+            )}
           </div>
-        </aside>
-      </div>
-
-      {quote?.text && (
-        <aside className="iphone-quote-strip" aria-label={isZh ? "学术格言" : "Epigraph"}>
-          <blockquote>
-            <p>“{quote.text}”</p>
-            {quote.author && <footer>— {quote.author}</footer>}
-          </blockquote>
-        </aside>
-      )}
+        </div>
+      </aside>
 
       {preview && (
         <Suspense fallback={null}>

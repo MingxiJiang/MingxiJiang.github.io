@@ -1,63 +1,88 @@
+/* ======== Dayos Carbon Black Curtain (#000000) — Editorial News Highlights ======== */
 .News {
   margin: 0;
 }
 
+.News > .apple-stage:first-child {
+  padding-top: 84px;
+  border-top: 1px solid #222226;
+}
+
+.News .card-title {
+  color: #ffffff;
+}
+
+/* Dark Architectural Secondary Action Button */
 .apple-chapter-link {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  color: var(--theme-text-color);
-  font-size: 0.96rem;
-  font-weight: 560;
+  gap: 5px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #2d2d34;
+  background: #16161a;
+  color: #ffffff;
+  font-family: var(--font-suisseintl);
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-apple), border-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
 }
 
 .apple-chapter-link:hover {
-  color: var(--theme-color-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: #23232a;
+  border-color: #4a4a55;
+  color: var(--color-mint-chip);
 }
 
-/* ======== Single-Item Full-Stage Apple Spotlight Banner ======== */
+/* ======== Single-Item Editorial Dispatch Row on #000000 ======== */
 .news-single-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 40px;
-  padding: 34px 40px;
-  border-radius: 28px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
-  transition: transform 300ms var(--ease-apple), box-shadow 300ms var(--ease-apple);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 20px 32px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid #1f1f24;
+  border-bottom: 1px solid #1f1f24;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.news-single-banner:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.news-single-main {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.news-single-banner .news-card-date.is-latest {
-  color: var(--apple-new-badge);
+.news-single-banner .news-card-date {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-mint-chip);
+  font-family: var(--font-suisseintlmono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 .news-single-banner .news-card-copy {
-  color: var(--page-text);
-  max-width: 62ch;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: -0.005em;
+  color: #e4e4e7;
+  max-width: 70ch;
 }
 
 .news-single-banner .news-card-link {
-  flex: 0 0 auto;
-  font-size: 0.94rem;
+  justify-self: end;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #2d2d34;
+  background: #16161a;
+  color: #ffffff;
 }
 
-/* ======== Apple "Get the highlights." Horizontal Highlight Cards ======== */
+/* ======== Multi-Item Dark Highlight Cards ======== */
 .news-highlight-card {
   width: min(470px, calc(100vw - 44px));
   min-height: 248px;
@@ -66,16 +91,11 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  padding: 34px 36px 30px;
+  padding: 32px 34px 28px;
   border-radius: 28px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
-  transition: transform 300ms var(--ease-apple), box-shadow 300ms var(--ease-apple);
-}
-
-.news-highlight-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-hover);
+  background: #111114;
+  border: 1px solid #242429;
+  box-shadow: none;
 }
 
 .news-card-top {
@@ -85,43 +105,59 @@
 }
 
 .news-card-date {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 640;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 64px;
+  background: #202026;
+  color: #d4d4d8;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  color: var(--page-muted);
+  line-height: 1.25;
 }
 
 .news-highlight-card.is-latest .news-card-date {
-  color: var(--apple-new-badge);
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .news-card-copy {
-  font-family: var(--font-display);
-  font-size: clamp(1.16rem, 1.65vw, 1.38rem);
-  font-weight: 620;
-  line-height: 1.44;
-  letter-spacing: -0.018em;
-  color: var(--page-secondary);
+  font-family: var(--font-suisseintl);
+  font-size: clamp(1.1rem, 1.55vw, 1.32rem);
+  font-weight: 450;
+  line-height: 1.56;
+  letter-spacing: -0.015em;
+  color: #d4d4d8;
 }
 
 .news-highlight-card.is-latest .news-card-copy {
-  color: var(--page-text);
+  color: #ffffff;
 }
 
 .news-ref {
-  color: var(--page-text);
-  font-weight: 700;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-a.news-ref {
-  color: var(--theme-text-color);
-  font-weight: 650;
-}
-
-a.news-ref:hover {
+a.news-ref,
+a.news-ref strong {
+  display: inline;
+  color: #ffffff;
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--color-mint-chip);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 160ms var(--ease-apple);
+}
+
+a.news-ref:hover,
+a.news-ref:hover strong {
+  color: var(--color-mint-chip);
+  text-decoration-color: var(--color-mint-chip);
 }
 
 .news-card-foot {
@@ -131,24 +167,41 @@ a.news-ref:hover {
 .news-card-link {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  color: var(--theme-text-color);
-  font-size: 0.88rem;
-  font-weight: 560;
+  gap: 5px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid #303038;
+  background: #1a1a1f;
+  color: #ffffff;
+  font-family: var(--font-suisseintl);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 160ms var(--ease-apple), border-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
 }
 
 .news-card-link:hover {
-  color: var(--theme-color-hover);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+@media (max-width: 960px) {
+  .News > .apple-stage:first-child {
+    padding-top: 64px;
+  }
 }
 
 @media (max-width: 780px) {
   .news-single-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 26px 24px;
-    border-radius: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 24px 0;
+    border-radius: 0;
+  }
+
+  .news-single-banner .news-card-link {
+    justify-self: start;
   }
 }
 
@@ -156,7 +209,7 @@ a.news-ref:hover {
   .news-highlight-card {
     width: calc(100vw - 36px);
     min-height: 220px;
-    padding: 26px 24px 24px;
+    padding: 26px 22px 24px;
     border-radius: 24px;
   }
 }

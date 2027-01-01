@@ -1,4 +1,4 @@
-/* ======== Dedicated Apple Newsroom / Shot-on-iPhone Life Journal View ======== */
+/* ======== Dayos Brutalist Editorial View — Daily Life & Field Notes ======== */
 .life-journal {
   display: flex;
   flex-direction: column;
@@ -9,11 +9,12 @@
 .life-masthead {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   padding: 36px 40px 32px;
-  border-radius: 30px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
+  border-radius: 32px;
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: none;
 }
 
 .life-masthead-top {
@@ -29,64 +30,94 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 15px;
-  border-radius: 980px;
-  border: 0;
-  font-size: 0.82rem;
-  font-weight: 560;
+  font-family: var(--font-suisseintl);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
 }
 
+/* Ghost Border Back Button (4px radius) */
 .life-back-link {
-  background: var(--surface-elevated);
+  padding: 9px 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
   color: var(--page-text);
 }
 
 .life-back-link:hover {
-  background: var(--surface-pill);
+  background: var(--color-carbon-black);
+  border-color: var(--color-carbon-black);
+  color: var(--color-paper-white);
 }
 
+:root[data-theme="dark"] .life-back-link:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* Filled Dark Compose Button (8px radius) */
 .life-compose-btn {
-  background: var(--theme-action-color);
-  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--color-carbon-black);
+  color: var(--color-paper-white);
 }
 
 .life-compose-btn:hover {
-  background: var(--theme-action-hover);
+  background: var(--color-graphite);
+}
+
+:root[data-theme="dark"] .life-compose-btn {
+  background: #ffffff;
+  color: #000000;
+}
+
+:root[data-theme="dark"] .life-compose-btn:hover {
+  background: #e5e5e5;
+  color: #000000;
 }
 
 .life-heading {
   margin: 4px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-family: var(--font-suisseintlcond);
+  font-size: clamp(3rem, 5.8vw, 4.75rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.032em;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--page-text);
+}
+
+:root[data-lang="zh"] .life-heading {
+  font-family: var(--font-suisseintl);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.06;
+  text-transform: none;
 }
 
 .life-subtitle {
   margin: 0;
   max-width: 60ch;
-  font-size: 1rem;
-  line-height: 1.66;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--page-secondary);
 }
 
-/* macOS Segmented Control for Life Categories */
+/* Flat Capsule Filter Bar */
 .life-filter-bar {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 4px;
   margin-top: 6px;
-  padding: 4px;
-  border-radius: 980px;
-  background: rgba(118, 118, 128, 0.12);
-}
-
-:root[data-theme="dark"] .life-filter-bar {
-  background: rgba(118, 118, 128, 0.24);
+  padding: 5px;
+  border-radius: 64px;
+  background: var(--surface-mist);
 }
 
 .life-filter-pill {
@@ -94,12 +125,14 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 980px;
+  border-radius: 64px;
   border: 0;
   background: transparent;
   color: var(--page-secondary);
-  font-size: 0.8rem;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
   font-weight: 500;
+  box-shadow: none;
 }
 
 .life-filter-pill:hover {
@@ -107,29 +140,24 @@
 }
 
 .life-filter-pill.is-active {
-  background: var(--card-on-stone);
-  color: var(--page-text);
+  background: var(--color-mint-chip);
+  color: #000000;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-:root[data-theme="dark"] .life-filter-pill.is-active {
-  background: #3a3a3c;
-  color: #f5f5f7;
+  box-shadow: none;
 }
 
 .life-filter-count {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  opacity: 0.65;
+  font-family: var(--font-suisseintlmono);
+  font-size: 11px;
+  opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
 
-/* ======== Apple Newsroom Journal Stream ======== */
+/* ======== Flat White Journal Stream ======== */
 .life-stream {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
 }
 
 .life-entry {
@@ -137,9 +165,10 @@
   flex-direction: column;
   gap: 14px;
   padding: 32px 36px 36px;
-  border-radius: 28px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
+  border-radius: 32px;
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: none;
 }
 
 .life-entry-meta {
@@ -159,10 +188,10 @@
 }
 
 .life-entry-date {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--page-muted);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--page-secondary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -172,34 +201,41 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 11px;
-  border-radius: 980px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  background: var(--surface-elevated);
-  color: var(--page-secondary);
+  padding: 4px 12px;
+  border-radius: 64px;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--surface-mist);
+  color: var(--page-text);
 }
 
 .life-entry-category {
-  background: var(--theme-color-surface);
-  color: var(--theme-text-color);
+  background: #f3f3f3;
+  color: #18181b;
+}
+
+:root[data-theme="dark"] .life-entry-category {
+  background: var(--surface-mist);
+  color: #f3f3f3;
 }
 
 .life-entry-location {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--page-muted);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--page-secondary);
 }
 
 .life-entry-title {
   margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 700;
-  letter-spacing: -0.022em;
+  font-family: var(--font-suisseintl);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   line-height: 1.24;
   color: var(--page-text);
 }
@@ -207,14 +243,14 @@
 .life-entry-text {
   margin: 0;
   max-width: 66ch;
-  font-size: 0.98rem;
+  font-size: 16px;
   line-height: 1.72;
   color: var(--page-secondary);
   white-space: pre-line;
 }
 
 .life-entry.is-text-only .life-entry-text {
-  font-size: 1.1rem;
+  font-size: 18px;
   font-weight: 500;
   color: var(--page-text);
 }
@@ -236,9 +272,9 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
-  background: var(--surface-elevated);
+  background: var(--surface-mist);
   aspect-ratio: 4 / 3;
   cursor: zoom-in;
 }
@@ -252,40 +288,38 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 480ms var(--ease-apple);
+  transition: transform 360ms var(--ease-apple);
 }
 
 .life-photo-trigger:hover .life-photo-img {
-  transform: scale(1.025);
+  transform: scale(1.02);
 }
 
 .life-empty-state {
   padding: 44px 24px;
   text-align: center;
-  border-radius: 28px;
-  background: var(--card-on-stone);
-  color: var(--page-muted);
-  box-shadow: var(--shadow-card);
+  border-radius: 32px;
+  background: var(--surface-card);
+  color: var(--page-secondary);
+  box-shadow: none;
 }
 
-/* ======== Apple Lightbox Dialog ======== */
+/* ======== Flat Monochrome Lightbox Dialog (Zero Blur, Zero Shadow) ======== */
 .life-lightbox {
   max-width: min(1040px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   width: 100%;
   padding: 0;
-  border: 0;
-  border-radius: 26px;
-  background: var(--card-on-stone);
+  border: 1px solid var(--border-hairline);
+  border-radius: 24px;
+  background: var(--surface-card);
   color: var(--page-text);
   overflow: hidden;
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+  box-shadow: none;
 }
 
 .life-lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.68);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(0, 0, 0, 0.78);
 }
 
 .life-lightbox-frame {
@@ -299,6 +333,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 22px;
+  background: var(--surface-mist);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -311,17 +346,17 @@
 
 .life-lightbox-date,
 .life-lightbox-counter {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--page-muted);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--page-secondary);
 }
 
 .life-lightbox-location {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.82rem;
+  font-size: 13px;
   color: var(--page-secondary);
 }
 
@@ -329,13 +364,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   border: 0;
-  background: var(--surface-elevated);
-  color: var(--page-text);
+  background: var(--color-carbon-black);
+  color: var(--color-paper-white);
 }
 
 .life-lightbox-stage {
@@ -359,14 +394,18 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   border: 0;
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+.life-lightbox-nav:hover {
+  background: #e5e5e5;
+  color: #000000;
 }
 
 .life-lightbox-nav.is-prev { left: 16px; }
@@ -379,19 +418,19 @@
 
 .life-lightbox-caption h3 {
   margin: 0 0 4px;
-  font-family: var(--font-display);
-  font-size: 1.16rem;
-  font-weight: 660;
+  font-family: var(--font-suisseintl);
+  font-size: 18px;
+  font-weight: 650;
 }
 
 .life-lightbox-caption p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 14px;
   line-height: 1.62;
   color: var(--page-secondary);
 }
 
-/* ======== Academic Homepage Bottom "Shot on Life" Full-Bleed Apple Gallery Carousel ======== */
+/* ======== Academic Homepage Bottom Life Carousel ======== */
 .life-home-strip {
   margin-top: 0;
 }
@@ -402,7 +441,7 @@
   justify-content: space-between;
   gap: 16px 24px;
   flex-wrap: wrap;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .life-home-header .card-title {
@@ -419,35 +458,37 @@
 .life-home-browse {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 7px 15px;
-  border-radius: 980px;
-  font-size: 0.82rem;
-  font-weight: 560;
-  border: 0;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .life-home-compose {
-  background: var(--card-on-stone);
-  color: var(--page-text);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--color-carbon-black);
+  color: var(--color-paper-white);
+  box-shadow: none;
 }
 
 .life-home-compose:hover {
-  background: var(--surface-pill);
+  background: var(--color-graphite);
 }
 
 .life-home-browse {
+  padding: 9px 15px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
   background: transparent;
-  color: var(--theme-text-color);
-  padding: 7px 6px;
+  color: var(--page-text);
 }
 
 .life-home-browse:hover {
-  color: var(--theme-color-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  background: transparent;
+  background: var(--color-carbon-black);
+  border-color: var(--color-carbon-black);
+  color: var(--color-paper-white);
 }
 
 .life-carousel-card {
@@ -460,18 +501,12 @@
   justify-content: space-between;
   padding: 24px 26px 28px;
   border: 0;
-  border-radius: 28px;
+  border-radius: 32px;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
-  transition: transform 340ms var(--ease-apple), box-shadow 340ms var(--ease-apple);
-}
-
-.life-carousel-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-hover);
+  background: var(--surface-card);
+  box-shadow: none;
 }
 
 .life-carousel-bg {
@@ -480,23 +515,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 560ms var(--ease-apple);
+  transition: transform 420ms var(--ease-apple);
 }
 
 .life-carousel-card:hover .life-carousel-bg {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .life-carousel-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.14) 0%,
-    rgba(0, 0, 0, 0.04) 36%,
-    rgba(0, 0, 0, 0.42) 64%,
-    rgba(0, 0, 0, 0.84) 100%
-  );
+  background: rgba(0, 0, 0, 0.42);
   pointer-events: none;
 }
 
@@ -517,20 +546,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  border-radius: 980px;
-  font-size: 0.74rem;
-  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 64px;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  background: var(--surface-elevated);
-  color: var(--page-secondary);
-}
-
-.life-carousel-card.is-photo .life-carousel-pill {
-  background: rgba(29, 29, 31, 0.44);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  color: rgba(255, 255, 255, 0.94);
+  background: #f3f3f3;
+  color: #18181b;
 }
 
 .life-carousel-loc {
@@ -543,23 +566,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--surface-elevated);
-  color: var(--page-text);
-  transition: transform 240ms var(--ease-apple), background-color 240ms var(--ease-apple);
-}
-
-.life-carousel-card.is-photo .life-carousel-corner {
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--color-carbon-black);
   color: #ffffff;
-}
-
-.life-carousel-card:hover .life-carousel-corner {
-  transform: scale(1.06);
 }
 
 .life-carousel-body {
@@ -568,11 +579,17 @@
   gap: 8px;
 }
 
+.life-carousel-card.is-photo .life-carousel-body {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.84);
+}
+
 .life-carousel-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.38rem;
-  font-weight: 700;
+  font-family: var(--font-suisseintl);
+  font-size: 20px;
+  font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.26;
   color: var(--page-text);
@@ -580,13 +597,12 @@
 
 .life-carousel-card.is-photo .life-carousel-title {
   color: #ffffff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
 }
 
 .life-carousel-excerpt {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.62;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--page-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -595,7 +611,7 @@
 }
 
 .life-carousel-card.is-photo .life-carousel-excerpt {
-  color: rgba(255, 255, 255, 0.86);
+  color: #c6c6c6;
 }
 
 .life-carousel-card.is-note .life-carousel-body {
@@ -606,18 +622,20 @@
 
 .life-carousel-card.is-note .life-carousel-excerpt {
   -webkit-line-clamp: 6;
-  font-size: 0.98rem;
+  font-size: 16px;
   line-height: 1.72;
 }
 
 .life-carousel-read {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   margin-top: 6px;
-  color: var(--theme-text-color);
-  font-size: 0.88rem;
+  color: var(--page-text);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
   font-weight: 600;
+  text-transform: uppercase;
 }
 
 @media (max-width: 780px) {

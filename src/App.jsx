@@ -1,6 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import About from "./components/About";
 import Publications from "./components/Publications";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
@@ -13,6 +14,7 @@ import LifeJournal, { LifeHomeStrip } from "./components/LifeJournal.jsx";
 import { isSectionVisible, useSiteConfig } from "./siteConfig";
 import { isDailyPapersVisible } from "./utils/sectionVisibility";
 import useActiveSection from "./hooks/useActiveSection";
+import useScrollReveal from "./hooks/useScrollReveal";
 
 const AcademicStudio = lazy(() => import("./studio/AcademicStudio"));
 const STUDIO_DRAFT_BACKUP_KEY = "anleeno_studio_draft_backup_v1";
@@ -38,6 +40,7 @@ function App() {
   const [activeView, setActiveView] = useState(readInitialView);
   const [studioOpen, setStudioOpen] = useState(readInitialStudioOpen);
   const [studioInitialTab, setStudioInitialTab] = useState("life");
+  const appRef = useRef(null);
 
   const showLifeStrip = Boolean(
     life?.enabled && life?.showOnAcademicHome && Array.isArray(life.posts) && life.posts.length > 0,
@@ -57,6 +60,7 @@ function App() {
   ], [education, awards, service, recommendations, showLifeStrip]);
 
   const [activeSectionId, setActiveSectionId] = useActiveSection(activeView, sectionIds);
+  useScrollReveal(appRef, activeView);
 
   const openStudio = useCallback((tab = "profile") => {
     setStudioInitialTab(tab);
@@ -136,7 +140,7 @@ function App() {
       const target = document.getElementById(sectionId);
       if (target) {
         window.scrollTo({
-          top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 60),
+          top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 104),
           behavior: "smooth",
         });
       }
@@ -150,7 +154,7 @@ function App() {
   }, [activeView, setActiveSectionId]);
 
   return (
-    <div className="App">
+    <div className="App" ref={appRef}>
       <Header
         activeView={activeView}
         activeSectionId={activeSectionId}
@@ -169,27 +173,31 @@ function App() {
           </div>
         ) : (
           <>
-            <div className="apple-band is-white is-hero-band">
-              <div className="apple-stage">
+            <div className="apple-band is-canvas is-hero-band">
+              <div className="apple-stage is-hero-stage">
                 <Hero />
               </div>
             </div>
 
-            <div className="apple-band is-stone is-carousel-band">
-              <News />
-            </div>
-
-            <div className="apple-band is-white">
+            <div className="apple-band dayos-dark-curtain is-carousel-band" data-header-theme="dark">
               <div className="apple-stage">
+                <About />
+              </div>
+
+              <div className="dayos-curtain-section">
+                <News />
+              </div>
+
+              <div className="apple-stage dayos-curtain-section">
                 <Publications />
+              </div>
+
+              <div className="dayos-curtain-section">
+                <Projects />
               </div>
             </div>
 
-            <div className="apple-band is-stone is-carousel-band">
-              <Projects />
-            </div>
-
-            <div className="apple-band is-white">
+            <div className="apple-band is-canvas is-cv-band">
               <div className="apple-stage">
                 <Experience />
                 <AcademicBackground />
@@ -198,7 +206,7 @@ function App() {
             </div>
 
             {showLifeStrip && (
-              <div className="apple-band is-stone is-closing-band is-carousel-band">
+              <div className="apple-band is-canvas is-closing-band is-carousel-band">
                 <LifeHomeStrip
                   onOpenLifeView={() => handleNavigateView("life")}
                   onOpenStudioPost={() => openStudio("life")}

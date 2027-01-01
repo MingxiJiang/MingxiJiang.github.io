@@ -1,7 +1,7 @@
-/* ======== Authentic Apple.com/iPhone Full-Bleed Horizontal Carousel ======== */
+/* ======== Dayos Flat Horizontal Carousel Controls (Zero Glass, Zero Shadow) ======== */
 .apple-carousel {
-  --carousel-gutter: max(32px, calc((100% - 1200px) / 2 + 32px));
-  --carousel-gap: 22px;
+  --carousel-gutter: max(24px, calc((100% - 1200px) / 2 + 24px));
+  --carousel-gap: 24px;
   width: 100%;
   position: relative;
 }
@@ -19,7 +19,7 @@
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: 6px var(--carousel-gutter) 20px;
+  padding: 4px var(--carousel-gutter) 16px;
   scroll-padding-inline: var(--carousel-gutter);
   cursor: grab;
 }
@@ -29,7 +29,7 @@
 }
 
 .apple-carousel-track:focus-visible {
-  outline: 2px solid var(--theme-color);
+  outline: 2px solid var(--page-text);
   outline-offset: -4px;
   border-radius: 12px;
 }
@@ -50,7 +50,6 @@
   scroll-snap-align: end;
 }
 
-/* ======== Apple Frosted Pill-Dot Bar + Circular Paddles ======== */
 .apple-carousel-footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -66,14 +65,8 @@
   gap: 8px;
   height: 36px;
   padding: 0 14px;
-  border-radius: 980px;
-  background: rgba(226, 226, 232, 0.76);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-}
-
-:root[data-theme="dark"] .apple-carousel-dots {
-  background: rgba(44, 44, 46, 0.84);
+  border-radius: 64px;
+  background: var(--surface-card);
 }
 
 .apple-carousel-dot {
@@ -81,22 +74,14 @@
   height: 8px;
   padding: 0;
   border: 0;
-  border-radius: 980px;
-  background: rgba(29, 29, 31, 0.28);
+  border-radius: 64px;
+  background: var(--border-hairline);
   cursor: pointer;
-  transition: width 300ms var(--ease-apple), background-color 220ms var(--ease-apple), opacity 200ms var(--ease-apple);
-}
-
-:root[data-theme="dark"] .apple-carousel-dot {
-  background: rgba(245, 245, 247, 0.32);
+  transition: width 240ms var(--ease-apple), background-color 180ms var(--ease-apple);
 }
 
 .apple-carousel-dot:hover {
-  background: rgba(29, 29, 31, 0.56);
-}
-
-:root[data-theme="dark"] .apple-carousel-dot:hover {
-  background: rgba(245, 245, 247, 0.62);
+  background: var(--page-secondary);
 }
 
 .apple-carousel-dot.is-active {
@@ -108,40 +93,62 @@
   justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .apple-carousel-paddle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(210, 210, 215, 0.64);
+  border-radius: 8px;
+  background: var(--surface-card);
   color: var(--page-text);
   cursor: pointer;
-  transition: background-color 200ms var(--ease-apple), opacity 200ms var(--ease-apple), transform 200ms var(--ease-apple);
-}
-
-:root[data-theme="dark"] .apple-carousel-paddle {
-  background: rgba(58, 58, 60, 0.74);
-  color: #f5f5f7;
+  box-shadow: none;
+  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), opacity 160ms var(--ease-apple);
 }
 
 .apple-carousel-paddle:hover:not(:disabled) {
-  background: rgba(210, 210, 215, 0.92);
-  transform: scale(1.04);
+  background: var(--color-carbon-black);
+  color: var(--color-paper-white);
 }
 
 :root[data-theme="dark"] .apple-carousel-paddle:hover:not(:disabled) {
-  background: rgba(78, 78, 82, 0.92);
+  background: #ffffff;
+  color: #000000;
+}
+
+.dayos-dark-curtain .apple-carousel-dots,
+.dayos-dark-curtain .apple-carousel-paddle {
+  background: #18181b;
+  color: #ffffff;
+  border: 1px solid #2e2e34;
+}
+
+.dayos-dark-curtain .apple-carousel-dot {
+  background: #44444a;
+}
+
+.dayos-dark-curtain .apple-carousel-dot:hover {
+  background: #97979f;
+}
+
+.dayos-dark-curtain .apple-carousel-dot.is-active {
+  background: #ffffff;
+}
+
+.dayos-dark-curtain .apple-carousel-paddle:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .apple-carousel-paddle:disabled {
-  opacity: 0.32;
+  opacity: 0.35;
   cursor: default;
 }
 
@@ -154,7 +161,7 @@
 
 @media (max-width: 600px) {
   .apple-carousel {
-    --carousel-gutter: 18px;
+    --carousel-gutter: 16px;
     --carousel-gap: 14px;
   }
 

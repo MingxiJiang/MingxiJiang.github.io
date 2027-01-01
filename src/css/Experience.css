@@ -1,3 +1,4 @@
+/* ======== Dayos Monochrome Timeline & Flat White Experience Cards ======== */
 .experience {
   margin-top: 0;
 }
@@ -7,6 +8,7 @@
   padding-left: 4.8rem;
 }
 
+/* Carbon Black Progress Rail over Ash Track */
 .timeline-container::before {
   content: "";
   position: absolute;
@@ -14,7 +16,7 @@
   top: 0;
   height: var(--timeline-track-height, calc(100% - 1rem));
   width: 2px;
-  background: var(--theme-color);
+  background: var(--page-text);
   transform: translateX(-50%) scaleY(var(--timeline-progress, 0));
   transform-origin: top;
   z-index: 1;
@@ -34,10 +36,10 @@
   content: "";
   position: absolute;
   left: -1.1rem;
-  top: 2.15rem;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--band-white);
+  top: 2.25rem;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--page-bg);
   border-radius: 50%;
   background: var(--border-strong);
   transform: translate(-50%, -50%);
@@ -59,53 +61,50 @@
   bottom: 0;
 }
 
-.timeline-item.is-passed::before,
+.timeline-item.is-passed::before {
+  background: var(--page-text);
+}
+
 .timeline-item.is-current::before {
-  background: var(--theme-color);
+  background: var(--page-text);
+  border-color: var(--page-bg);
 }
 
 .timeline-year {
   position: absolute;
   left: -4.8rem;
-  top: 2.15rem;
-  width: 2.95rem;
-  color: var(--page-muted);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
+  top: 2.25rem;
+  width: 3rem;
+  color: var(--page-secondary);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   transform: translateY(-50%);
   text-align: right;
 }
 
 .timeline-item.is-current .timeline-year {
-  color: var(--theme-text-color);
+  color: var(--page-text);
+  font-weight: 700;
 }
 
+/* Flat 28px White Card — Zero Shadow, Zero Border */
 .timeline-content {
   position: relative;
   display: flex;
   flex-direction: row;
-  gap: 1.35rem;
+  gap: 22px;
   width: 100%;
   box-sizing: border-box;
   padding: 28px 34px;
   border: 0;
   border-radius: 28px;
-  background: var(--card-on-white);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
-  font-size: 0.93rem;
-  line-height: 1.65;
-  transition: transform 300ms var(--ease-apple), box-shadow 300ms var(--ease-apple);
-}
-
-:root[data-theme="dark"] .timeline-content {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-.timeline-content:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  background: var(--surface-card);
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.66;
 }
 
 .org-logo-container {
@@ -116,14 +115,18 @@
 
 .org-logo {
   display: block;
-  width: 3rem;
-  height: 3rem;
-  padding: 6px;
+  width: 48px;
+  height: 48px;
+  padding: 7px;
   box-sizing: border-box;
-  border-radius: 14px;
-  background: var(--card-on-stone);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  background: var(--surface-mist);
+  box-shadow: none;
   object-fit: contain;
+}
+
+:root[data-theme="dark"] .org-logo {
+  background: #ffffff;
 }
 
 .exp-container {
@@ -135,7 +138,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .exp-organization {
@@ -145,17 +148,24 @@
 
 .exp-organization-name {
   color: var(--page-text);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-family: var(--font-suisseintl);
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
+/* Clean Typographic Subheading for Role */
 .exp-role {
-  margin-top: 0.16rem;
-  color: var(--theme-text-color);
-  font-size: 0.9rem;
-  font-weight: 560;
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  background: transparent;
+  color: var(--page-secondary);
+  font-family: var(--font-suisseintl);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .exp-period {
@@ -163,44 +173,46 @@
   flex-direction: column;
   align-items: flex-end;
   flex: 0 0 auto;
-  color: var(--page-muted);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--page-secondary);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .exp-location {
-  margin-top: 0.16rem;
-  color: var(--page-muted);
-  font-size: 0.78rem;
-  font-weight: 500;
+  margin-top: 4px;
+  color: var(--page-secondary);
+  font-family: var(--font-suisseintl);
+  font-size: 12.5px;
+  font-weight: 400;
 }
 
 .exp-details {
-  margin: 0.82rem 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
   color: var(--page-secondary);
   display: grid;
-  gap: 0.45rem;
+  gap: 8px;
 }
 
 .exp-details li {
   position: relative;
-  padding-left: 1rem;
+  padding-left: 16px;
 }
 
 .exp-details li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.66em;
+  top: 0.65em;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
-  background: var(--theme-color-pale);
+  border-radius: 1px;
+  background: var(--page-text);
 }
 
 .exp-project-name {
@@ -209,21 +221,26 @@
 }
 
 @media (max-width: 780px) {
-  .timeline-container { padding-left: 0; }
+  .timeline-container {
+    padding-left: 0;
+  }
+
   .timeline-container::before,
   .timeline-item::before,
   .timeline-item::after,
-  .timeline-year { display: none; }
+  .timeline-year {
+    display: none;
+  }
 
   .timeline-content {
     flex-direction: column;
-    padding: 22px 20px;
-    border-radius: 22px;
+    padding: 24px 20px;
+    border-radius: 24px;
   }
 
   .timeline-header {
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 8px;
   }
 
   .exp-period {

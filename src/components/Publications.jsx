@@ -76,16 +76,15 @@ export default function Publications() {
       const nextTopic = typeof event?.detail === "string"
         ? event.detail
         : event?.detail?.tag;
-      if (!nextTopic) return;
-      const isKnownFilter = topicFilters.some((filter) => filter.key === nextTopic);
+      if (!nextTopic || publications.length <= 1) return;
       const hasMatchingPaper = publications.some((paper) => paper.tags?.includes(nextTopic));
-      if (isKnownFilter || hasMatchingPaper) {
+      if (nextTopic === "all" || hasMatchingPaper) {
         setActiveTopic(nextTopic);
       }
     };
     window.addEventListener("filter-publications", handleFilterPublications);
     return () => window.removeEventListener("filter-publications", handleFilterPublications);
-  }, [publications, topicFilters]);
+  }, [publications]);
 
   const filterCounts = useMemo(() => {
     const counts = { all: publications.length };
@@ -123,7 +122,7 @@ export default function Publications() {
   return (
     <section id="publications">
       <div className="publications-header">
-        <div className="card-title">{isZh ? (zh.ui?.sections?.publications ?? "发表论文") : "Publications"}</div>
+        <h2 className="card-title">{isZh ? (zh.ui?.sections?.publications ?? "发表论文") : "Publications"}</h2>
         {publications.length > 1 && visibleFilters.length > 1 && (
           <div
             className="pub-filter-bar"
@@ -178,29 +177,7 @@ export default function Publications() {
           const isBibtex = Boolean(paper.citation?.trim().startsWith("@"));
 
           return (
-            <article className="publication-card" id={paper.id} key={paper.id}>
-              {paper.abstract ? (
-                <button
-                  className="publication-figure-frame is-interactive"
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-label={isZh ? `速览论文图解：${displayTitle}` : `Preview paper figure: ${displayTitle}`}
-                  onPointerEnter={() => { void loadPublicationPreview(); }}
-                  onFocus={() => { void loadPublicationPreview(); }}
-                  onClick={() => setAbstractPaper(paper)}
-                >
-                  <img className="publication-image" src={paper.image} alt="" loading="lazy" decoding="async" />
-                  <span className="publication-figure-hint" aria-hidden="true">
-                    <Sparkles size={11} />
-                    {previewLabel}
-                  </span>
-                </button>
-              ) : (
-                <div className="publication-figure-frame">
-                  <img className="publication-image" src={paper.image} alt="" loading="lazy" decoding="async" />
-                </div>
-              )}
-
+            <article className="publication-card" id={paper.id} key={paper.id} data-reveal="">
               <div className="publication-content">
                 <div className="publication-venue">
                   <span className={`venue-tag ${paper.venueType}`}>{displayVenue}</span>
@@ -309,6 +286,34 @@ export default function Publications() {
                   <span className={`publication-citation-preview${isBibtex ? " is-bibtex" : ""}`}>{paper.citation}</span>
                 </div>
               </div>
+
+              <figure className="publication-plate">
+                {paper.abstract ? (
+                  <button
+                    className="publication-figure-frame is-interactive"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={isZh ? `速览论文图解：${displayTitle}` : `Preview paper figure: ${displayTitle}`}
+                    onPointerEnter={() => { void loadPublicationPreview(); }}
+                    onFocus={() => { void loadPublicationPreview(); }}
+                    onClick={() => setAbstractPaper(paper)}
+                  >
+                    <img className="publication-image" src={paper.image} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ) : (
+                  <div className="publication-figure-frame">
+                    <img className="publication-image" src={paper.image} alt="" loading="lazy" decoding="async" />
+                  </div>
+                )}
+                <figcaption className="publication-plate-caption">
+                  <span>{displayVenue}</span>
+                  {paper.abstract && (
+                    <span className="publication-plate-hint">
+                      {isZh ? "点击查看方法与实验对比 ↗" : "Click to inspect method & results ↗"}
+                    </span>
+                  )}
+                </figcaption>
+              </figure>
             </article>
           );
         })}

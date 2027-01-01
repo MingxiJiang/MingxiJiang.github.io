@@ -32,6 +32,22 @@ const INK = { r: 16, g: 19, b: 30 };
 export function deriveThemeFromHex(hex) {
   const base = hexToRgb(hex);
   const primary = rgbToHex(base);
+  if (primary === "#000000") {
+    return {
+      "--theme-color": "#000000",
+      "--theme-text-color": "#000000",
+      "--theme-color-hover": "#2f2f2f",
+      "--theme-color-soft": "#444444",
+      "--theme-color-pale": "#d1ffca",
+      "--theme-color-border": "#c6c6c6",
+      "--theme-color-surface": "#d1ffca",
+      "--theme-color-surface-soft": "#f3f3f3",
+      "--theme-color-surface-strong": "#d1ffca",
+      "--theme-color-translucent": "rgba(209, 255, 202, 0.7)",
+      "--theme-action-color": "#000000",
+      "--theme-action-hover": "#2f2f2f",
+    };
+  }
   const textColor = rgbToHex(mixRgb(base, INK, 0.12));
   const hover = rgbToHex(mixRgb(base, INK, 0.28));
   const soft = rgbToHex(mixRgb(base, WHITE, 0.25));
@@ -59,6 +75,12 @@ export function deriveThemeFromHex(hex) {
 }
 
 export const THEME_PRESETS = [
+  {
+    id: "dayos-carbon",
+    name: "Dayos Carbon & Mint",
+    nameZh: "Dayos 碳黑薄荷",
+    hex: "#000000",
+  },
   {
     id: "apple-blue",
     name: "Apple Blue",

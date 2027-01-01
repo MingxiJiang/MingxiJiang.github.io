@@ -38,7 +38,7 @@ export default function News() {
       <div className="apple-stage">
         <div className="apple-chapter-head">
           <h2 className="card-title" id="news-heading">
-            {isZh ? zh.ui.sections.news : "Get the highlights."}
+            {isZh ? zh.ui.sections.news : "News"}
           </h2>
           <a className="apple-chapter-link" href="#publications">
             <span>{isZh ? "浏览发表论文" : "Explore research"}</span>
@@ -54,15 +54,11 @@ export default function News() {
             const externalHref = item.segments.find((seg) => seg.href)?.href;
             return (
               <article className="news-single-banner">
-                <div className="news-single-main">
-                  <span className="news-card-date is-latest">
-                    {isZh ? `最新 · ${item.date}` : `Latest · ${item.date}`}
-                  </span>
-                  <div className="news-card-copy">
-                    {item.segments.map((segment, segIndex) => (
-                      <NewsSegment segment={segment} key={`single-${item.date}-${segIndex}`} />
-                    ))}
-                  </div>
+                <time className="news-card-date">{item.date}</time>
+                <div className="news-card-copy">
+                  {item.segments.map((segment, segIndex) => (
+                    <NewsSegment segment={segment} key={`single-${item.date}-${segIndex}`} />
+                  ))}
                 </div>
                 <a
                   className="news-card-link"

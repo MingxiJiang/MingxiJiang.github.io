@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  ArrowUpRight,
   Award,
   BookOpen,
   BookOpenCheck,
@@ -25,6 +26,7 @@ export default function Header({
   const { hero, education, awards, service, life } = useSiteConfig();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [onDarkSurface, setOnDarkSurface] = useState(false);
   const [colorMode, toggleColorMode] = useColorMode();
   const { isZh, toggleLanguage, zh } = useLanguage();
 
@@ -52,14 +54,54 @@ export default function Header({
     ? `${zh.hero?.name ?? hero.name}，返回顶部`
     : `${hero.name}, scroll to top`;
 
+  const primaryCta = hero.primaryLinks?.[0];
+  const primaryCtaLabel = primaryCta
+    ? (isZh ? (zh.hero?.primaryLinks?.[primaryCta.label] ?? primaryCta.label) : primaryCta.label)
+    : (isZh ? "浏览论文" : "Publications");
+
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = null;
+    const probeSurface = () => {
+      rafId = null;
       setScrolled(window.scrollY >= 12);
+      if (colorMode === "dark") {
+        setOnDarkSurface(true);
+        return;
+      }
+      const probeY = 56;
+      const darkSections = document.querySelectorAll('[data-header-theme="dark"]');
+      let overDark = false;
+      for (const section of darkSections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          overDark = true;
+          break;
+        }
+      }
+      setOnDarkSurface(overDark);
     };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    const scheduleProbe = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(probeSurface);
+      }
+    };
+
+    probeSurface();
+    window.addEventListener("scroll", scheduleProbe, { passive: true });
+    window.addEventListener("resize", scheduleProbe, { passive: true });
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(scheduleProbe)
+      : null;
+    resizeObserver?.observe(document.body);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleProbe);
+      window.removeEventListener("resize", scheduleProbe);
+      resizeObserver?.disconnect();
+    };
+  }, [colorMode, activeView]);
 
   const handleAcademicClick = (id) => {
     setMenuOpen(false);
@@ -74,7 +116,7 @@ export default function Header({
     const target = document.getElementById(id);
     if (target) {
       window.scrollTo({
-        top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 60),
+        top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 104),
         behavior: "smooth",
       });
     }
@@ -88,70 +130,93 @@ export default function Header({
   return (
     <header
       style={{ "--nav-count": totalNavCount }}
-      className={`header-wrapper ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "menu-open" : ""}`}
+      className={`header-wrapper${scrolled ? " is-scrolled" : ""}${onDarkSurface ? " is-on-dark" : ""}${menuOpen ? " menu-open" : ""}`}
     >
-      <div className="header-container">
-        <button
-          type="button"
-          className="header-name brand-button"
-          aria-label={brandAriaLabel}
-          onClick={() => {
-            setMenuOpen(false);
-            if (onNavigateView) {
-              onNavigateView("academic", "top");
-            } else {
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-          }}
-        >
-          <span className="brand-monogram">{brandMonogram}</span>
-        </button>
+      <div className="header-bar">
+        <div className="header-brand-zone">
+          <button
+            type="button"
+            className="header-name brand-button"
+            aria-label={brandAriaLabel}
+            onClick={() => {
+              setMenuOpen(false);
+              if (onNavigateView) {
+                onNavigateView("academic", "top");
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+          >
+            <span className="brand-monogram">{brandMonogram}</span>
+          </button>
+        </div>
 
-        <nav className={`header-nav ${menuOpen ? "show" : ""}`} aria-label={isZh ? "页面导航" : "Primary navigation"}>
-          {academicNav.map((item) => {
-            const Icon = item.icon;
-            const label = isZh ? (item.zhLabel ?? zh.ui.nav[item.id] ?? item.label) : item.label;
-            const isActive = activeView === "academic" && activeSectionId === item.id;
-            return (
+        <div className="header-nav-pill">
+          <nav className={`header-nav${menuOpen ? " show" : ""}`} aria-label={isZh ? "页面导航" : "Primary navigation"}>
+            {academicNav.map((item) => {
+              const Icon = item.icon;
+              const label = isZh ? (item.zhLabel ?? zh.ui.nav[item.id] ?? item.label) : item.label;
+              const isActive = activeView === "academic" && activeSectionId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`nav-item${isActive ? " is-active" : ""}`}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => handleAcademicClick(item.id)}
+                >
+                  <span className="nav-item-content">
+                    <Icon aria-hidden="true" />
+                    {label}
+                  </span>
+                </button>
+              );
+            })}
+            {showLife && (
               <button
-                key={item.id}
                 type="button"
-                className={`nav-item${isActive ? " is-active" : ""}`}
-                aria-current={isActive ? "location" : undefined}
-                onClick={() => handleAcademicClick(item.id)}
+                className={`nav-item nav-item-life${activeView === "life" ? " is-active" : ""}`}
+                aria-current={activeView === "life" ? "page" : undefined}
+                onClick={handleLifeClick}
               >
                 <span className="nav-item-content">
-                  <Icon aria-hidden="true" />
-                  {label}
+                  <Camera aria-hidden="true" />
+                  {isZh ? (zh.ui.nav.life ?? "生活") : "Life"}
                 </span>
               </button>
-            );
-          })}
-          {showLife && (
-            <button
-              type="button"
-              className={`nav-item nav-item-life${activeView === "life" ? " is-active" : ""}`}
-              aria-current={activeView === "life" ? "page" : undefined}
-              onClick={handleLifeClick}
-            >
-              <span className="nav-item-content">
-                <Camera aria-hidden="true" />
-                {isZh ? (zh.ui.nav.life ?? "生活") : "Life"}
-              </span>
-            </button>
-          )}
-        </nav>
+            )}
+          </nav>
+        </div>
 
-        <div className="header-actions">
+        <div className="header-cta-zone header-actions">
           <button type="button" className="lang-toggle" aria-label={langLabel} title={langLabel} onClick={toggleLanguage}>
             {isZh ? "EN" : "中文"}
           </button>
           <button type="button" className="theme-toggle" aria-label={modeLabel} title={modeLabel} onClick={toggleColorMode}>
-            <ModeIcon aria-hidden="true" size={15} strokeWidth={1.7} />
+            <ModeIcon aria-hidden="true" size={15} strokeWidth={1.8} />
           </button>
+          {primaryCta ? (
+            <a
+              className="header-primary-cta"
+              href={primaryCta.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>{primaryCtaLabel}</span>
+              <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="header-primary-cta"
+              onClick={() => handleAcademicClick("publications")}
+            >
+              <span>{primaryCtaLabel}</span>
+            </button>
+          )}
           <button
             type="button"
-            className={`hamburger ${menuOpen ? "open" : ""}`}
+            className={`hamburger${menuOpen ? " open" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}

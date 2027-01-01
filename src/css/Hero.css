@@ -1,186 +1,229 @@
-/* ======== Apple.com/iPhone Opening Split Giant Header ======== */
-.iphone-opening {
+/* ======== Open-Canvas Editorial Showroom Hero (2-Column Architectural Split) ======== */
+.dayos-open-hero {
   width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) 368px;
+  gap: 48px;
+  align-items: center;
+  min-height: min(600px, calc(100vh - 172px));
 }
 
-.iphone-stage-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 36px;
-  padding: 6px 0 34px;
-}
-
-.iphone-title-col {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 18px;
+.dayos-hero-copy {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dayos-hero-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.about-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 64px;
+  border: 0;
+  background: var(--color-mint-chip);
+  color: #000000;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.about-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #000000;
+  flex: 0 0 auto;
+}
+
+/* Monumental Identity Block */
+.hero-identity-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .iphone-hero-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.85rem, 5.2vw, 4.35rem);
+  font-family: var(--font-suisseintlcond);
+  font-size: clamp(4.6rem, 8.6vw, 7.4rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.032em;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--page-text);
 }
 
 :root[data-lang="zh"] .iphone-hero-title {
-  font-size: clamp(2.7rem, 4.8vw, 4.15rem);
-  letter-spacing: -0.018em;
+  font-family: var(--font-suisseintl);
+  font-size: clamp(3.8rem, 6.8vw, 5.5rem);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: none;
 }
 
-.iphone-hero-alt {
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.5vw, 1.32rem);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  color: var(--page-muted);
-}
-
-.iphone-tagline-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.iphone-hero-tagline {
-  font-family: var(--font-display);
-  font-size: clamp(1.22rem, 2.05vw, 1.68rem);
-  font-weight: 650;
-  line-height: 1.2;
+.hero-en-subname {
+  display: block;
+  font-family: var(--font-suisseintlcond);
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 0.95;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--page-secondary);
+}
+
+/* Clean Academic Role & Affiliation Line */
+.dayos-hero-role-line {
+  margin: 18px 0 0;
+  font-family: var(--font-suisseintl);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   color: var(--page-text);
 }
 
-.iphone-hero-affiliation {
-  font-size: 0.88rem;
+/* Editorial Motto */
+.dayos-hero-motto {
+  margin: 14px 0 0;
+  max-width: 34ch;
+  font-family: var(--font-suisseintl);
+  font-size: clamp(1.25rem, 1.95vw, 1.58rem);
   font-weight: 500;
-  color: var(--page-muted);
+  line-height: 1.42;
+  letter-spacing: -0.018em;
+  color: var(--page-secondary);
 }
 
-/* ======== 32px-Radius Hero Stage Billboard ======== */
-.iphone-hero-billboard {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) 316px;
-  gap: 48px;
-  align-items: center;
-  padding: 48px 52px;
-  border-radius: 32px;
-  background: var(--card-on-white);
-  background-image: radial-gradient(ellipse 64% 62% at 86% 18%, rgba(0, 113, 227, 0.06), transparent 64%);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
-}
-
-:root[data-theme="dark"] .iphone-hero-billboard {
-  background-image: radial-gradient(ellipse 64% 62% at 86% 18%, rgba(41, 151, 255, 0.11), transparent 64%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-.hero-billboard-copy {
-  min-width: 0;
-}
-
-/* ======== Apple.com/iPhone Signature Action Bar ======== */
+/* Filled Dark 8px CTA + Signature Voltage Yellow Email Button */
 .iphone-cta-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  margin-top: 1.75rem;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .iphone-cta-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 980px;
-  background: var(--theme-action-color);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 560;
-  letter-spacing: -0.008em;
-  transition: background-color 200ms var(--ease-apple), transform 200ms var(--ease-apple);
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--color-carbon-black);
+  color: var(--color-paper-white);
+  font-family: var(--font-suisseintl);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  transition: background-color 180ms var(--ease-apple), color 180ms var(--ease-apple);
 }
 
 .iphone-cta-primary:hover {
-  background: var(--theme-action-hover);
-  color: #ffffff;
-  transform: scale(1.015);
+  background: var(--color-graphite);
+  color: var(--color-paper-white);
+}
+
+:root[data-theme="dark"] .iphone-cta-primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+:root[data-theme="dark"] .iphone-cta-primary:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .iphone-cta-chevron {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  color: var(--theme-text-color);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 560;
-  letter-spacing: -0.008em;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--page-text);
+  font-family: var(--font-suisseintl);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .iphone-cta-chevron:hover {
-  color: var(--theme-color-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: var(--color-carbon-black);
+  border-color: var(--color-carbon-black);
+  color: var(--color-paper-white);
 }
 
 .cta-chevron-icon {
-  transition: transform 200ms var(--ease-apple);
+  transition: transform 180ms var(--ease-apple);
 }
 
+.iphone-cta-primary:hover .cta-chevron-icon,
 .iphone-cta-chevron:hover .cta-chevron-icon {
-  transform: translateX(3px);
+  transform: translate(2px, -2px);
 }
 
 .email-copy-pill {
   box-sizing: border-box;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: 980px;
+  min-height: 48px;
+  padding: 11px 18px;
+  border-radius: 8px;
   border: 0;
-  background: var(--card-on-stone);
-  color: var(--page-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
+  background: var(--color-voltage-yellow);
+  color: #000000;
+  font-family: var(--font-suisseintlmono);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 .email-copy-pill:hover {
-  background: var(--surface-pill);
-  color: var(--page-text);
+  background: var(--color-carbon-black);
+  color: var(--color-voltage-yellow);
+}
+
+:root[data-theme="dark"] .email-copy-pill:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .email-pill-icon,
 .email-pill-action svg {
-  width: 0.88rem;
-  height: 0.88rem;
+  width: 15px;
+  height: 15px;
   flex: 0 0 auto;
-  stroke-width: 1.8;
+  stroke-width: 1.9;
 }
 
 .email-pill-icon,
 .email-pill-action {
-  color: var(--page-muted);
+  color: currentColor;
   display: inline-flex;
   align-items: center;
 }
@@ -190,216 +233,217 @@
 }
 
 .email-copy-pill.is-copied {
-  background: rgba(52, 199, 89, 0.14);
-  color: #1c7c35;
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
-:root[data-theme="dark"] .email-copy-pill.is-copied {
-  background: rgba(48, 209, 88, 0.18);
-  color: #6ce88d;
-}
-
-.email-copy-pill.is-copied .email-pill-icon,
-.email-copy-pill.is-copied .email-pill-action {
-  color: currentColor;
-}
-
-/* ======== Sculpted Portrait & Floating Spec Card ======== */
-.hero-billboard-stage {
+/* Right Column: Flat Matte Gallery Portrait Plate */
+.dayos-hero-portrait-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
   width: 100%;
-}
-
-.profile-frame {
-  width: 100%;
-  max-width: 282px;
-  padding: 0;
+  padding: 18px;
   box-sizing: border-box;
-  border-radius: 26px;
+  border-radius: 28px;
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: none;
+}
+
+.hero-portrait-frame {
+  width: 100%;
+  border-radius: 18px;
   overflow: hidden;
-  background: var(--card-on-stone);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.11);
+  background: var(--surface-mist);
+  box-shadow: none;
 }
 
-:root[data-theme="dark"] .profile-frame {
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55);
-}
-
-.profile-pic {
+.hero-portrait-pic {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 4.55;
+  aspect-ratio: 4 / 4.15;
   object-fit: cover;
   object-position: center top;
   margin: 0;
 }
 
-.hero-spec-card {
+.hero-meta-tray {
   width: 100%;
-  margin-top: 16px;
-  padding: 16px 18px 14px;
+  margin-top: 14px;
+  padding: 14px 16px;
   box-sizing: border-box;
-  border-radius: 22px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
+  border-radius: 16px;
+  background: var(--surface-mist);
+  border: 0;
+  box-shadow: none;
 }
 
-.meta-description {
+.hero-meta-list {
   width: 100%;
   display: grid;
-  gap: 0.48rem;
-  font-size: 0.8rem;
-  color: var(--page-secondary);
+  gap: 8px;
+  font-family: var(--font-suisseintl);
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--page-text);
   text-align: left;
 }
 
-.meta-description-row {
+.hero-meta-row {
   display: flex;
   align-items: flex-start;
-  gap: 0.52rem;
-  line-height: 1.44;
+  gap: 9px;
+  line-height: 1.45;
 }
 
-.meta-description-row svg {
-  width: 0.94rem;
-  height: 0.94rem;
-  margin-top: 0.12rem;
+.hero-meta-row svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
   flex: 0 0 auto;
-  color: var(--theme-text-color);
+  color: var(--page-text);
   stroke-width: 1.75;
 }
 
-.hero-spec-footer {
+.hero-meta-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 13px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border-hairline);
 }
 
-.contact-small {
+.hero-social-links {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.icon-link {
+.hero-social-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 8px;
   border: 0;
-  background: var(--surface-elevated);
-  font-size: 0.92rem;
-  color: var(--page-secondary);
-  transition: color 200ms var(--ease-apple), background-color 200ms var(--ease-apple), transform 200ms var(--ease-apple);
-}
-
-.icon-link:hover {
+  background: var(--surface-card);
   color: var(--page-text);
-  background: var(--surface-pill);
-  transform: scale(1.06);
+  font-size: 15px;
+  box-shadow: none;
+  transition: color 160ms var(--ease-apple), background-color 160ms var(--ease-apple);
 }
 
-.small-text {
-  color: var(--page-muted);
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
+:root[data-theme="dark"] .hero-social-icon {
+  background: #2f2f2f;
+  color: #ffffff;
+}
+
+.hero-social-icon:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
+}
+
+:root[data-theme="dark"] .hero-social-icon:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
+}
+
+.hero-updated-date {
+  color: var(--page-secondary);
+  font-family: var(--font-suisseintlmono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* ======== Subtle Keynote Epigraph Footnote ======== */
-.iphone-quote-strip {
-  margin-top: 24px;
-  padding: 0 8px;
-}
-
-.iphone-quote-strip blockquote {
-  margin: 0;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  color: var(--page-muted);
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-.iphone-quote-strip p {
-  margin: 0;
-  font-weight: 500;
-}
-
-.iphone-quote-strip footer {
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
-
-/* ======== Responsive ======== */
 @media (max-width: 980px) {
-  .iphone-stage-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 4px 0 24px;
-  }
-
-  .iphone-tagline-col {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .iphone-hero-billboard {
+  .dayos-open-hero {
     grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
     gap: 32px;
-    padding: 36px 32px;
-    border-radius: 26px;
   }
 
-  .hero-billboard-stage {
+  .dayos-hero-portrait-card {
     flex-direction: row;
-    align-items: center;
-    gap: 24px;
+    align-items: stretch;
+    gap: 18px;
   }
 
-  .profile-frame {
-    max-width: 184px;
-    flex: 0 0 184px;
+  .hero-portrait-frame {
+    width: 208px;
+    flex: 0 0 208px;
   }
 
-  .hero-spec-card {
+  .hero-portrait-pic {
+    height: 100%;
+  }
+
+  .hero-meta-tray {
     margin-top: 0;
     flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 }
 
 @media (max-width: 640px) {
-  .iphone-hero-billboard {
-    padding: 26px 20px;
-    border-radius: 24px;
-  }
-
-  .hero-billboard-stage {
+  .dayos-hero-portrait-card {
     flex-direction: column;
-    align-items: center;
-    gap: 16px;
+    padding: 16px;
+    border-radius: 24px;
+    gap: 0;
   }
 
-  .profile-frame {
-    max-width: 210px;
+  .hero-portrait-frame {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
     flex: none;
   }
 
+  .hero-meta-tray {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dayos-hero-meta {
+    margin-bottom: 18px;
+  }
+
+  .iphone-hero-title {
+    font-size: clamp(3.3rem, 15vw, 4.6rem);
+  }
+
+  :root[data-lang="zh"] .iphone-hero-title {
+    font-size: clamp(2.9rem, 13.5vw, 3.8rem);
+  }
+
+  .hero-en-subname {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+  }
+
+  .dayos-hero-role-line {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .dayos-hero-motto {
+    margin-top: 12px;
+    font-size: 1.15rem;
+  }
+
   .iphone-cta-row {
-    gap: 10px 14px;
+    width: 100%;
+    gap: 10px;
+    margin-top: 22px;
   }
 
   .email-copy-pill {

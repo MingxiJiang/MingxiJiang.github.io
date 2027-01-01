@@ -9,19 +9,21 @@ strong {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px 24px;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
+/* Section Display Heading */
 .card-title {
   display: flex;
   align-items: center;
-  margin: 0 0 34px;
+  margin: 0 0 32px;
   color: var(--page-text);
-  font-family: var(--font-display);
-  font-size: clamp(2.05rem, 3.6vw, 3rem);
+  font-family: var(--font-suisseintlcond);
+  font-size: clamp(2.75rem, 5.2vw, 4.25rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.032em;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -33,15 +35,18 @@ strong {
   display: none;
 }
 
+/* Architectural CJK Display Treatment (prevents multi-line ideograph collision while preserving weight) */
 :root[data-lang="zh"] .card-title {
-  font-size: clamp(1.9rem, 3.15vw, 2.66rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
+  font-family: var(--font-suisseintl);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 :root[data-lang="zh"] body {
-  line-height: 1.68;
+  line-height: 1.66;
 }
 
 @media (max-width: 640px) {

@@ -1,14 +1,16 @@
+/* ======== Dayos Compact Carbon Black Dark Band Footer ======== */
 .site-footer {
   width: 100%;
-  background: var(--band-stone);
-  color: var(--page-muted);
+  background: #000000;
+  border-top: 1px solid #1c1c20;
+  color: #97979f;
 }
 
 .site-footer-inner {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 32px 36px;
+  padding: 28px 24px 40px;
   box-sizing: border-box;
 }
 
@@ -16,24 +18,30 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-hairline);
-  font-size: 0.78rem;
-  color: var(--page-secondary);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1c1c20;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  letter-spacing: -0.03em;
+  color: #97979f;
 }
 
 .footer-brand-crumb {
-  font-weight: 600;
-  color: var(--page-text);
+  font-weight: 500;
+  color: var(--color-paper-white);
+  text-transform: uppercase;
 }
 
 .site-footer-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-top: 14px;
-  font-size: 0.76rem;
+  gap: 16px;
+  padding-top: 16px;
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: #97979f;
 }
 
 .site-footer-content p {
@@ -43,54 +51,48 @@
 .owner-studio-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: 980px;
-  border: 0;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #303038;
   background: transparent;
-  color: var(--page-muted);
-  font-size: 0.76rem;
+  color: var(--color-paper-white);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: -0.02em;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), border-color 160ms var(--ease-apple);
 }
 
 .owner-studio-trigger:hover {
-  color: var(--page-text);
-  background: rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
-:root[data-theme="dark"] .owner-studio-trigger:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
+/* Flat Architectural Back-to-Top Square Button (Zero Shadow, Zero Blur) */
 .back-to-top {
   position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
+  right: 24px;
+  bottom: 24px;
   z-index: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--border-hairline);
-  border-radius: 50%;
-  color: var(--page-text);
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.09);
+  border: 1px solid #2e2e34;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #18181b;
+  box-shadow: none;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-apple), transform 220ms var(--ease-apple);
-}
-
-:root[data-theme="dark"] .back-to-top {
-  background: rgba(28, 28, 30, 0.86);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+  transition: opacity 180ms var(--ease-apple), background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), border-color 160ms var(--ease-apple);
 }
 
 .back-to-top.is-visible {
@@ -100,18 +102,14 @@
 }
 
 .back-to-top:hover {
-  transform: translateY(-2px);
-}
-
-@media (max-width: 960px) {
-  .site-footer-inner {
-    padding: 18px 24px 28px;
-  }
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 @media (max-width: 600px) {
   .site-footer-inner {
-    padding: 16px 18px 24px;
+    padding: 24px 16px 32px;
   }
 
   .site-footer-content {
