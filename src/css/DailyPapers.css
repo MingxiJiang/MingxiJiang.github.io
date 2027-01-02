@@ -1,6 +1,7 @@
+/* ======== Dayos Flat Daily Papers Feed (Zero Glass, Zero Shadow) ======== */
 .daily-papers {
   --study-ink: var(--page-text);
-  --study-muted: var(--page-muted);
+  --study-muted: var(--page-secondary);
   --study-line: var(--border-hairline);
   margin-top: 64px;
   margin-bottom: 0;
@@ -10,7 +11,6 @@
 
 .daily-papers .related-heading .card-title {
   margin: 0;
-  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
 }
 
 .daily-papers .related-meta-row {
@@ -18,7 +18,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 10px;
-  margin: 14px 0 18px;
+  margin: 16px 0 22px;
 }
 
 .daily-papers .related-keyword-tags {
@@ -26,21 +26,24 @@
 }
 
 .daily-papers .related-keyword-tag {
-  padding: 4px 12px;
+  padding: 5px 14px;
   border: 0;
-  border-radius: 980px;
-  background: var(--card-on-stone);
+  border-radius: 64px;
+  background: var(--surface-card);
   color: var(--page-secondary);
-  font-size: 0.76rem;
-  font-weight: 560;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  box-shadow: none;
 }
 
 .daily-papers .related-meta-row .related-updated {
   flex: 0 0 auto;
   margin: 0 0 0 auto;
-  font-size: 0.76rem;
-  color: var(--page-muted);
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  color: var(--page-secondary);
 }
 
 .daily-papers .related-card {
@@ -52,25 +55,37 @@
   text-align: left;
   cursor: pointer;
   color: var(--page-text);
-  border: 0;
-  border-radius: 22px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
-  transition: transform 280ms var(--ease-apple), box-shadow 280ms var(--ease-apple);
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: var(--surface-card);
+  box-shadow: none;
+  transition:
+    border-color 180ms var(--ease-apple),
+    background-color 180ms var(--ease-apple),
+    transform 220ms var(--ease-apple);
 }
 
 .daily-papers .related-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-carbon-black);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .daily-papers .related-card {
+  border-color: var(--border-hairline);
+}
+
+:root[data-theme="dark"] .daily-papers .related-card:hover {
+  border-color: var(--color-mint-chip);
 }
 
 .daily-papers .related-copy strong {
   color: var(--page-text);
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  font-weight: 640;
-  letter-spacing: -0.014em;
-  line-height: 1.38;
+  font-family: var(--font-suisseintl);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.36;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -78,15 +93,18 @@
 }
 
 .daily-papers .related-authors {
-  font-size: 0.76rem;
+  font-size: 12px;
 }
 
 .daily-papers .related-cover {
-  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 6px;
+  background: #ffffff;
 }
 
 .daily-papers .related-figure {
-  filter: url(#daily-remove-white);
+  filter: none;
 }
 
 .related-papers .related-status.is-error {
@@ -94,68 +112,108 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.65rem 1rem;
+  gap: 10px 16px;
   margin: 0;
-  padding: 16px 22px;
-  border: 0;
+  padding: 18px 22px;
+  border: 1px solid var(--border-hairline);
   border-radius: 20px;
-  background: var(--card-on-stone);
-  box-shadow: var(--shadow-card);
-  color: var(--page-muted);
-  font-size: 0.84rem;
+  background: var(--surface-card);
+  box-shadow: none;
+  color: var(--page-secondary);
+  font-size: 14px;
 }
 
 .related-papers .related-status-copy {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 10px;
 }
 
 .related-papers .related-status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--theme-color);
+  background: var(--color-carbon-black);
+}
+
+:root[data-theme="dark"] .related-papers .related-status-dot {
+  background: var(--color-mint-chip);
 }
 
 .related-papers .related-status .related-retry-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.9rem;
+  gap: 6px;
+  padding: 8px 14px;
   border: 0;
-  border-radius: 980px;
-  background: var(--theme-color-surface);
-  color: var(--theme-text-color);
-  font-size: 0.78rem;
-  font-weight: 600;
+  border-radius: 8px;
+  background: var(--color-carbon-black);
+  color: var(--color-paper-white);
+  font-family: var(--font-suisseintl);
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
+  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
+}
+
+.related-papers .related-status .related-retry-btn:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
+}
+
+:root[data-theme="dark"] .related-papers .related-status .related-retry-btn {
+  background: #ffffff;
+  color: #000000;
+}
+
+:root[data-theme="dark"] .related-papers .related-status .related-retry-btn:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .daily-more-row {
   display: flex;
   justify-content: flex-end;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .daily-papers .daily-more {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
-  border: 0;
-  border-radius: 980px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
   background: transparent;
-  color: var(--theme-text-color);
-  font-size: 0.84rem;
-  font-weight: 600;
+  color: var(--page-text);
+  font-family: var(--font-suisseintl);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    background-color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple);
 }
 
 .daily-papers .daily-more:hover:not(:disabled) {
-  background: var(--theme-color-surface);
+  background: var(--color-carbon-black);
+  border-color: var(--color-carbon-black);
+  color: var(--color-paper-white);
+}
+
+:root[data-theme="dark"] .daily-papers .daily-more:hover:not(:disabled) {
+  background: var(--color-mint-chip);
+  border-color: var(--color-mint-chip);
+  color: #000000;
 }
 
 .daily-papers .daily-more svg {
   width: 14px;
   height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-papers .related-card:hover {
+    transform: none;
+  }
 }

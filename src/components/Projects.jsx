@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../css/Projects.css";
 import { BookOpenCheck, ChevronRight, Cpu, ExternalLink, GraduationCap, Layers, ScanEye, ShieldCheck, Smartphone } from "lucide-react";
 import { BsStars } from "react-icons/bs";
@@ -27,47 +27,117 @@ const metaIcons = {
   "AI SEARCH": TbPhotoSearch,
 };
 
+function safeResetVideo(video) {
+  if (!video) return;
+  video.pause();
+  if (video.readyState > 0) {
+    try {
+      video.currentTime = 0;
+    } catch {
+      // Ignore seeking errors when video metadata is unavailable.
+    }
+  }
+}
+
 function ProjectMedia({ project }) {
   const videoRef = useRef(null);
+  const wantsPlayRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    wantsPlayRef.current = false;
+    setIsPlaying(false);
+    return () => {
+      wantsPlayRef.current = false;
+      safeResetVideo(video);
+    };
+  }, [project.video]);
+
   const playVideo = () => {
-    if (!videoRef.current) return;
-    videoRef.current.play().catch(() => setIsPlaying(false));
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    wantsPlayRef.current = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          if (!wantsPlayRef.current) {
+            safeResetVideo(video);
+            setIsPlaying(false);
+          }
+        })
+        .catch(() => {
+          wantsPlayRef.current = false;
+          setIsPlaying(false);
+        });
+    }
   };
 
   const resetVideo = () => {
-    if (!videoRef.current) return;
-    videoRef.current.pause();
-    videoRef.current.currentTime = 0;
+    wantsPlayRef.current = false;
+    safeResetVideo(videoRef.current);
     setIsPlaying(false);
   };
 
   if (project.video) {
     return (
-      <div className={`project-video-shell ${isPlaying ? "is-playing" : ""}`}
-        onMouseEnter={playVideo} onMouseLeave={resetVideo} onFocus={playVideo} onBlur={resetVideo}>
-        <video ref={videoRef} className="project-media" src={project.video} muted loop playsInline
-          preload="none" onPlaying={() => setIsPlaying(true)} aria-label={`${project.title} preview`} />
-        <img className="project-video-poster" src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />
+      <div
+        className={`project-video-shell ${isPlaying ? "is-playing" : ""}`}
+        onMouseEnter={playVideo}
+        onMouseLeave={resetVideo}
+        onFocus={playVideo}
+        onBlur={resetVideo}
+      >
+        <video
+          ref={videoRef}
+          className="project-media"
+          src={project.video}
+          muted
+          loop
+          playsInline
+          preload="none"
+          onPlaying={() => {
+            if (wantsPlayRef.current) setIsPlaying(true);
+            else resetVideo();
+          }}
+          onPause={() => setIsPlaying(false)}
+          onError={() => {
+            wantsPlayRef.current = false;
+            setIsPlaying(false);
+          }}
+          aria-label={`${project.title || "Project"} preview`}
+        />
+        {project.image && (
+          <img
+            className="project-video-poster"
+            src={project.image}
+            alt={`${project.title || "Project"} preview`}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </div>
     );
   }
 
-  return <img className="project-media" src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />;
+  if (!project.image) return null;
+
+  return <img className="project-media" src={project.image} alt={`${project.title || "Project"} preview`} loading="lazy" decoding="async" />;
 }
 
-function ProjectMediaFrame({ project }) {
+function ProjectMediaFrame({ project, revealProps }) {
   const [ref, visible] = useNearViewport();
   return (
-    <div className="project-media-frame" ref={ref}>
+    <div className="project-media-frame" ref={ref} {...revealProps}>
       {visible && <ProjectMedia project={project} />}
     </div>
   );
 }
 
 function ProjectAction({ project }) {
-  const { label, Icon } = actionDetails[project.action];
+  const { label, Icon } = actionDetails[project.action] || actionDetails.github;
   const content = (
     <>
       <Icon size={14} aria-hidden="true" />
@@ -84,7 +154,8 @@ function ProjectAction({ project }) {
 }
 
 function ProjectMeta({ meta }) {
-  const Icon = metaIcons[meta] || (/embodied|具身/i.test(meta || "") ? ShieldCheck : null);
+  if (!meta) return null;
+  const Icon = metaIcons[meta] || (/embodied|具身/i.test(meta) ? ShieldCheck : null);
 
   return (
     <span className="project-meta">
@@ -94,16 +165,72 @@ function ProjectMeta({ meta }) {
   );
 }
 
+function ProjectCard({ project, isSingle, isZh, zh }) {
+  return (
+    <article
+      className={`project-card${isSingle ? " is-single" : " apple-carousel-slide"}`}
+    >
+      <div
+        className="project-body"
+        data-reveal={isSingle ? "" : undefined}
+        style={isSingle ? { "--reveal-delay": "45ms" } : undefined}
+      >
+        {(project.meta || project.note) && (
+          <div className="project-submeta">
+            <ProjectMeta meta={project.meta} />
+            {project.meta && project.note && (
+              <span className="project-submeta-dot" aria-hidden="true">·</span>
+            )}
+            {project.note && <span className="project-note">{project.note}</span>}
+          </div>
+        )}
+        <h3>{project.title}</h3>
+        {project.text && <p className="project-desc">{project.text}</p>}
+        <div className="project-actions">
+          <ProjectAction project={project} />
+          {project.homepage && (
+            <a className="project-link is-secondary" href={project.homepage} target="_blank" rel="noreferrer">
+              <ExternalLink size={14} aria-hidden="true" />
+              <span>{isZh ? (zh.ui?.actions?.project ?? "项目主页") : "Project Page"}</span>
+              <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+      <ProjectMediaFrame
+        project={project}
+        revealProps={isSingle ? { "data-reveal": "plate", style: { "--reveal-delay": "115ms" } } : undefined}
+      />
+    </article>
+  );
+}
+
 export function AcademicService() {
   const { service: serviceData } = useSiteConfig();
   const { isZh, zh } = useLanguage();
+  const isEnabled = Boolean(serviceData && serviceData.enabled !== false);
 
-  if (serviceData?.enabled === false) return null;
+  if (!isEnabled) return null;
+
+  const reviewing = serviceData.reviewing || {};
+  const venues = Array.isArray(reviewing.venues) ? reviewing.venues : [];
+  const teaching = Array.isArray(serviceData.teaching) ? serviceData.teaching : [];
+  const roleTitle = isZh
+    ? (reviewing.role?.zh || reviewing.role?.en || "")
+    : (reviewing.role?.en || reviewing.role?.zh || "");
+  const summaryText = isZh
+    ? (reviewing.summary?.zh || reviewing.summary?.en || "")
+    : (reviewing.summary?.en || reviewing.summary?.zh || "");
 
   return (
-    <section className="service-section" id="service" aria-labelledby="service-heading">
+    <section
+      className="service-section"
+      id="service"
+      aria-labelledby="service-heading"
+      data-reveal=""
+    >
       <h2 className="card-title" id="service-heading">
-        {isZh ? (zh.ui.sections.service ?? "学术服务与教学") : "Academic Service & Teaching"}
+        {isZh ? (zh.ui?.sections?.service ?? "学术服务与教学") : "Academic Service & Teaching"}
       </h2>
       <div className="service-grid">
         <div className="service-block service-reviewing">
@@ -111,17 +238,15 @@ export function AcademicService() {
             <BookOpenCheck aria-hidden="true" />
             <span>{isZh ? "同行评审" : "Peer Reviewing"}</span>
           </div>
-          <h3 className="service-role-title">
-            {isZh ? serviceData.reviewing.role.zh : serviceData.reviewing.role.en}
-          </h3>
-          <p className="service-summary">
-            {isZh ? serviceData.reviewing.summary.zh : serviceData.reviewing.summary.en}
-          </p>
-          <ul className="service-venues" aria-label={isZh ? "审稿会议与期刊" : "Peer-reviewed venues"}>
-            {serviceData.reviewing.venues.map((venue) => (
-              <li className="service-venue-chip" key={venue}>{venue}</li>
-            ))}
-          </ul>
+          {roleTitle && <h3 className="service-role-title">{roleTitle}</h3>}
+          {summaryText && <p className="service-summary">{summaryText}</p>}
+          {venues.length > 0 && (
+            <ul className="service-venues" aria-label={isZh ? "审稿会议与期刊" : "Peer-reviewed venues"}>
+              {venues.map((venue, index) => (
+                <li className="service-venue-chip" key={`${venue}-${index}`}>{venue}</li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="service-block service-teaching">
           <div className="service-kicker">
@@ -129,12 +254,18 @@ export function AcademicService() {
             <span>{isZh ? "教学服务" : "Teaching"}</span>
           </div>
           <ul className="teaching-list">
-            {serviceData.teaching.map((item) => (
-              <li className="teaching-item" key={`${item.period}-${item.course}`}>
-                <span className="teaching-period">{isZh ? item.periodZh : item.period}</span>
+            {teaching.map((item, index) => (
+              <li className="teaching-item" key={`${item.period || ""}-${item.course || ""}-${index}`}>
+                <span className="teaching-period">
+                  {isZh ? (item.periodZh || item.period) : (item.period || item.periodZh)}
+                </span>
                 <div className="teaching-body">
-                  <div className="teaching-course">{isZh ? item.courseZh : item.course}</div>
-                  <div className="teaching-role">{isZh ? item.roleZh : item.role}</div>
+                  <div className="teaching-course">
+                    {isZh ? (item.courseZh || item.course) : (item.course || item.courseZh)}
+                  </div>
+                  <div className="teaching-role">
+                    {isZh ? (item.roleZh || item.role) : (item.role || item.roleZh)}
+                  </div>
                 </div>
               </li>
             ))}
@@ -148,80 +279,51 @@ export function AcademicService() {
 export default function Projects() {
   const { projects } = useSiteConfig();
   const { isZh, zh } = useLanguage();
-  const displayProjects = projects.map((proj, idx) => (isZh && zh.projects?.[idx] ? { ...proj, ...zh.projects[idx], image: proj.image, video: proj.video } : proj));
+  const projectList = Array.isArray(projects) ? projects : [];
+  const displayProjects = projectList.map((proj, idx) => (
+    isZh && zh.projects?.[idx]
+      ? { ...proj, ...zh.projects[idx], image: proj.image, video: proj.video }
+      : proj
+  ));
   const isSingle = displayProjects.length === 1;
 
   return (
     <section className="card projects-section" id="projects" aria-labelledby="projects-heading">
       <div className="apple-stage">
-        <h2 className="card-title" id="projects-heading">{isZh ? zh.ui.sections.projects : "Selected Projects"}</h2>
+        <h2 className="card-title" id="projects-heading" data-reveal="">
+          {isZh ? (zh.ui?.sections?.projects ?? "精选项目") : "Selected Projects"}
+        </h2>
       </div>
 
       {isSingle ? (
         <div className="apple-stage">
-          {displayProjects.map((project) => (
-            <article className="project-card is-single" key={project.title}>
-              <div className="project-body">
-                <div className="project-submeta">
-                  <ProjectMeta meta={project.meta} />
-                  {project.note && (
-                    <>
-                      <span className="project-submeta-dot" aria-hidden="true">·</span>
-                      <span className="project-note">{project.note}</span>
-                    </>
-                  )}
-                </div>
-                <h3>{project.title}</h3>
-                <p className="project-desc">{project.text}</p>
-                <div className="project-actions">
-                  <ProjectAction project={project} />
-                  {project.homepage && (
-                    <a className="project-link is-secondary" href={project.homepage} target="_blank" rel="noreferrer">
-                      <ExternalLink size={14} aria-hidden="true" />
-                      <span>{isZh ? (zh.ui?.actions?.project ?? "项目主页") : "Project Page"}</span>
-                      <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </div>
-              <ProjectMediaFrame project={project} />
-            </article>
+          {displayProjects.map((project, index) => (
+            <ProjectCard
+              key={`${project.title || "project"}-${index}`}
+              project={project}
+              isSingle
+              isZh={isZh}
+              zh={zh}
+            />
           ))}
         </div>
       ) : (
-        <AppleCarousel
-          className="projects-carousel"
-          ariaLabel={isZh ? "精选开源项目横向轮播" : "Selected open-source projects carousel"}
-        >
-          {displayProjects.map((project) => (
-            <article className="project-card apple-carousel-slide" key={project.title}>
-              <div className="project-body">
-                <div className="project-submeta">
-                  <ProjectMeta meta={project.meta} />
-                  {project.note && (
-                    <>
-                      <span className="project-submeta-dot" aria-hidden="true">·</span>
-                      <span className="project-note">{project.note}</span>
-                    </>
-                  )}
-                </div>
-                <h3>{project.title}</h3>
-                <p className="project-desc">{project.text}</p>
-                <div className="project-actions">
-                  <ProjectAction project={project} />
-                  {project.homepage && (
-                    <a className="project-link is-secondary" href={project.homepage} target="_blank" rel="noreferrer">
-                      <ExternalLink size={14} aria-hidden="true" />
-                      <span>{isZh ? (zh.ui?.actions?.project ?? "项目主页") : "Project Page"}</span>
-                      <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </div>
-              <ProjectMediaFrame project={project} />
-            </article>
-          ))}
-        </AppleCarousel>
+        <div className="projects-carousel-reveal" data-reveal="plate" style={{ "--reveal-delay": "65ms" }}>
+          <AppleCarousel
+            className="projects-carousel"
+            ariaLabel={isZh ? "精选开源项目横向轮播" : "Selected open-source projects carousel"}
+          >
+            {displayProjects.map((project, index) => (
+              <ProjectCard
+                key={`${project.title || "project"}-${index}`}
+                project={project}
+                isSingle={false}
+                isZh={isZh}
+                zh={zh}
+              />
+            ))}
+          </AppleCarousel>
+        </div>
       )}
 
       <div className="apple-stage">

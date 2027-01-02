@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import "../css/Hero.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaGoogleScholar } from "react-icons/fa6";
@@ -47,26 +47,30 @@ export default function Hero() {
   const copyTimerRef = useRef(null);
   const { isZh, zh } = useLanguage();
 
-  const zhName = zh.hero?.name;
+  const heroDescriptions = Array.isArray(hero?.descriptions) ? hero.descriptions : [];
+  const heroPrimaryLinks = Array.isArray(hero?.primaryLinks) ? hero.primaryLinks : [];
+  const heroSocialLinks = Array.isArray(hero?.socialLinks) ? hero.socialLinks : [];
+
+  const zhName = zh?.hero?.name;
   const displayName = isZh && zhName ? zhName : hero.name;
-  const displayTitle = isZh && zh.hero?.title ? zh.hero.title : hero.title;
-  const displayAffiliation = isZh && zh.about?.affiliation ? zh.about.affiliation : about.affiliation;
-  const displayStatus = isZh && zh.about?.status ? zh.about.status : about.status;
-  const displayHeadline = isZh && Array.isArray(zh.about?.headline) && zh.about.headline.length
+  const displayTitle = isZh && zh?.hero?.title ? zh.hero.title : hero.title;
+  const displayAffiliation = isZh && zh?.about?.affiliation ? zh.about.affiliation : about.affiliation;
+  const displayStatus = isZh && zh?.about?.status ? zh.about.status : about.status;
+  const displayHeadline = isZh && Array.isArray(zh?.about?.headline) && zh.about.headline.length
     ? zh.about.headline
     : about.headline;
-  const displayDescriptions = isZh && Array.isArray(zh.hero?.descriptions) && zh.hero.descriptions.length === hero.descriptions.length
+  const displayDescriptions = isZh && Array.isArray(zh?.hero?.descriptions) && zh.hero.descriptions.length === heroDescriptions.length
     ? zh.hero.descriptions
-    : hero.descriptions;
+    : heroDescriptions;
 
   const roleLine = [displayTitle, displayAffiliation].filter(Boolean).join(" · ");
   const headlineText = Array.isArray(displayHeadline)
     ? displayHeadline.map((segment) => segment.text).join("").trim()
     : "";
 
-  const emailUrl = hero.socialLinks.find((item) => item.icon === "email")?.url;
+  const emailUrl = heroSocialLinks.find((item) => item.icon === "email")?.url;
   const emailAddress = emailUrl ? emailUrl.replace(/^mailto:/i, "").split("?")[0].trim() : "";
-  const copiedLabel = isZh ? (zh.ui.actions?.emailCopied ?? "已复制") : "Copied";
+  const copiedLabel = isZh ? (zh?.ui?.actions?.emailCopied ?? "已复制") : "Copied";
   const buildDate = import.meta.env.VITE_BUILD_DATE;
 
   useEffect(() => () => {
@@ -94,9 +98,8 @@ export default function Hero() {
         textarea.style.pointerEvents = "none";
         document.body.appendChild(textarea);
         textarea.select();
-        document.execCommand("copy");
+        copied = document.execCommand("copy");
         document.body.removeChild(textarea);
-        copied = true;
       } catch {
         copied = false;
       }
@@ -140,16 +143,17 @@ export default function Hero() {
         )}
 
         <div className="iphone-cta-row">
-          {hero.primaryLinks.map((link, index) => {
-            const label = isZh ? (zh.hero?.primaryLinks?.[link.label] ?? link.label) : link.label;
+          {heroPrimaryLinks.map((link, index) => {
+            const label = isZh ? (zh?.hero?.primaryLinks?.[link.label] ?? link.label) : link.label;
             const isPrimary = index === 0;
+            const openInNewTab = Boolean(link.url) && !/^(mailto:|#)/i.test(link.url);
             return (
               <a
                 className={isPrimary ? "iphone-cta-primary" : "iphone-cta-chevron"}
                 href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                key={link.label}
+                target={openInNewTab ? "_blank" : undefined}
+                rel={openInNewTab ? "noreferrer" : undefined}
+                key={`${link.label}-${index}`}
                 aria-haspopup={link.preview === "pdf" ? "dialog" : undefined}
                 onPointerEnter={() => { if (link.preview === "pdf") void loadResumePreview(); }}
                 onFocus={() => { if (link.preview === "pdf") void loadResumePreview(); }}
@@ -180,15 +184,24 @@ export default function Hero() {
               title={isZh ? "点击复制邮箱" : "Click to copy email"}
             >
               <Mail className="email-pill-icon" aria-hidden="true" />
-              <span className="email-pill-text">
-                {emailCopied ? copiedLabel : emailAddress}
+              <span className="email-pill-label-stack">
+                <span className="email-pill-label is-default" aria-hidden={emailCopied}>
+                  {emailAddress}
+                </span>
+                <span className="email-pill-label is-copied" aria-hidden={!emailCopied}>
+                  {copiedLabel}
+                </span>
               </span>
               <span className="email-pill-action" aria-hidden="true">
-                {emailCopied ? <Check /> : <Copy />}
+                <Copy className="email-pill-action-icon is-copy" />
+                <Check className="email-pill-action-icon is-check" />
               </span>
             </button>
           )}
         </div>
+        <span className="hero-sr-only" role="status" aria-live="polite">
+          {emailCopied ? `${copiedLabel}: ${emailAddress}` : ""}
+        </span>
       </div>
 
       <aside
@@ -196,22 +209,27 @@ export default function Hero() {
         aria-label={isZh ? "学者肖像与联系信息" : "Portrait and profile highlights"}
       >
         <div className="hero-portrait-frame">
-          <img
-            src={hero.profileImage}
-            alt={displayName}
-            className="hero-portrait-pic"
-            draggable={false}
-            fetchPriority="high"
-          />
+          {hero.profileImage && (
+            <img
+              src={hero.profileImage}
+              alt={displayName}
+              className="hero-portrait-pic"
+              width={900}
+              height={900}
+              draggable={false}
+              decoding="async"
+              fetchPriority="high"
+            />
+          )}
         </div>
 
         <div className="hero-meta-tray">
           {displayDescriptions.length > 0 && (
             <div className="hero-meta-list">
-              {displayDescriptions.map((item) => {
+              {displayDescriptions.map((item, index) => {
                 const Icon = descriptionIcons[item.icon];
                 return (
-                  <div className="hero-meta-row" key={item.text}>
+                  <div className="hero-meta-row" key={`${item.icon || "desc"}-${index}`}>
                     {Icon && <Icon aria-hidden="true" />}
                     <span>{item.text}</span>
                   </div>
@@ -222,16 +240,17 @@ export default function Hero() {
 
           <div className="hero-meta-footer">
             <div className="hero-social-links">
-              {hero.socialLinks.map((item) => {
+              {heroSocialLinks.map((item, index) => {
                 const Icon = socialIcons[item.icon];
+                const openInNewTab = Boolean(item.url) && !/^(mailto:|#)/i.test(item.url);
                 return (
                   <a
-                    key={item.label}
+                    key={`${item.label}-${index}`}
                     aria-label={item.label}
                     title={item.label}
                     href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    target={openInNewTab ? "_blank" : undefined}
+                    rel={openInNewTab ? "noreferrer" : undefined}
                     className="hero-social-icon"
                   >
                     {Icon && <Icon aria-hidden="true" />}
@@ -241,7 +260,7 @@ export default function Hero() {
             </div>
             {buildDate && (
               <div className="hero-updated-date">
-                {isZh ? (zh.ui?.actions?.lastUpdated ?? "最近更新") : "UPDATED"} · {buildDate}
+                {isZh ? (zh?.ui?.actions?.lastUpdated ?? "最近更新") : "UPDATED"} · {buildDate}
               </div>
             )}
           </div>

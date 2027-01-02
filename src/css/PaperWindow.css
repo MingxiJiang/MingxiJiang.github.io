@@ -1,36 +1,42 @@
-/* Keep the paper overview and reader aligned when switching between them. */
+/* Keep the paper overview and reader aligned when switching between them (Flat Dayos System). */
 dialog.research-preview,
 dialog.resume-preview.paper-pdf-preview {
-  width: min(820px, calc(100vw - 48px));
+  width: min(860px, calc(100vw - 48px));
   height: 88dvh;
   max-height: 1080px;
   max-width: none;
   margin: auto;
-  border-radius: 8px;
+  border-radius: 24px;
+  box-shadow: none;
 }
 
 @media (max-width: 720px) {
   dialog.research-preview,
   dialog.resume-preview.paper-pdf-preview {
-    width: calc(100vw - 32px);
-    height: 86dvh;
-    max-height: calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    border-radius: 14px;
+    width: calc(100vw - 16px);
+    height: 94dvh;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius: 18px;
   }
 }
 
 dialog.research-preview:focus,
-dialog.resume-preview:focus { outline: none; }
+dialog.resume-preview:focus,
+dialog.paper-confirm:focus {
+  outline: none;
+}
 
 .research-scroll,
-.resume-viewport { overscroll-behavior: none; }
+.resume-viewport {
+  overscroll-behavior: none;
+}
 
 :root[data-theme="dark"] :is(.research-preview, .resume-preview, .paper-confirm) {
-  --paper-line: color-mix(in srgb, var(--theme-border) 65%, transparent);
+  --paper-line: var(--border-hairline, #2f2f2f);
   border-color: var(--paper-line);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
+  box-shadow: none;
 }
 
 :root[data-theme="dark"] :is(.research-preview, .resume-preview:not(.paper-pdf-preview), .standalone-pdf-preview, .paper-confirm)::backdrop {
-  background: rgb(6 8 14 / 55%);
+  background: rgba(0, 0, 0, 0.78);
 }

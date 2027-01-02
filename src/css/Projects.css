@@ -24,6 +24,7 @@
   background: #111114;
   box-shadow: none;
   overflow: hidden;
+  transition: border-color 220ms var(--ease-apple);
 }
 
 .project-card.is-single {
@@ -69,10 +70,6 @@
   background: transparent;
   padding: 0;
   box-sizing: border-box;
-}
-
-.project-card.is-single:hover .project-media {
-  transform: none;
 }
 
 .project-body {
@@ -156,22 +153,33 @@
 .project-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 11px 20px;
+  min-height: 40px;
+  padding: 10px 20px;
+  box-sizing: border-box;
   border-radius: 8px;
-  border: 0;
+  border: 1px solid transparent;
   color: #000000;
   background: #ffffff;
   font-family: var(--font-suisseintl);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
-  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), border-color 160ms var(--ease-apple);
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    transform 160ms var(--ease-apple);
 }
 
-.project-link:hover {
-  background: var(--color-mint-chip);
-  color: #000000;
+.project-link svg:last-child {
+  transition: transform 200ms var(--ease-apple);
+}
+
+.project-link:not(.is-disabled):active {
+  transform: scale(0.985);
 }
 
 .project-link.is-secondary {
@@ -183,14 +191,9 @@
   font-weight: 500;
 }
 
-.project-link.is-secondary:hover {
-  background: #23232a;
-  border-color: #4a4a55;
-  color: var(--color-mint-chip);
-}
-
 .project-link.is-disabled {
   background: #1c1c20;
+  border-color: #26262c;
   color: #71717a;
   cursor: default;
 }
@@ -218,8 +221,34 @@
   transition: transform 360ms var(--ease-apple);
 }
 
-.project-card:hover .project-media {
-  transform: scale(1.015);
+@media (hover: hover) and (pointer: fine) {
+  .project-link:not(.is-disabled):hover {
+    background: var(--color-mint-chip);
+    border-color: var(--color-mint-chip);
+    color: #000000;
+  }
+
+  .project-link:not(.is-disabled):hover svg:last-child {
+    transform: translateX(2px);
+  }
+
+  .project-link.is-secondary:not(.is-disabled):hover {
+    background: #23232a;
+    border-color: #4a4a55;
+    color: var(--color-mint-chip);
+  }
+
+  .project-card:not(.is-single):hover {
+    border-color: #383842;
+  }
+
+  .project-card:not(.is-single):hover .project-media {
+    transform: scale(1.015);
+  }
+
+  .project-card.is-single .project-media-frame:hover .project-media {
+    transform: scale(1.012);
+  }
 }
 
 .project-video-shell {
@@ -233,6 +262,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.project-card.is-single .project-video-poster {
+  object-fit: contain;
 }
 
 .project-video-poster {

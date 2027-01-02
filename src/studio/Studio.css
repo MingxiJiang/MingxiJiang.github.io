@@ -1,8 +1,11 @@
 /* ======== Split-Screen Docking on Wide Desktops ======== */
 @media (min-width: 1280px) {
+  .App {
+    transition: padding-right 280ms var(--ease-apple);
+  }
+
   body.studio-docked .App {
     padding-right: 456px;
-    transition: padding-right 300ms var(--ease-apple, cubic-bezier(0.25, 0.1, 0.25, 1));
   }
 
   body.studio-docked .apple-stage {
@@ -14,40 +17,200 @@
     --carousel-gutter: 24px;
   }
 
-  body.studio-docked .iphone-hero-billboard {
-    grid-template-columns: minmax(0, 1.15fr) 268px;
-    gap: 28px;
-    padding: 36px 34px;
-  }
-
-  body.studio-docked .publication-card {
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 26px;
-    padding: 26px 28px;
+  body.studio-docked .dayos-pillars-trio {
+    gap: 24px;
   }
 
   body.studio-docked .news-highlight-card {
-    width: 410px;
+    width: min(410px, calc(100vw - 456px - 64px));
   }
 
   body.studio-docked .project-card {
-    width: 430px;
-  }
-
-  body.studio-docked .project-card.is-single {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr) 290px;
-    gap: 26px;
-    padding: 26px 28px;
+    width: min(430px, calc(100vw - 456px - 64px));
   }
 
   body.studio-docked .life-carousel-card {
     width: 376px;
     height: 396px;
   }
+
+  body.studio-docked .back-to-top {
+    right: 480px;
+  }
+}
+
+/* Narrow docked desktop (1280px–1350px): stack Hero cleanly so monumental copy never squishes */
+@media (min-width: 1280px) and (max-width: 1350px) {
+  body.studio-docked .dayos-open-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 28px;
+  }
+
+  body.studio-docked .dayos-hero-portrait-card {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  body.studio-docked .hero-portrait-frame {
+    width: 200px;
+    flex: 0 0 200px;
+  }
+
+  body.studio-docked .hero-portrait-pic {
+    height: 100%;
+  }
+
+  body.studio-docked .hero-meta-tray {
+    margin-top: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+/* Mid-range docked desktop (1351px–1460px): balanced 2-column Hero */
+@media (min-width: 1351px) and (max-width: 1460px) {
+  body.studio-docked .dayos-open-hero {
+    grid-template-columns: minmax(0, 1.08fr) 296px;
+    gap: 28px;
+  }
+}
+
+/* Scale monumental Hero display type slightly when docked on laptop viewports */
+@media (min-width: 1280px) and (max-width: 1540px) {
+  body.studio-docked .iphone-hero-title {
+    font-size: clamp(3.8rem, 6.2vw, 5.6rem);
+  }
+
+  :root[data-lang="zh"] body.studio-docked .iphone-hero-title {
+    font-size: clamp(3.3rem, 5.2vw, 4.6rem);
+  }
+}
+
+/* Research pillars stack below 1380px when docked */
+@media (min-width: 1280px) and (max-width: 1380px) {
+  body.studio-docked .dayos-pillars-trio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* News banner, Credentials pair, and Service grid stack cleanly at 1280px–1420px */
+@media (min-width: 1280px) and (max-width: 1420px) {
+  body.studio-docked .news-single-banner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  body.studio-docked .news-single-banner .news-card-link {
+    justify-self: start;
+  }
+
+  body.studio-docked .credentials-bento-grid.is-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.studio-docked .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 24px;
+  }
+
+  body.studio-docked .service-teaching {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 24px;
+  }
+}
+
+/* Biography layout stacks cleanly below 1440px when docked */
+@media (min-width: 1280px) and (max-width: 1440px) {
+  body.studio-docked .dayos-bio-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Publications & single Project showcase: 1-col at 1280px–1460px, balanced 2-col above 1460px */
+@media (min-width: 1280px) and (max-width: 1460px) {
+  body.studio-docked .publication-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 12px 0;
+  }
+
+  body.studio-docked .publication-card + .publication-card {
+    padding-top: 48px;
+  }
+
+  body.studio-docked .publication-plate {
+    max-width: 640px;
+  }
+
+  body.studio-docked .project-card.is-single {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 12px 0 0;
+  }
+
+  body.studio-docked .project-card.is-single .project-media-frame {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 1461px) {
+  body.studio-docked .dayos-open-hero {
+    grid-template-columns: minmax(0, 1.12fr) 332px;
+    gap: 36px;
+  }
+
+  body.studio-docked .publication-card {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 32px;
+    padding: 12px 0;
+  }
+
+  body.studio-docked .publication-card + .publication-card {
+    padding-top: 56px;
+  }
+
+  body.studio-docked .project-card.is-single {
+    width: 100%;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 32px;
+    padding: 12px 0 0;
+  }
 }
 
 /* ======== Studio Drawer Shell ======== */
+@keyframes studioDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes studioPillIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .studio-drawer {
   position: fixed;
   top: 0;
@@ -60,8 +223,13 @@
   background: var(--surface-card);
   color: var(--page-text);
   border-left: 1px solid var(--border-strong);
-  box-shadow: -18px 0 44px -22px rgba(15, 19, 36, 0.28);
+  box-shadow: -10px 0 28px -22px rgba(0, 0, 0, 0.16);
   font-family: var(--font-sans);
+  animation: studioDrawerIn 260ms var(--ease-apple) both;
+}
+
+:root[data-theme="dark"] .studio-drawer {
+  box-shadow: -12px 0 32px -20px rgba(0, 0, 0, 0.55);
 }
 
 .studio-header {
@@ -176,6 +344,7 @@
 .studio-body {
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 14px 16px 20px;
   background: var(--page-bg);
 }
@@ -883,9 +1052,10 @@
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  border: 1px solid var(--theme-color-border);
+  border: 1px solid var(--border-strong);
   background: var(--surface-card);
-  box-shadow: 0 12px 30px -12px rgba(15, 19, 36, 0.32);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.22);
+  animation: studioPillIn 220ms var(--ease-apple) both;
 }
 
 .studio-pill-expand {
@@ -912,6 +1082,35 @@
   border: none;
   background: transparent;
   color: var(--page-secondary);
+}
+
+/* Dark mode: --theme-action-color resolves to #ffffff / mint, so primary ink must invert to #000000 */
+:root[data-theme="dark"] .studio-tab.is-active,
+:root[data-theme="dark"] .studio-primary-sm,
+:root[data-theme="dark"] .studio-save-btn,
+:root[data-theme="dark"] .studio-pill-expand {
+  color: #000000;
+}
+
+:root[data-theme="dark"] .studio-mini-btn.is-danger:hover {
+  border-color: rgba(255, 142, 155, 0.45);
+  color: #ff8e9b;
+  background: rgba(255, 142, 155, 0.12);
+}
+
+:root[data-theme="dark"] .studio-swatch-dot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-drawer,
+  .studio-floating-pill {
+    animation: none;
+  }
+
+  .App {
+    transition: none;
+  }
 }
 
 @keyframes studio-rotate {

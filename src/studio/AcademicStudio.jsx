@@ -70,6 +70,41 @@ const TABS = [
   { id: "publish", label: "配色与发布", icon: Palette },
 ];
 
+const VALID_TAB_IDS = new Set(TABS.map((tab) => tab.id));
+
+const TAB_SECTION_MAP = {
+  profile: "top",
+  about: "about",
+  news: "news",
+  publications: "publications",
+  cv: "experience",
+  projects: "projects",
+};
+
+const SOCIAL_LABELS = {
+  email: "Email",
+  github: "GitHub",
+  scholar: "Google Scholar",
+  linkedin: "LinkedIn",
+};
+
+function resolveValidTab(candidate, fallback = "life") {
+  return candidate && VALID_TAB_IDS.has(candidate) ? candidate : fallback;
+}
+
+function alignZhArray(zhList, enList) {
+  const base = Array.isArray(enList) ? enList : [];
+  const source = Array.isArray(zhList) ? zhList : [];
+  return base.map((enItem, idx) => (source[idx] ? { ...source[idx] } : { ...enItem }));
+}
+
+function isEditableElement(element) {
+  if (!element || typeof element !== "object") return false;
+  const tag = element.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  return Boolean(element.isContentEditable);
+}
+
 function currentYearMonth() {
   const now = new Date();
   return `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -115,6 +150,17 @@ function pruneOrphanPreviews(drafts) {
   return cleaned;
 }
 
+function pruneOrphanZhPublications(drafts) {
+  const zh = drafts["i18n-zh.json"];
+  if (!zh?.publications || typeof zh.publications !== "object") return zh;
+  const validIds = new Set((drafts["publications.json"] || []).map((p) => p.id));
+  const nextPubs = {};
+  for (const [id, value] of Object.entries(zh.publications)) {
+    if (validIds.has(id)) nextPubs[id] = value;
+  }
+  return { ...zh, publications: nextPubs };
+}
+
 function normalizeLifePostsForSave(lifeConfig) {
   const usedIds = new Set();
   const posts = (lifeConfig.posts || []).map((post, idx) => {
@@ -146,17 +192,19 @@ function normalizeLifePostsForSave(lifeConfig) {
   return {
     ...lifeConfig,
     title: (lifeConfig.title || "").trim() || "Life & Field Notes",
-    homePreviewCount: Math.max(1, Math.min(6, Number(lifeConfig.homePreviewCount) || 3)),
+    subtitle: typeof lifeConfig.subtitle === "string" ? lifeConfig.subtitle : "",
+    homePreviewCount: Math.max(1, Math.min(6, Number(lifeConfig.homePreviewCount) || 4)),
     posts,
   };
 }
 
 export default function AcademicStudio({ initialTab = "life", onClose, onNavigateView }) {
+  const initialBaseSignature = useMemo(() => JSON.stringify(getInitialRawConfigs()), []);
   const [activeTab, setActiveTab] = useState(() => {
     try {
-      return initialTab || sessionStorage.getItem(SESSION_TAB_KEY) || "life";
+      return resolveValidTab(initialTab || sessionStorage.getItem(SESSION_TAB_KEY), "life");
     } catch {
-      return initialTab || "life";
+      return resolveValidTab(initialTab, "life");
     }
   });
   const [collapsed, setCollapsed] = useState(false);
@@ -166,7 +214,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
   const [dirty, setDirty] = useState(false);
   const [editLang, setEditLang] = useState("zh");
   const [expandedPostId, setExpandedPostId] = useState(null);
-  const [expandedPaperIdx, setExpandedPaperIdx] = useState(null);
+  const [expandedPaperId, setExpandedPaperId] = useState(null);
   const [showBibtexBox, setShowBibtexBox] = useState(false);
   const [bibtexInput, setBibtexInput] = useState("");
   const [bibtexAuthor, setBibtexAuthor] = useState(() => drafts["hero.json"]?.name || "");
@@ -190,16 +238,54 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
   const [ghAuthError, setGhAuthError] = useState("");
   const [showTokenGuide, setShowTokenGuide] = useState(false);
   const [workflowStatus, setWorkflowStatus] = useState(null);
+  const bodyRef = useRef(null);
+  const pollDelayRef = useRef(null);
   const pollTimerRef = useRef(null);
+  const isMountedRef = useRef(true);
+
+  const clearWorkflowTimers = useCallback(() => {
+    if (pollDelayRef.current) {
+      clearTimeout(pollDelayRef.current);
+      pollDelayRef.current = null;
+    }
+    if (pollTimerRef.current) {
+      clearInterval(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
-    if (initialTab) setActiveTab(initialTab);
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      clearWorkflowTimers();
+    };
+  }, [clearWorkflowTimers]);
+
+  useEffect(() => {
+    if (initialTab && VALID_TAB_IDS.has(initialTab)) {
+      setActiveTab(initialTab);
+      setCollapsed(false);
+    }
   }, [initialTab]);
 
   useEffect(() => {
     try {
       sessionStorage.setItem(SESSION_TAB_KEY, activeTab);
     } catch { /* Optional */ }
+  }, [activeTab]);
+
+  // Smoothly scroll the drawer body back to top whenever the active tab changes.
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return;
+    const prefersReducedMotion = typeof window !== "undefined"
+      && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (typeof body.scrollTo === "function") {
+      body.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    } else {
+      body.scrollTop = 0;
+    }
   }, [activeTab]);
 
   useEffect(() => {
@@ -209,6 +295,27 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
       document.body.classList.remove("studio-docked");
     };
   }, [collapsed]);
+
+  // Safe Escape handling: never conflict with open dialogs or active form inputs,
+  // and never silently close/discard when unsaved edits or uploads exist.
+  useEffect(() => {
+    if (collapsed) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+      if (typeof document !== "undefined") {
+        if (document.querySelector("dialog[open]")) return;
+        if (isEditableElement(document.activeElement)) return;
+      }
+      event.preventDefault();
+      if (dirty || uploads.length > 0) {
+        setCollapsed(true);
+      } else if (onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [collapsed, dirty, uploads.length, onClose]);
 
   // Check if local Vite dev server write API is available on loopback.
   useEffect(() => {
@@ -244,8 +351,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
       const rawBackup = sessionStorage.getItem(STUDIO_DRAFT_BACKUP_KEY);
       if (rawBackup) {
         const parsed = JSON.parse(rawBackup);
-        const currentSig = JSON.stringify(getInitialRawConfigs());
-        if (parsed?.baseSignature === currentSig && parsed?.drafts && typeof parsed.drafts === "object") {
+        if (parsed?.baseSignature === initialBaseSignature && parsed?.drafts && typeof parsed.drafts === "object") {
           setDrafts((prev) => ({ ...prev, ...parsed.drafts }));
           setDirty(true);
         } else {
@@ -253,10 +359,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
         }
       }
     } catch { /* Optional */ }
-    return () => {
-      if (pollTimerRef.current) clearInterval(pollTimerRef.current);
-    };
-  }, []);
+  }, [initialBaseSignature]);
 
   // Sync live 0ms preview cleanly via effect (never inside a React state updater).
   useEffect(() => {
@@ -264,13 +367,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
       try {
         sessionStorage.setItem(
           STUDIO_DRAFT_BACKUP_KEY,
-          JSON.stringify({ baseSignature: JSON.stringify(getInitialRawConfigs()), drafts }),
+          JSON.stringify({ baseSignature: initialBaseSignature, drafts }),
         );
       } catch { /* Ignore quota errors */ }
     }
     if (!dirty && Object.keys(assetUrls).length === 0) return;
     setStudioDraft({ configs: drafts, assetUrls });
-  }, [drafts, assetUrls, dirty]);
+  }, [drafts, assetUrls, dirty, initialBaseSignature]);
 
   const updateConfig = useCallback((filename, updater) => {
     setDrafts((prev) => {
@@ -278,6 +381,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
       const next = { ...prev, [filename]: nextSlice };
       if (filename === "publications.json") {
         next["publication-previews.json"] = pruneOrphanPreviews(next);
+        next["i18n-zh.json"] = pruneOrphanZhPublications(next);
       }
       return next;
     });
@@ -290,6 +394,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
     setDrafts((prev) => {
       const next = mutator({ ...prev });
       next["publication-previews.json"] = pruneOrphanPreviews(next);
+      next["i18n-zh.json"] = pruneOrphanZhPublications(next);
       return next;
     });
     setDirty(true);
@@ -299,21 +404,27 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
 
   const handleUploadAsset = useCallback(async (file, targetDir, options = {}) => {
     const result = await readFileAsUpload(file, targetDir, options);
-    const nextAssetUrls = {
-      ...assetUrls,
+    setAssetUrls((prev) => ({
+      ...prev,
       [result.configAssetPath]: result.previewUrl,
       [result.repoPath]: result.previewUrl,
-    };
-    setAssetUrls(nextAssetUrls);
+    }));
     setUploads((prev) => [
       ...prev.filter((u) => u.path !== result.repoPath),
       { path: result.repoPath, base64: result.base64 },
     ]);
-    return { ...result, nextAssetUrls };
-  }, [assetUrls]);
+    return result;
+  }, []);
 
   const handleReset = () => {
     const fresh = getInitialRawConfigs();
+    const urlsToRevoke = new Set(Object.values(assetUrls));
+    clearStudioDraft();
+    urlsToRevoke.forEach((url) => {
+      if (typeof url === "string" && url.startsWith("blob:")) {
+        try { URL.revokeObjectURL(url); } catch { /* Ignore */ }
+      }
+    });
     setDrafts(fresh);
     setUploads([]);
     setAssetUrls({});
@@ -321,7 +432,6 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
     setSaveErrors([]);
     setSaveMessage(null);
     try { sessionStorage.removeItem(STUDIO_DRAFT_BACKUP_KEY); } catch { /* Optional */ }
-    clearStudioDraft();
   };
 
   const persistGithubCredentials = (token, repoSlug, branch, remember) => {
@@ -383,6 +493,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
   };
 
   const handleDisconnectGithub = () => {
+    clearWorkflowTimers();
     setGhVerified(null);
     setGhToken("");
     setWorkflowStatus(null);
@@ -393,30 +504,29 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
   };
 
   const startWorkflowPolling = (owner, repo, commitSha, token) => {
-    if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+    clearWorkflowTimers();
     let attempts = 0;
     const check = async () => {
+      if (!isMountedRef.current) return;
       attempts += 1;
       try {
         const run = await pollLatestWorkflowRun({ token, owner, repo, commitSha });
+        if (!isMountedRef.current) return;
         if (run) {
           setWorkflowStatus(run);
           if (run.status === "completed" || attempts >= 24) {
-            clearInterval(pollTimerRef.current);
-            pollTimerRef.current = null;
+            clearWorkflowTimers();
           }
         } else if (attempts >= 24) {
-          clearInterval(pollTimerRef.current);
-          pollTimerRef.current = null;
+          clearWorkflowTimers();
         }
       } catch {
         if (attempts >= 6) {
-          clearInterval(pollTimerRef.current);
-          pollTimerRef.current = null;
+          clearWorkflowTimers();
         }
       }
     };
-    setTimeout(check, 2500);
+    pollDelayRef.current = setTimeout(check, 2500);
     pollTimerRef.current = setInterval(check, 5000);
   };
 
@@ -438,13 +548,34 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
 
     const preparedAbout = {
       ...(drafts["about.json"] || {}),
+      quote: {
+        text: "",
+        author: "",
+        ...(drafts["about.json"]?.quote || {}),
+      },
       ...(Array.isArray(drafts["about.json"]?.pillars)
         ? { pillars: normalizePillars(drafts["about.json"].pillars) }
         : {}),
     };
 
+    const preparedNews = (drafts["news.json"] || []).map((item) => ({
+      ...item,
+      date: (item.date || "").trim() || currentYearMonth(),
+    }));
+
+    const preparedZhNews = Array.isArray(drafts["i18n-zh.json"]?.news)
+      ? preparedNews.map((enItem, idx) => {
+        const zhItem = drafts["i18n-zh.json"].news[idx] || enItem;
+        return {
+          ...zhItem,
+          date: (zhItem.date || "").trim() || enItem.date,
+        };
+      })
+      : drafts["i18n-zh.json"]?.news;
+
     const preparedZh = {
       ...(drafts["i18n-zh.json"] || {}),
+      ...(preparedZhNews ? { news: preparedZhNews } : {}),
       ...(Array.isArray(drafts["i18n-zh.json"]?.about?.pillars)
         ? {
           about: {
@@ -475,6 +606,11 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
       stripOptionalEmpty(proj, ["note", "link", "homepage", "video"])
     ));
 
+    const preparedExperience = (drafts["experience.json"] || []).map((exp) => ({
+      ...exp,
+      details: (exp.details || []).filter((d) => (d?.label || "").trim() && (d?.text || "").trim()),
+    }));
+
     const preparedEducation = {
       ...(drafts["education.json"] || { enabled: false, items: [] }),
       items: (drafts["education.json"]?.items || []).map((item, idx) => ({
@@ -498,13 +634,22 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
     const preparedConfigs = {
       ...drafts,
       "about.json": preparedAbout,
-      "i18n-zh.json": preparedZh,
+      "news.json": preparedNews,
+      "i18n-zh.json": pruneOrphanZhPublications({
+        ...drafts,
+        "publications.json": preparedPublications,
+        "i18n-zh.json": preparedZh,
+      }),
       "publications.json": preparedPublications,
       "projects.json": preparedProjects,
+      "experience.json": preparedExperience,
       "education.json": preparedEducation,
       "awards.json": preparedAwards,
       "life.json": normalizeLifePostsForSave(drafts["life.json"]),
-      "publication-previews.json": pruneOrphanPreviews(drafts),
+      "publication-previews.json": pruneOrphanPreviews({
+        ...drafts,
+        "publications.json": preparedPublications,
+      }),
     };
 
     if (effectiveSaveMode === "local") {
@@ -522,6 +667,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
           setDrafts(preparedConfigs);
           setUploads([]);
           setDirty(false);
+          setStudioDraft({ configs: preparedConfigs, assetUrls });
           try { sessionStorage.removeItem(STUDIO_DRAFT_BACKUP_KEY); } catch { /* Optional */ }
           setSaveMessage({
             type: "success",
@@ -558,6 +704,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
       setDrafts(preparedConfigs);
       setUploads([]);
       setDirty(false);
+      setStudioDraft({ configs: preparedConfigs, assetUrls });
       try { sessionStorage.removeItem(STUDIO_DRAFT_BACKUP_KEY); } catch { /* Optional */ }
       setWorkflowStatus({ status: "queued", conclusion: null, htmlUrl: `https://github.com/${owner}/${repo}/actions` });
       setSaveMessage({
@@ -603,36 +750,42 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
     const currentImages = drafts["life.json"]?.posts?.[postIndex]?.images || [];
     const remainingSlots = Math.max(0, 4 - currentImages.length);
     const chosen = files.slice(0, remainingSlots);
-    let mergedUrls = { ...assetUrls };
+    const addedUrls = {};
     const newPaths = [];
     const newUploadRecords = [];
 
-    for (const file of chosen) {
-      const res = await readFileAsUpload(file, "src/assets/life", {
-        maxDimension: 1600,
-        quality: 0.86,
-        prefix: "life",
-      });
-      mergedUrls = {
-        ...mergedUrls,
-        [res.configAssetPath]: res.previewUrl,
-        [res.repoPath]: res.previewUrl,
-      };
-      newPaths.push(res.configAssetPath);
-      newUploadRecords.push({ path: res.repoPath, base64: res.base64 });
+    try {
+      for (const file of chosen) {
+        const res = await readFileAsUpload(file, "src/assets/life", {
+          maxDimension: 1600,
+          quality: 0.86,
+          prefix: "life",
+        });
+        addedUrls[res.configAssetPath] = res.previewUrl;
+        addedUrls[res.repoPath] = res.previewUrl;
+        newPaths.push(res.configAssetPath);
+        newUploadRecords.push({ path: res.repoPath, base64: res.base64 });
+      }
+    } catch (error) {
+      setSaveErrors([error?.message || "照片上传失败，请重试。"]);
+      return;
     }
 
-    setAssetUrls(mergedUrls);
-    setUploads((prev) => [...prev, ...newUploadRecords]);
-    setDrafts((prev) => {
-      const posts = [...(prev["life.json"].posts || [])];
+    if (!newPaths.length) return;
+    setAssetUrls((prev) => ({ ...prev, ...addedUrls }));
+    setUploads((prev) => {
+      const addedPaths = new Set(newUploadRecords.map((item) => item.path));
+      return [...prev.filter((u) => !addedPaths.has(u.path)), ...newUploadRecords];
+    });
+    updateConfig("life.json", (prev) => {
+      const posts = [...(prev.posts || [])];
+      if (!posts[postIndex]) return prev;
       posts[postIndex] = {
         ...posts[postIndex],
         images: [...(posts[postIndex].images || []), ...newPaths].slice(0, 4),
       };
-      return { ...prev, "life.json": { ...prev["life.json"], posts } };
+      return { ...prev, posts };
     });
-    setDirty(true);
   };
 
   const handleImportBibtex = () => {
@@ -640,6 +793,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
     const parsed = parseBibtexBatch(bibtexInput, {
       highlightAuthor: bibtexAuthor || drafts["hero.json"]?.name || "",
       existingIds,
+      defaultImage: "assets/publications/placeholder-card.svg",
     });
     if (!parsed.length) {
       setBibtexNotice("未识别到有效的 BibTeX 条目，请粘贴完整的 @inproceedings{...} 或 @article{...}。");
@@ -648,7 +802,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
     updateConfig("publications.json", (prev) => [...parsed, ...(prev || [])]);
     setBibtexInput("");
     setBibtexNotice(`已成功解析并添加 ${parsed.length} 篇论文！可在下方直接微调或替换封面。`);
-    setExpandedPaperIdx(0);
+    setExpandedPaperId(parsed[0].id);
   };
 
   // Collapsed floating pill
@@ -694,14 +848,28 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
   const githubLink = (heroCfg.socialLinks || []).find((s) => s.icon === "github");
   const linkedinLink = (heroCfg.socialLinks || []).find((s) => s.icon === "linkedin");
 
-  const updateSocialUrl = (iconKey, urlValue) => {
+  const updateSocialUrl = (iconKey, rawValue) => {
+    const trimmed = (rawValue || "").trim();
+    const isEmpty = !trimmed || trimmed === "mailto:";
     updateConfig("hero.json", (prev) => {
-      const socialLinks = (prev.socialLinks || []).map((item) => (
-        item.icon === iconKey ? { ...item, url: urlValue } : item
-      ));
-      const primaryLinks = iconKey === "scholar"
+      const existing = prev.socialLinks || [];
+      const hasEntry = existing.some((item) => item.icon === iconKey);
+      let socialLinks;
+      if (isEmpty) {
+        socialLinks = existing.filter((item) => item.icon !== iconKey);
+      } else if (hasEntry) {
+        socialLinks = existing.map((item) => (
+          item.icon === iconKey ? { ...item, url: trimmed } : item
+        ));
+      } else {
+        socialLinks = [
+          ...existing,
+          { label: SOCIAL_LABELS[iconKey] || iconKey, icon: iconKey, url: trimmed },
+        ];
+      }
+      const primaryLinks = iconKey === "scholar" && !isEmpty
         ? (prev.primaryLinks || []).map((item) => (
-            /scholar/i.test(item.label) ? { ...item, url: urlValue } : item
+            /scholar/i.test(item.label) ? { ...item, url: trimmed } : item
           ))
         : prev.primaryLinks;
       return { ...prev, socialLinks, primaryLinks };
@@ -757,8 +925,9 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
               className={`studio-tab${isActive ? " is-active" : ""}`}
               onClick={() => {
                 setActiveTab(tab.id);
-                if (tab.id === "life" && onNavigateView) onNavigateView("life");
-                else if (tab.id !== "publish" && onNavigateView) onNavigateView("academic");
+                if (!onNavigateView) return;
+                if (tab.id === "life") onNavigateView("life");
+                else if (tab.id !== "publish") onNavigateView("academic", TAB_SECTION_MAP[tab.id] || "top");
               }}
             >
               <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -768,7 +937,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
         })}
       </nav>
 
-      <div className="studio-body">
+      <div className="studio-body" ref={bodyRef}>
         {/* ==================== TAB 1: DAILY LIFE ==================== */}
         {activeTab === "life" && (
           <div className="studio-section-stack">
@@ -795,7 +964,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                     checked={Boolean(lifeCfg.showOnAcademicHome)}
                     onChange={(e) => updateConfig("life.json", (prev) => ({ ...prev, showOnAcademicHome: e.target.checked }))}
                   />
-                  <span>在学术主页底部展示 3 条精选预览卡片</span>
+                  <span>在学术主页底部展示精选预览卡片</span>
                 </label>
               </div>
               <div className="studio-grid-2">
@@ -875,10 +1044,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                           type="button"
                           className="studio-mini-btn is-danger"
                           title="删除"
-                          onClick={() => updateConfig("life.json", (prev) => ({
-                            ...prev,
-                            posts: prev.posts.filter((_, i) => i !== idx),
-                          }))}
+                          onClick={() => {
+                            if (expandedPostId === post.id) setExpandedPostId("");
+                            updateConfig("life.json", (prev) => ({
+                              ...prev,
+                              posts: prev.posts.filter((_, i) => i !== idx),
+                            }));
+                          }}
                         >
                           <Trash2 size={14} />
                         </button>
@@ -953,10 +1125,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                               placeholder="如 所在城市 / 地点"
                               onChange={(e) => updateConfig("life.json", (prev) => {
                                 const posts = [...prev.posts];
+                                const prevLoc = posts[idx].location;
+                                const prevLocZh = posts[idx].locationZh;
+                                const syncEn = !prevLoc || prevLoc === prevLocZh;
                                 posts[idx] = {
                                   ...posts[idx],
                                   locationZh: e.target.value,
-                                  location: posts[idx].location || e.target.value,
+                                  location: syncEn ? e.target.value : prevLoc,
                                 };
                                 return { ...prev, posts };
                               })}
@@ -1166,12 +1341,12 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                       const file = e.target.files?.[0];
                       e.target.value = "";
                       if (!file) return;
-                      const res = await handleUploadAsset(file, "src/assets", { maxDimension: 900, quality: 0.88, prefix: "avatar" });
-                      setDrafts((prev) => ({
-                        ...prev,
-                        "hero.json": { ...prev["hero.json"], profileImage: res.configAssetPath },
-                      }));
-                      setDirty(true);
+                      try {
+                        const res = await handleUploadAsset(file, "src/assets", { maxDimension: 900, quality: 0.88, prefix: "avatar" });
+                        updateConfig("hero.json", (prev) => ({ ...prev, profileImage: res.configAssetPath }));
+                      } catch (error) {
+                        setSaveErrors([error?.message || "头像上传失败，请重试。"]);
+                      }
                     }}
                   />
                 </label>
@@ -1187,21 +1362,27 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                       const file = e.target.files?.[0];
                       e.target.value = "";
                       if (!file) return;
-                      const res = await handleUploadAsset(file, "src/assets", { prefix: "cv" });
-                      setDrafts((prev) => {
-                        const existing = prev["hero.json"].primaryLinks || [];
-                        const hasPdf = existing.some((item) => item.preview === "pdf");
-                        const primaryLinks = hasPdf
-                          ? existing.map((item) => (
-                            item.preview === "pdf" ? { ...item, asset: res.configAssetPath } : item
-                          ))
-                          : [
-                            { label: "Curriculum Vitae", asset: res.configAssetPath, preview: "pdf" },
-                            ...existing,
-                          ];
-                        return { ...prev, "hero.json": { ...prev["hero.json"], primaryLinks } };
-                      });
-                      setDirty(true);
+                      try {
+                        const res = await handleUploadAsset(file, "src/assets", { prefix: "cv" });
+                        updateConfig("hero.json", (prev) => {
+                          const existing = prev.primaryLinks || [];
+                          const hasPdf = existing.some((item) => item.preview === "pdf");
+                          const primaryLinks = hasPdf
+                            ? existing.map((item) => {
+                              if (item.preview !== "pdf") return item;
+                              const rest = { ...item };
+                              delete rest.url;
+                              return { ...rest, asset: res.configAssetPath };
+                            })
+                            : [
+                              { label: "Curriculum Vitae", asset: res.configAssetPath, preview: "pdf" },
+                              ...existing,
+                            ];
+                          return { ...prev, primaryLinks };
+                        });
+                      } catch (error) {
+                        setSaveErrors([error?.message || "简历 PDF 上传失败，请重试。"]);
+                      }
                     }}
                   />
                 </label>
@@ -1289,10 +1470,16 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                     value={desc.text || ""}
                     onChange={(e) => {
                       if (editLang === "zh") {
-                        updateConfig("i18n-zh.json", (prev) => {
-                          const list = [...(prev.hero?.descriptions || heroCfg.descriptions)];
-                          list[idx] = { ...list[idx], text: e.target.value };
-                          return { ...prev, hero: { ...prev.hero, descriptions: list } };
+                        updateMultiConfigs((prev) => {
+                          const list = alignZhArray(prev["i18n-zh.json"]?.hero?.descriptions, prev["hero.json"]?.descriptions);
+                          list[idx] = { ...(list[idx] || {}), text: e.target.value };
+                          return {
+                            ...prev,
+                            "i18n-zh.json": {
+                              ...prev["i18n-zh.json"],
+                              hero: { ...(prev["i18n-zh.json"]?.hero || {}), descriptions: list },
+                            },
+                          };
                         });
                       } else {
                         updateConfig("hero.json", (prev) => {
@@ -1371,7 +1558,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                           className="studio-secondary-sm"
                           onClick={() => updateMultiConfigs((prev) => {
                             const enList = [...(prev["about.json"]?.pillars || [])];
-                            const zhList = [...(prev["i18n-zh.json"]?.about?.pillars || enList)];
+                            const zhList = alignZhArray(prev["i18n-zh.json"]?.about?.pillars, enList);
                             const nextTag = `Topic ${enList.length + 1}`;
                             return {
                               ...prev,
@@ -1404,10 +1591,16 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                               onChange={(e) => {
                                 const val = e.target.value;
                                 if (editLang === "zh") {
-                                  updateConfig("i18n-zh.json", (prev) => {
-                                    const list = [...(prev.about?.pillars || aboutCfg.pillars || [])];
+                                  updateMultiConfigs((prev) => {
+                                    const list = alignZhArray(prev["i18n-zh.json"]?.about?.pillars, prev["about.json"]?.pillars);
                                     list[idx] = { ...(list[idx] || {}), label: val };
-                                    return { ...prev, about: { ...(prev.about || {}), pillars: list } };
+                                    return {
+                                      ...prev,
+                                      "i18n-zh.json": {
+                                        ...prev["i18n-zh.json"],
+                                        about: { ...(prev["i18n-zh.json"]?.about || {}), pillars: list },
+                                      },
+                                    };
                                   });
                                 } else {
                                   updateConfig("about.json", (prev) => {
@@ -1428,7 +1621,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                                 updateMultiConfigs((prev) => {
                                   const enList = [...(prev["about.json"]?.pillars || [])];
                                   if (enList[idx]) enList[idx] = { ...enList[idx], tag: val };
-                                  const zhList = [...(prev["i18n-zh.json"]?.about?.pillars || enList)];
+                                  const zhList = alignZhArray(prev["i18n-zh.json"]?.about?.pillars, enList);
                                   if (zhList[idx]) zhList[idx] = { ...zhList[idx], tag: val };
                                   return {
                                     ...prev,
@@ -1446,8 +1639,10 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                               className="studio-mini-btn is-danger"
                               aria-label={`删除研究方向 ${idx + 1}`}
                               onClick={() => updateMultiConfigs((prev) => {
-                                const enList = (prev["about.json"]?.pillars || []).filter((_, i) => i !== idx);
-                                const zhList = (prev["i18n-zh.json"]?.about?.pillars || prev["about.json"]?.pillars || []).filter((_, i) => i !== idx);
+                                const rawEn = prev["about.json"]?.pillars || [];
+                                const rawZh = alignZhArray(prev["i18n-zh.json"]?.about?.pillars, rawEn);
+                                const enList = rawEn.filter((_, i) => i !== idx);
+                                const zhList = rawZh.filter((_, i) => i !== idx);
                                 return {
                                   ...prev,
                                   "about.json": { ...prev["about.json"], pillars: enList },
@@ -1470,7 +1665,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         <input
                           type="text"
                           value={target.quote?.text || ""}
-                          onChange={(e) => updateTarget({ quote: { ...(target.quote || {}), text: e.target.value } })}
+                          onChange={(e) => updateTarget({ quote: { author: "", ...(target.quote || {}), text: e.target.value } })}
                         />
                       </label>
                       <label className="studio-field">
@@ -1478,7 +1673,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         <input
                           type="text"
                           value={target.quote?.author || ""}
-                          onChange={(e) => updateTarget({ quote: { ...(target.quote || {}), author: e.target.value } })}
+                          onChange={(e) => updateTarget({ quote: { text: "", ...(target.quote || {}), author: e.target.value } })}
                         />
                       </label>
                     </div>
@@ -1506,12 +1701,14 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                     onClick={() => updateMultiConfigs((prev) => {
                       const entryEn = { date: currentYearMonth(), segments: [{ text: "New milestone — edit text here." }] };
                       const entryZh = { date: currentYearMonth(), segments: [{ text: "新增一条研究动态，支持 **加粗** 与链接。" }] };
+                      const curEn = prev["news.json"] || [];
+                      const curZh = alignZhArray(prev["i18n-zh.json"]?.news, curEn);
                       return {
                         ...prev,
-                        "news.json": [entryEn, ...(prev["news.json"] || [])],
+                        "news.json": [entryEn, ...curEn],
                         "i18n-zh.json": {
                           ...prev["i18n-zh.json"],
-                          news: [entryZh, ...(prev["i18n-zh.json"].news || prev["news.json"] || [])],
+                          news: [entryZh, ...curZh],
                         },
                       };
                     })}
@@ -1536,9 +1733,9 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                           onChange={(e) => {
                             const val = e.target.value;
                             updateMultiConfigs((prev) => {
-                              const enList = [...prev["news.json"]];
+                              const enList = [...(prev["news.json"] || [])];
                               enList[idx] = { ...enList[idx], date: val };
-                              const zhArr = [...(prev["i18n-zh.json"].news || enList)];
+                              const zhArr = alignZhArray(prev["i18n-zh.json"]?.news, enList);
                               if (zhArr[idx]) zhArr[idx] = { ...zhArr[idx], date: val };
                               return {
                                 ...prev,
@@ -1553,14 +1750,18 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                             type="button"
                             className="studio-mini-btn"
                             disabled={idx === 0}
-                            onClick={() => updateMultiConfigs((prev) => ({
-                              ...prev,
-                              "news.json": moveItem(prev["news.json"], idx, -1),
-                              "i18n-zh.json": {
-                                ...prev["i18n-zh.json"],
-                                news: moveItem(prev["i18n-zh.json"].news || prev["news.json"], idx, -1),
-                              },
-                            }))}
+                            onClick={() => updateMultiConfigs((prev) => {
+                              const curEn = prev["news.json"] || [];
+                              const curZh = alignZhArray(prev["i18n-zh.json"]?.news, curEn);
+                              return {
+                                ...prev,
+                                "news.json": moveItem(curEn, idx, -1),
+                                "i18n-zh.json": {
+                                  ...prev["i18n-zh.json"],
+                                  news: moveItem(curZh, idx, -1),
+                                },
+                              };
+                            })}
                           >
                             <ChevronUp size={14} />
                           </button>
@@ -1568,28 +1769,36 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                             type="button"
                             className="studio-mini-btn"
                             disabled={idx === newsCfg.length - 1}
-                            onClick={() => updateMultiConfigs((prev) => ({
-                              ...prev,
-                              "news.json": moveItem(prev["news.json"], idx, 1),
-                              "i18n-zh.json": {
-                                ...prev["i18n-zh.json"],
-                                news: moveItem(prev["i18n-zh.json"].news || prev["news.json"], idx, 1),
-                              },
-                            }))}
+                            onClick={() => updateMultiConfigs((prev) => {
+                              const curEn = prev["news.json"] || [];
+                              const curZh = alignZhArray(prev["i18n-zh.json"]?.news, curEn);
+                              return {
+                                ...prev,
+                                "news.json": moveItem(curEn, idx, 1),
+                                "i18n-zh.json": {
+                                  ...prev["i18n-zh.json"],
+                                  news: moveItem(curZh, idx, 1),
+                                },
+                              };
+                            })}
                           >
                             <ChevronDown size={14} />
                           </button>
                           <button
                             type="button"
                             className="studio-mini-btn is-danger"
-                            onClick={() => updateMultiConfigs((prev) => ({
-                              ...prev,
-                              "news.json": prev["news.json"].filter((_, i) => i !== idx),
-                              "i18n-zh.json": {
-                                ...prev["i18n-zh.json"],
-                                news: (prev["i18n-zh.json"].news || prev["news.json"]).filter((_, i) => i !== idx),
-                              },
-                            }))}
+                            onClick={() => updateMultiConfigs((prev) => {
+                              const curEn = prev["news.json"] || [];
+                              const curZh = alignZhArray(prev["i18n-zh.json"]?.news, curEn);
+                              return {
+                                ...prev,
+                                "news.json": curEn.filter((_, i) => i !== idx),
+                                "i18n-zh.json": {
+                                  ...prev["i18n-zh.json"],
+                                  news: curZh.filter((_, i) => i !== idx),
+                                },
+                              };
+                            })}
                           >
                             <Trash2 size={14} />
                           </button>
@@ -1601,10 +1810,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         onChange={(e) => {
                           const segs = markdownToSegments(e.target.value);
                           if (editLang === "zh") {
-                            updateConfig("i18n-zh.json", (prev) => {
-                              const arr = [...(prev.news || newsCfg)];
-                              arr[idx] = { ...arr[idx], segments: segs };
-                              return { ...prev, news: arr };
+                            updateMultiConfigs((prev) => {
+                              const arr = alignZhArray(prev["i18n-zh.json"]?.news, prev["news.json"]);
+                              arr[idx] = { ...(arr[idx] || {}), segments: segs };
+                              return {
+                                ...prev,
+                                "i18n-zh.json": { ...prev["i18n-zh.json"], news: arr },
+                              };
                             });
                           } else {
                             updateConfig("news.json", (prev) => {
@@ -1657,7 +1869,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         citation: `${heroCfg.name || "Author"}. "New Research Paper Title." arXiv 2026.`,
                       };
                       updateConfig("publications.json", (prev) => [newPaper, ...(prev || [])]);
-                      setExpandedPaperIdx(0);
+                      setExpandedPaperId(newPaper.id);
                     }}
                   >
                     <Plus size={14} strokeWidth={2} aria-hidden="true" />
@@ -1698,14 +1910,14 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
 
             <div className="studio-list-stack">
               {pubCfg.map((paper, idx) => {
-                const isOpen = expandedPaperIdx === idx;
+                const isOpen = expandedPaperId === paper.id;
                 return (
                   <div className="studio-item-card" key={`${paper.id}-${idx}`}>
                     <div className="studio-item-head">
                       <button
                         type="button"
                         className="studio-item-toggle"
-                        onClick={() => setExpandedPaperIdx(isOpen ? null : idx)}
+                        onClick={() => setExpandedPaperId(isOpen ? null : paper.id)}
                       >
                         <span className="studio-mono-tag">{paper.venue}</span>
                         <span className="studio-item-title">{paper.title}</span>
@@ -1730,7 +1942,10 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         <button
                           type="button"
                           className="studio-mini-btn is-danger"
-                          onClick={() => updateConfig("publications.json", (prev) => prev.filter((_, i) => i !== idx))}
+                          onClick={() => {
+                            if (expandedPaperId === paper.id) setExpandedPaperId(null);
+                            updateConfig("publications.json", (prev) => prev.filter((_, i) => i !== idx));
+                          }}
                         >
                           <Trash2 size={14} />
                         </button>
@@ -1936,17 +2151,21 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                                 const file = e.target.files?.[0];
                                 e.target.value = "";
                                 if (!file) return;
-                                const res = await handleUploadAsset(file, "src/assets/publications", {
-                                  maxDimension: 1200,
-                                  quality: 0.88,
-                                  prefix: paper.id,
-                                });
-                                setDrafts((prev) => {
-                                  const arr = [...prev["publications.json"]];
-                                  arr[idx] = { ...arr[idx], image: res.configAssetPath };
-                                  return { ...prev, "publications.json": arr };
-                                });
-                                setDirty(true);
+                                try {
+                                  const res = await handleUploadAsset(file, "src/assets/publications", {
+                                    maxDimension: 1200,
+                                    quality: 0.88,
+                                    prefix: paper.id,
+                                  });
+                                  updateConfig("publications.json", (prev) => {
+                                    const arr = [...prev];
+                                    if (!arr[idx]) return prev;
+                                    arr[idx] = { ...arr[idx], image: res.configAssetPath };
+                                    return arr;
+                                  });
+                                } catch (error) {
+                                  setSaveErrors([error?.message || "论文封面图上传失败，请重试。"]);
+                                }
                               }}
                             />
                           </label>
@@ -1961,15 +2180,19 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                                 const file = e.target.files?.[0];
                                 e.target.value = "";
                                 if (!file) return;
-                                const res = await handleUploadAsset(file, "public/papers", { prefix: paper.id });
-                                setDrafts((prev) => {
-                                  const arr = [...prev["publications.json"]];
-                                  const nextPaper = { ...arr[idx], link: res.configAssetPath };
-                                  delete nextPaper.pdfUrl;
-                                  arr[idx] = nextPaper;
-                                  return { ...prev, "publications.json": arr };
-                                });
-                                setDirty(true);
+                                try {
+                                  const res = await handleUploadAsset(file, "public/papers", { prefix: paper.id });
+                                  updateConfig("publications.json", (prev) => {
+                                    const arr = [...prev];
+                                    if (!arr[idx]) return prev;
+                                    const nextPaper = { ...arr[idx], link: res.configAssetPath };
+                                    delete nextPaper.pdfUrl;
+                                    arr[idx] = nextPaper;
+                                    return arr;
+                                  });
+                                } catch (error) {
+                                  setSaveErrors([error?.message || "论文 PDF 上传失败，请重试。"]);
+                                }
                               }}
                             />
                           </label>
@@ -2026,12 +2249,14 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         role: "职位 / 角色（待填写）",
                         details: [{ label: "内容概述：", text: "在这里填写主要工作与成果。" }],
                       };
+                      const curEn = prev["experience.json"] || [];
+                      const curZh = alignZhArray(prev["i18n-zh.json"]?.experience, curEn);
                       return {
                         ...prev,
-                        "experience.json": [entryEn, ...(prev["experience.json"] || [])],
+                        "experience.json": [entryEn, ...curEn],
                         "i18n-zh.json": {
                           ...prev["i18n-zh.json"],
-                          experience: [entryZh, ...(prev["i18n-zh.json"].experience || prev["experience.json"] || [])],
+                          experience: [entryZh, ...curZh],
                         },
                       };
                     })}
@@ -2046,10 +2271,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                 const activeExp = editLang === "zh" ? (zhExpList[idx] || exp) : exp;
                 const updateExpField = (patch) => {
                   if (editLang === "zh") {
-                    updateConfig("i18n-zh.json", (prev) => {
-                      const arr = [...(prev.experience || expCfg)];
+                    updateMultiConfigs((prev) => {
+                      const arr = alignZhArray(prev["i18n-zh.json"]?.experience, prev["experience.json"]);
                       arr[idx] = { ...(arr[idx] || exp), ...patch };
-                      return { ...prev, experience: arr };
+                      return {
+                        ...prev,
+                        "i18n-zh.json": { ...prev["i18n-zh.json"], experience: arr },
+                      };
                     });
                   } else {
                     updateConfig("experience.json", (prev) => {
@@ -2066,14 +2294,18 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                       <button
                         type="button"
                         className="studio-mini-btn is-danger"
-                        onClick={() => updateMultiConfigs((prev) => ({
-                          ...prev,
-                          "experience.json": (prev["experience.json"] || []).filter((_, i) => i !== idx),
-                          "i18n-zh.json": {
-                            ...prev["i18n-zh.json"],
-                            experience: (prev["i18n-zh.json"].experience || prev["experience.json"] || []).filter((_, i) => i !== idx),
-                          },
-                        }))}
+                        onClick={() => updateMultiConfigs((prev) => {
+                          const curEn = prev["experience.json"] || [];
+                          const curZh = alignZhArray(prev["i18n-zh.json"]?.experience, curEn);
+                          return {
+                            ...prev,
+                            "experience.json": curEn.filter((_, i) => i !== idx),
+                            "i18n-zh.json": {
+                              ...prev["i18n-zh.json"],
+                              experience: curZh.filter((_, i) => i !== idx),
+                            },
+                          };
+                        })}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -2140,17 +2372,21 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                             const file = e.target.files?.[0];
                             e.target.value = "";
                             if (!file) return;
-                            const res = await handleUploadAsset(file, "src/assets/orgs", {
-                              maxDimension: 256,
-                              quality: 0.9,
-                              prefix: "org",
-                            });
-                            setDrafts((prev) => {
-                              const arr = [...prev["experience.json"]];
-                              arr[idx] = { ...arr[idx], logo: res.configAssetPath };
-                              return { ...prev, "experience.json": arr };
-                            });
-                            setDirty(true);
+                            try {
+                              const res = await handleUploadAsset(file, "src/assets/orgs", {
+                                maxDimension: 256,
+                                quality: 0.9,
+                                prefix: "org",
+                              });
+                              updateConfig("experience.json", (prev) => {
+                                const arr = [...prev];
+                                if (!arr[idx]) return prev;
+                                arr[idx] = { ...arr[idx], logo: res.configAssetPath };
+                                return arr;
+                              });
+                            } catch (error) {
+                              setSaveErrors([error?.message || "机构图标上传失败，请重试。"]);
+                            }
                           }}
                         />
                       </label>
@@ -2197,7 +2433,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         description: "",
                       };
                       const curEn = prev["education.json"]?.items || [];
-                      const curZh = prev["i18n-zh.json"]?.education || curEn;
+                      const curZh = alignZhArray(prev["i18n-zh.json"]?.education, curEn);
                       return {
                         ...prev,
                         "education.json": { ...(prev["education.json"] || { enabled: false }), items: [entryEn, ...curEn] },
@@ -2215,10 +2451,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                 const activeEdu = editLang === "zh" ? { ...item, ...(zhEduList[idx] || {}) } : item;
                 const updateEduField = (patch) => {
                   if (editLang === "zh") {
-                    updateConfig("i18n-zh.json", (prev) => {
-                      const arr = [...(prev.education || eduCfg.items || [])];
+                    updateMultiConfigs((prev) => {
+                      const arr = alignZhArray(prev["i18n-zh.json"]?.education, prev["education.json"]?.items);
                       arr[idx] = { ...(arr[idx] || item), ...patch };
-                      return { ...prev, education: arr };
+                      return {
+                        ...prev,
+                        "i18n-zh.json": { ...prev["i18n-zh.json"], education: arr },
+                      };
                     });
                   } else {
                     updateConfig("education.json", (prev) => {
@@ -2237,7 +2476,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         className="studio-mini-btn is-danger"
                         onClick={() => updateMultiConfigs((prev) => {
                           const curEn = prev["education.json"]?.items || [];
-                          const curZh = prev["i18n-zh.json"]?.education || curEn;
+                          const curZh = alignZhArray(prev["i18n-zh.json"]?.education, curEn);
                           return {
                             ...prev,
                             "education.json": { ...prev["education.json"], items: curEn.filter((_, i) => i !== idx) },
@@ -2330,7 +2569,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                       const entryEn = { title: "Award Title", organization: "", year: "2026", description: "" };
                       const entryZh = { title: "奖项名称", organization: "", year: "2026", description: "" };
                       const curEn = prev["awards.json"]?.items || [];
-                      const curZh = prev["i18n-zh.json"]?.awards || curEn;
+                      const curZh = alignZhArray(prev["i18n-zh.json"]?.awards, curEn);
                       return {
                         ...prev,
                         "awards.json": { ...(prev["awards.json"] || { enabled: true }), items: [entryEn, ...curEn] },
@@ -2349,7 +2588,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                 const updateAwardField = (patch) => {
                   if (editLang === "zh") {
                     updateMultiConfigs((prev) => {
-                      const zhArr = [...(prev["i18n-zh.json"]?.awards || prev["awards.json"]?.items || [])];
+                      const zhArr = alignZhArray(prev["i18n-zh.json"]?.awards, prev["awards.json"]?.items);
                       const prevZhItem = zhArr[idx] || item;
                       zhArr[idx] = { ...prevZhItem, ...patch };
                       const next = {
@@ -2372,7 +2611,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         "awards.json": { ...prev["awards.json"], items: enItems },
                       };
                       if ("year" in patch) {
-                        const zhArr = [...(prev["i18n-zh.json"]?.awards || enItems)];
+                        const zhArr = alignZhArray(prev["i18n-zh.json"]?.awards, enItems);
                         if (zhArr[idx]) zhArr[idx] = { ...zhArr[idx], year: patch.year };
                         next["i18n-zh.json"] = { ...prev["i18n-zh.json"], awards: zhArr };
                       }
@@ -2389,7 +2628,7 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         className="studio-mini-btn is-danger"
                         onClick={() => updateMultiConfigs((prev) => {
                           const curEn = prev["awards.json"]?.items || [];
-                          const curZh = prev["i18n-zh.json"]?.awards || curEn;
+                          const curZh = alignZhArray(prev["i18n-zh.json"]?.awards, curEn);
                           return {
                             ...prev,
                             "awards.json": { ...prev["awards.json"], items: curEn.filter((_, i) => i !== idx) },
@@ -2473,12 +2712,14 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                         text: "在这里填写项目简介与成果。",
                         note: "待填写",
                       };
+                      const curEn = prev["projects.json"] || [];
+                      const curZh = alignZhArray(prev["i18n-zh.json"]?.projects, curEn);
                       return {
                         ...prev,
-                        "projects.json": [entryEn, ...(prev["projects.json"] || [])],
+                        "projects.json": [entryEn, ...curEn],
                         "i18n-zh.json": {
                           ...prev["i18n-zh.json"],
-                          projects: [entryZh, ...(prev["i18n-zh.json"].projects || prev["projects.json"] || [])],
+                          projects: [entryZh, ...curZh],
                         },
                       };
                     })}
@@ -2493,10 +2734,13 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                 const activeProj = editLang === "zh" ? { ...proj, ...(zhProjList[idx] || {}) } : proj;
                 const updateProjText = (patch) => {
                   if (editLang === "zh") {
-                    updateConfig("i18n-zh.json", (prev) => {
-                      const arr = [...(prev.projects || projCfg)];
+                    updateMultiConfigs((prev) => {
+                      const arr = alignZhArray(prev["i18n-zh.json"]?.projects, prev["projects.json"]);
                       arr[idx] = { ...(arr[idx] || {}), ...patch };
-                      return { ...prev, projects: arr };
+                      return {
+                        ...prev,
+                        "i18n-zh.json": { ...prev["i18n-zh.json"], projects: arr },
+                      };
                     });
                   } else {
                     updateConfig("projects.json", (prev) => {
@@ -2513,14 +2757,18 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                       <button
                         type="button"
                         className="studio-mini-btn is-danger"
-                        onClick={() => updateMultiConfigs((prev) => ({
-                          ...prev,
-                          "projects.json": (prev["projects.json"] || []).filter((_, i) => i !== idx),
-                          "i18n-zh.json": {
-                            ...prev["i18n-zh.json"],
-                            projects: (prev["i18n-zh.json"].projects || prev["projects.json"] || []).filter((_, i) => i !== idx),
-                          },
-                        }))}
+                        onClick={() => updateMultiConfigs((prev) => {
+                          const curEn = prev["projects.json"] || [];
+                          const curZh = alignZhArray(prev["i18n-zh.json"]?.projects, curEn);
+                          return {
+                            ...prev,
+                            "projects.json": curEn.filter((_, i) => i !== idx),
+                            "i18n-zh.json": {
+                              ...prev["i18n-zh.json"],
+                              projects: curZh.filter((_, i) => i !== idx),
+                            },
+                          };
+                        })}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -2604,17 +2852,21 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                             const file = e.target.files?.[0];
                             e.target.value = "";
                             if (!file) return;
-                            const res = await handleUploadAsset(file, "src/assets/projects", {
-                              maxDimension: 1200,
-                              quality: 0.86,
-                              prefix: "proj",
-                            });
-                            setDrafts((prev) => {
-                              const arr = [...prev["projects.json"]];
-                              arr[idx] = { ...arr[idx], image: res.configAssetPath };
-                              return { ...prev, "projects.json": arr };
-                            });
-                            setDirty(true);
+                            try {
+                              const res = await handleUploadAsset(file, "src/assets/projects", {
+                                maxDimension: 1200,
+                                quality: 0.86,
+                                prefix: "proj",
+                              });
+                              updateConfig("projects.json", (prev) => {
+                                const arr = [...prev];
+                                if (!arr[idx]) return prev;
+                                arr[idx] = { ...arr[idx], image: res.configAssetPath };
+                                return arr;
+                              });
+                            } catch (error) {
+                              setSaveErrors([error?.message || "项目封面图上传失败，请重试。"]);
+                            }
                           }}
                         />
                       </label>
@@ -2627,14 +2879,20 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
             <div className="studio-card">
               <div className="studio-card-head">
                 <h3>学术服务与教学</h3>
-                <label className="studio-check">
-                  <input
-                    type="checkbox"
-                    checked={serviceCfg.enabled !== false}
-                    onChange={(e) => updateConfig("service.json", (prev) => ({ ...prev, enabled: e.target.checked }))}
-                  />
-                  <span>显示</span>
-                </label>
+                <div className="studio-card-head-right">
+                  <div className="studio-lang-switch">
+                    <button type="button" className={editLang === "zh" ? "is-active" : ""} onClick={() => setEditLang("zh")}>中文</button>
+                    <button type="button" className={editLang === "en" ? "is-active" : ""} onClick={() => setEditLang("en")}>EN</button>
+                  </div>
+                  <label className="studio-check">
+                    <input
+                      type="checkbox"
+                      checked={serviceCfg.enabled !== false}
+                      onChange={(e) => updateConfig("service.json", (prev) => ({ ...prev, enabled: e.target.checked }))}
+                    />
+                    <span>显示</span>
+                  </label>
+                </div>
               </div>
               <label className="studio-field">
                 <span>审稿会议与期刊（英文逗号分隔）</span>
@@ -2644,22 +2902,22 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                   onChange={(e) => updateConfig("service.json", (prev) => ({
                     ...prev,
                     reviewing: {
-                      ...prev.reviewing,
+                      ...(prev?.reviewing || {}),
                       venues: e.target.value.split(",").map((v) => v.trim()).filter(Boolean),
                     },
                   }))}
                 />
               </label>
               <label className="studio-field">
-                <span>审稿简介（中文）</span>
+                <span>{editLang === "zh" ? "审稿简介（中文）" : "Reviewing Summary (EN)"}</span>
                 <textarea
                   rows={2}
-                  value={serviceCfg.reviewing?.summary?.zh || ""}
+                  value={serviceCfg.reviewing?.summary?.[editLang] || ""}
                   onChange={(e) => updateConfig("service.json", (prev) => ({
                     ...prev,
                     reviewing: {
-                      ...prev.reviewing,
-                      summary: { ...prev.reviewing.summary, zh: e.target.value },
+                      ...(prev?.reviewing || {}),
+                      summary: { ...(prev?.reviewing?.summary || {}), [editLang]: e.target.value },
                     },
                   }))}
                 />
@@ -2774,7 +3032,14 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                     type="text"
                     value={ghRepoSlug}
                     placeholder="yourname/yourname.github.io"
-                    onChange={(e) => setGhRepoSlug(e.target.value)}
+                    onChange={(e) => {
+                      const nextSlug = e.target.value;
+                      setGhRepoSlug(nextSlug);
+                      setGhAuthError("");
+                      if (ghVerified && nextSlug.trim() !== ghVerified.fullName) {
+                        setGhVerified(null);
+                      }
+                    }}
                   />
                 </label>
                 <label className="studio-field">
@@ -2795,7 +3060,11 @@ export default function AcademicStudio({ initialTab = "life", onClose, onNavigat
                   value={ghToken}
                   placeholder="github_pat_..."
                   autoComplete="off"
-                  onChange={(e) => setGhToken(e.target.value)}
+                  onChange={(e) => {
+                    setGhToken(e.target.value);
+                    setGhAuthError("");
+                    if (ghVerified) setGhVerified(null);
+                  }}
                 />
               </label>
 

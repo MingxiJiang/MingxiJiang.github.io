@@ -27,7 +27,7 @@
   line-height: 1;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
-  color: #8e8e96;
+  color: #94949e;
   margin-bottom: 12px;
 }
 
@@ -79,11 +79,12 @@
   padding: 0;
   border: 0;
   background: transparent;
+  max-width: 44ch;
 }
 
 .dayos-epigraph blockquote {
   margin: 0;
-  color: #8e8e96;
+  color: #a1a1aa;
   font-family: var(--font-suisseintl);
   font-size: 13.5px;
   font-weight: 400;
@@ -97,7 +98,7 @@
 .dayos-epigraph footer {
   margin-top: 6px;
   font-size: 12.5px;
-  color: #71717a;
+  color: #8e8e96;
 }
 
 .dayos-bio-main {
@@ -130,6 +131,7 @@
 .intro-text a {
   color: #e5e5e5;
   font-weight: 500;
+  border-radius: 3px;
   text-decoration: underline;
   text-decoration-color: rgba(209, 255, 202, 0.55);
   text-decoration-thickness: 1px;
@@ -139,15 +141,37 @@
     text-decoration-color 180ms var(--ease-apple);
 }
 
-.intro-text a:hover {
-  color: #d1ffca;
-  text-decoration-color: #d1ffca;
+.intro-text a strong {
+  color: inherit;
+  font-weight: 600;
+  transition: color 180ms var(--ease-apple);
+}
+
+.intro-text a:hover,
+.intro-text a:hover strong {
+  color: var(--color-mint-chip);
+  text-decoration-color: var(--color-mint-chip);
+}
+
+@media (max-width: 960px) {
+  .dayos-pillars-trio {
+    gap: 32px;
+  }
+
+  .dayos-bio-layout {
+    gap: 28px 40px;
+  }
+
+  .dayos-pillars-trio + .dayos-bio-layout {
+    margin-top: 76px;
+    padding-top: 64px;
+  }
 }
 
 @media (max-width: 900px) {
   .dayos-pillars-trio {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 32px;
   }
 
   .dayos-bio-layout {
@@ -156,14 +180,18 @@
   }
 
   .dayos-pillars-trio + .dayos-bio-layout {
-    margin-top: 72px;
-    padding-top: 64px;
+    margin-top: 68px;
+    padding-top: 56px;
   }
 }
 
 @media (max-width: 640px) {
   .dayos-pillars-trio {
-    gap: 32px;
+    gap: 28px;
+  }
+
+  .dayos-pillar-col {
+    padding-top: 18px;
   }
 
   .dayos-pillars-trio + .dayos-bio-layout {
@@ -171,8 +199,16 @@
     padding-top: 48px;
   }
 
+  .dayos-epigraph {
+    margin-top: 14px;
+  }
+
   .intro-text {
     font-size: 15.5px;
     line-height: 1.78;
+  }
+
+  .intro-text p {
+    margin-bottom: 16px;
   }
 }

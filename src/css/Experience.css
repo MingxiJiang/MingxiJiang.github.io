@@ -5,7 +5,22 @@
 
 .timeline-container {
   position: relative;
+  isolation: isolate;
   padding-left: 4.8rem;
+}
+
+/* Static Ash Track */
+.timeline-container::after {
+  content: "";
+  position: absolute;
+  left: 3.7rem;
+  top: 0;
+  height: var(--timeline-track-height, 100%);
+  width: 1.5px;
+  background: var(--border-hairline);
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* Carbon Black Progress Rail over Ash Track */
@@ -19,12 +34,14 @@
   background: var(--page-text);
   transform: translateX(-50%) scaleY(var(--timeline-progress, 0));
   transform-origin: top;
+  will-change: transform;
   z-index: 1;
   pointer-events: none;
 }
 
 .timeline-item {
   position: relative;
+  z-index: 2;
   margin-bottom: 20px;
 }
 
@@ -42,23 +59,12 @@
   border: 2px solid var(--page-bg);
   border-radius: 50%;
   background: var(--border-strong);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    background-color 220ms var(--ease-apple),
+    border-color 220ms var(--ease-apple),
+    transform 220ms var(--ease-apple);
   z-index: 2;
-}
-
-.timeline-item::after {
-  content: "";
-  position: absolute;
-  left: -1.1rem;
-  top: 0;
-  bottom: -20px;
-  width: 1.5px;
-  background: var(--border-hairline);
-  transform: translateX(-50%);
-}
-
-.timeline-item:last-child::after {
-  bottom: 0;
 }
 
 .timeline-item.is-passed::before {
@@ -68,6 +74,7 @@
 .timeline-item.is-current::before {
   background: var(--page-text);
   border-color: var(--page-bg);
+  transform: translate(-50%, -50%) scale(1.25);
 }
 
 .timeline-year {
@@ -83,6 +90,7 @@
   font-variant-numeric: tabular-nums;
   transform: translateY(-50%);
   text-align: right;
+  transition: color 220ms var(--ease-apple);
 }
 
 .timeline-item.is-current .timeline-year {
@@ -105,6 +113,7 @@
   box-shadow: none;
   font-size: 15px;
   line-height: 1.66;
+  transition: background-color 220ms var(--ease-apple);
 }
 
 .org-logo-container {
@@ -226,8 +235,8 @@
   }
 
   .timeline-container::before,
+  .timeline-container::after,
   .timeline-item::before,
-  .timeline-item::after,
   .timeline-year {
     display: none;
   }

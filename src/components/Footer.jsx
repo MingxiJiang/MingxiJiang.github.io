@@ -1,30 +1,58 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ChevronRight, Lock } from "lucide-react";
 import "../css/Footer.css";
 import { useSiteConfig } from "../siteConfig";
 import useLanguage from "../hooks/useLanguage";
+import { getEffectiveScrollY } from "../utils/scrollMetrics";
 
 export default function Footer({ onOpenStudio }) {
   const { site, hero } = useSiteConfig();
   const year = new Date().getFullYear();
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const backToTopRef = useRef(null);
   const { isZh, zh } = useLanguage();
-  const backLabel = isZh ? zh.ui.actions.backToTop : "Back to top";
-  const studioLabel = isZh ? (zh.ui.actions.openStudio ?? "编辑主页") : "Owner Studio";
+  const backLabel = isZh ? (zh.ui?.actions?.backToTop ?? "返回顶部") : "Back to top";
+  const studioLabel = isZh ? (zh.ui?.actions?.openStudio ?? "编辑主页") : "Owner Studio";
   const displayName = isZh && zh.hero?.name ? zh.hero.name : hero.name;
 
   useEffect(() => {
-    const updateBackToTopVisibility = () => setShowBackToTop(window.scrollY > 240);
+    let frameId = null;
+
+    const updateBackToTopVisibility = () => {
+      frameId = null;
+      setShowBackToTop(getEffectiveScrollY() > 240);
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateBackToTopVisibility);
+      }
+    };
 
     updateBackToTopVisibility();
-    window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
-    window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", updateBackToTopVisibility);
-      window.removeEventListener("resize", updateBackToTopVisibility);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
   }, []);
+
+  useEffect(() => {
+    if (!showBackToTop && backToTopRef.current && document.activeElement === backToTopRef.current) {
+      backToTopRef.current.blur();
+    }
+  }, [showBackToTop]);
+
+  const handleBackToTop = (event) => {
+    event.currentTarget.blur();
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false);
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  };
 
   return (
     <footer className="site-footer" data-header-theme="dark">
@@ -53,9 +81,10 @@ export default function Footer({ onOpenStudio }) {
       </div>
 
       <button
+        ref={backToTopRef}
         className={`back-to-top${showBackToTop ? " is-visible" : ""}`}
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={handleBackToTop}
         aria-label={backLabel}
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}

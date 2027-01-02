@@ -11,17 +11,25 @@ export default function AcademicBackground() {
 
   if (!showEducation && !showAwards) return null;
 
-  const eduItems = education.items.map((item, idx) => (isZh && zh.education?.[idx] ? { ...item, ...zh.education[idx] } : item));
-  const awardItems = awards.items.map((item, idx) => (isZh && zh.awards?.[idx] ? { ...item, ...zh.awards[idx] } : item));
+  const eduItems = (education?.items || []).map((item, idx) => ({
+    ...(isZh && zh.education?.[idx] ? { ...item, ...zh.education[idx] } : item),
+    _stableKey: `${item.institution || "edu"}-${idx}`,
+  }));
+  const awardItems = (awards?.items || []).map((item, idx) => ({
+    ...(isZh && zh.awards?.[idx] ? { ...item, ...zh.awards[idx] } : item),
+    _stableKey: `${item.title || "award"}-${idx}`,
+  }));
 
   return (
     <div className={`credentials-bento-grid${showEducation && showAwards ? " is-pair" : ""}`}>
       {showEducation && (
-        <section className="academic-section" id="education" aria-labelledby="education-heading">
-          <h2 className="card-title" id="education-heading">{isZh ? zh.ui.sections.education : "Education"}</h2>
+        <section className="academic-section" id="education" aria-labelledby="education-heading" data-reveal="">
+          <h2 className="card-title" id="education-heading">
+            {isZh ? (zh.ui?.sections?.education ?? "教育背景") : "Education"}
+          </h2>
           <ul className="academic-list education-path">
-            {eduItems.map((item, index) => (
-              <li className="academic-item" key={`${item.institution}-${index}`}>
+            {eduItems.map((item) => (
+              <li className="academic-item" key={item._stableKey}>
                 <span className="school-emblem" aria-hidden="true"><Landmark /></span>
                 <div className="academic-details">
                   <div className="academic-item-heading"><h3>{item.institution}</h3></div>
@@ -39,11 +47,19 @@ export default function AcademicBackground() {
         </section>
       )}
       {showAwards && (
-        <section className="academic-section" id="awards" aria-labelledby="awards-heading">
-          <h2 className="card-title" id="awards-heading">{isZh ? zh.ui.sections.awards : "Selected Awards"}</h2>
+        <section
+          className="academic-section"
+          id="awards"
+          aria-labelledby="awards-heading"
+          data-reveal=""
+          style={showEducation ? { "--reveal-delay": "65ms" } : undefined}
+        >
+          <h2 className="card-title" id="awards-heading">
+            {isZh ? (zh.ui?.sections?.awards ?? "荣誉与奖项") : "Selected Awards"}
+          </h2>
           <ul className="academic-list awards-list">
-            {awardItems.map((item, index) => (
-              <li className="academic-item" key={`${item.title}-${index}`}>
+            {awardItems.map((item) => (
+              <li className="academic-item" key={item._stableKey}>
                 <span className="honor-emblem" aria-hidden="true"><Trophy /></span>
                 <div className="academic-details">
                   <div className="academic-item-heading"><h3>{item.title}</h3></div>

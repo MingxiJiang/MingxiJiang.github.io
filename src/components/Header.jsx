@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Award,
@@ -17,6 +17,7 @@ import "../css/Header.css";
 import { isSectionVisible, useSiteConfig } from "../siteConfig";
 import useColorMode from "../hooks/useColorMode";
 import useLanguage from "../hooks/useLanguage";
+import { getEffectiveScrollY } from "../utils/scrollMetrics";
 
 export default function Header({
   activeView = "academic",
@@ -27,8 +28,14 @@ export default function Header({
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [onDarkSurface, setOnDarkSurface] = useState(false);
+  const [glider, setGlider] = useState({ left: 0, width: 0, visible: false });
+  const [hasGliderTransition, setHasGliderTransition] = useState(false);
   const [colorMode, toggleColorMode] = useColorMode();
   const { isZh, toggleLanguage, zh } = useLanguage();
+
+  const headerRef = useRef(null);
+  const navRef = useRef(null);
+  const hamburgerRef = useRef(null);
 
   const academicNav = useMemo(() => [
     { id: "about", label: "Overview", zhLabel: "关于我", icon: UserRound },
@@ -40,6 +47,17 @@ export default function Header({
     ...(isSectionVisible(awards) ? [{ id: "awards", label: "Awards", zhLabel: "荣誉", icon: Award }] : []),
     ...(service?.enabled !== false ? [{ id: "service", label: "Service", zhLabel: "服务", icon: BookOpenCheck }] : []),
   ], [education, awards, service]);
+
+  const resolvedAcademicSectionId = useMemo(() => {
+    if (academicNav.some((item) => item.id === activeSectionId)) {
+      return activeSectionId;
+    }
+    if (activeSectionId === "daily-papers") return "projects";
+    if (activeSectionId === "beyond-research") {
+      return academicNav[academicNav.length - 1]?.id ?? "about";
+    }
+    return activeSectionId;
+  }, [academicNav, activeSectionId]);
 
   const showLife = life?.enabled === true;
   const totalNavCount = academicNav.length + (showLife ? 1 : 0);
@@ -53,17 +71,145 @@ export default function Header({
   const brandAriaLabel = isZh
     ? `${zh.hero?.name ?? hero.name}，返回顶部`
     : `${hero.name}, scroll to top`;
+  const menuAriaLabel = menuOpen
+    ? (isZh ? "关闭导航菜单" : "Close menu")
+    : (isZh ? "打开导航菜单" : "Open menu");
 
   const primaryCta = hero.primaryLinks?.[0];
   const primaryCtaLabel = primaryCta
     ? (isZh ? (zh.hero?.primaryLinks?.[primaryCta.label] ?? primaryCta.label) : primaryCta.label)
     : (isZh ? "浏览论文" : "Publications");
 
+  const measureGlider = useCallback(() => {
+    const navEl = navRef.current;
+    const isDesktop = typeof window !== "undefined" && (
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(min-width: 821px)").matches
+        : window.innerWidth > 820
+    );
+    if (!navEl || !isDesktop) {
+      setGlider((prev) => (prev.visible ? { left: 0, width: 0, visible: false } : prev));
+      setHasGliderTransition(false);
+      return;
+    }
+
+    const activeEl = navEl.querySelector(".nav-item.is-active");
+    if (!activeEl) {
+      setGlider((prev) => (prev.visible ? { left: 0, width: 0, visible: false } : prev));
+      setHasGliderTransition(false);
+      return;
+    }
+
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    if (width <= 0) {
+      setGlider((prev) => (prev.visible ? { left: 0, width: 0, visible: false } : prev));
+      setHasGliderTransition(false);
+      return;
+    }
+
+    setGlider((prev) =>
+      prev.visible && prev.left === left && prev.width === width
+        ? prev
+        : { left, width, visible: true },
+    );
+  }, []);
+
+  useLayoutEffect(() => {
+    measureGlider();
+  }, [measureGlider, resolvedAcademicSectionId, activeSectionId, activeView, isZh, totalNavCount]);
+
+  useEffect(() => {
+    if (!glider.visible || hasGliderTransition) return undefined;
+    let frame1 = null;
+    let frame2 = null;
+    frame1 = window.requestAnimationFrame(() => {
+      frame2 = window.requestAnimationFrame(() => {
+        setHasGliderTransition(true);
+      });
+    });
+    return () => {
+      if (frame1 !== null) window.cancelAnimationFrame(frame1);
+      if (frame2 !== null) window.cancelAnimationFrame(frame2);
+    };
+  }, [glider.visible, hasGliderTransition]);
+
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl) return undefined;
+
+    let rafId = null;
+    const scheduleMeasure = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        measureGlider();
+      });
+    };
+
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(scheduleMeasure)
+      : null;
+    resizeObserver?.observe(navEl);
+    if (headerRef.current) resizeObserver?.observe(headerRef.current);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+
+    let cancelled = false;
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) scheduleMeasure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", scheduleMeasure);
+    };
+  }, [measureGlider]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      const isDesktop = typeof window.matchMedia === "function"
+        ? window.matchMedia("(min-width: 821px)").matches
+        : window.innerWidth > 820;
+      if (isDesktop) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
+
   useEffect(() => {
     let rafId = null;
     const probeSurface = () => {
       rafId = null;
-      setScrolled(window.scrollY >= 12);
+      setScrolled(getEffectiveScrollY() >= 12);
       if (colorMode === "dark") {
         setOnDarkSurface(true);
         return;
@@ -127,8 +273,16 @@ export default function Header({
     if (onNavigateView) onNavigateView("life");
   };
 
+  const gliderStyle = glider.visible
+    ? {
+        width: `${glider.width}px`,
+        transform: `translate3d(${glider.left}px, 0, 0)`,
+      }
+    : undefined;
+
   return (
     <header
+      ref={headerRef}
       style={{ "--nav-count": totalNavCount }}
       className={`header-wrapper${scrolled ? " is-scrolled" : ""}${onDarkSurface ? " is-on-dark" : ""}${menuOpen ? " menu-open" : ""}`}
     >
@@ -152,11 +306,21 @@ export default function Header({
         </div>
 
         <div className="header-nav-pill">
-          <nav className={`header-nav${menuOpen ? " show" : ""}`} aria-label={isZh ? "页面导航" : "Primary navigation"}>
+          <nav
+            ref={navRef}
+            id="primary-navigation"
+            className={`header-nav${menuOpen ? " show" : ""}${glider.visible ? " has-glider" : ""}${glider.visible && hasGliderTransition ? " has-glider-transition" : ""}`}
+            aria-label={isZh ? "页面导航" : "Primary navigation"}
+          >
+            <span
+              className="nav-active-glider"
+              aria-hidden="true"
+              style={gliderStyle}
+            />
             {academicNav.map((item) => {
               const Icon = item.icon;
               const label = isZh ? (item.zhLabel ?? zh.ui.nav[item.id] ?? item.label) : item.label;
-              const isActive = activeView === "academic" && activeSectionId === item.id;
+              const isActive = activeView === "academic" && resolvedAcademicSectionId === item.id;
               return (
                 <button
                   key={item.id}
@@ -215,11 +379,13 @@ export default function Header({
             </button>
           )}
           <button
+            ref={hamburgerRef}
             type="button"
             className={`hamburger${menuOpen ? " open" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuAriaLabel}
             aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
           >
             <span className="bar bar1" />
             <span className="bar bar2" />

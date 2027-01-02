@@ -1,4 +1,33 @@
 /* ======== Dayos Flat Editorial Publication Preview Modal (Zero Shadow, Zero Glass) ======== */
+@keyframes dayosDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dayosBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dayosBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .research-preview {
   --study-serif: var(--font-suisseintl);
   --study-display: var(--font-suisseintlcond);
@@ -33,6 +62,7 @@
 .research-preview[open] {
   display: flex;
   flex-direction: column;
+  animation: dayosDialogIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 :root[data-theme="dark"] .research-preview {
@@ -53,6 +83,10 @@
 
 .research-preview::backdrop {
   background: rgba(0, 0, 0, 0.72);
+}
+
+.research-preview[open]::backdrop {
+  animation: dayosBackdropIn 200ms ease-out both;
 }
 
 .research-preview * {
@@ -150,6 +184,11 @@
 
 :root[data-theme="dark"] .research-window-controls button:last-child {
   background: #ffffff;
+  color: #000000;
+}
+
+:root[data-theme="dark"] .research-window-controls button:last-child:hover {
+  background: var(--color-mint-chip);
   color: #000000;
 }
 
@@ -324,6 +363,10 @@
   background: transparent;
   color: var(--study-ink);
   font: 500 13px/1.3 var(--font-suisseintl);
+  transition:
+    background-color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple);
 }
 
 .study-resources :is(a, button):hover {
@@ -505,8 +548,11 @@
 }
 
 .study-abstract summary span {
+  display: inline-block;
   color: var(--study-ink);
   font: 500 20px/1 var(--study-mono);
+  transform-origin: center;
+  transition: transform 200ms var(--ease-apple);
 }
 
 .study-abstract[open] summary span {
@@ -625,7 +671,11 @@
 .study-bar i {
   display: block;
   height: 13px;
+  border-radius: 2px;
   background: var(--study-bar-accent);
+  transform-origin: left center;
+  transition: width 360ms var(--ease-apple);
+  animation: dayosBarGrow 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .study-bar.is-reference i {
@@ -701,6 +751,7 @@
   background: var(--study-track);
   border-radius: 3px;
   margin: 5px 0;
+  overflow: hidden;
 }
 
 .metric-rail i {
@@ -708,6 +759,9 @@
   display: block;
   border-radius: inherit;
   background: var(--study-bar-accent);
+  transform-origin: left center;
+  transition: width 360ms var(--ease-apple);
+  animation: dayosBarGrow 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .metric-rail.secondary i {
@@ -1277,5 +1331,20 @@
   .challenge-method-notes > div {
     grid-template-columns: 64px 1fr;
     gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-preview[open],
+  .research-preview[open]::backdrop,
+  .study-bar i,
+  .metric-rail i {
+    animation: none;
+  }
+
+  .study-abstract summary span,
+  .study-bar i,
+  .metric-rail i {
+    transition: none;
   }
 }

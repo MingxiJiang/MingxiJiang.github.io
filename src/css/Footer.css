@@ -62,13 +62,26 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   cursor: pointer;
-  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), border-color 160ms var(--ease-apple);
+  transition:
+    background-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    transform 160ms var(--ease-apple);
 }
 
 .owner-studio-trigger:hover {
   background: #ffffff;
   border-color: #ffffff;
   color: #000000;
+}
+
+.owner-studio-trigger:active {
+  transform: scale(0.96);
+}
+
+.site-footer .owner-studio-trigger:focus-visible {
+  outline: 2px solid var(--color-mint-chip);
+  outline-offset: 2px;
 }
 
 /* Flat Architectural Back-to-Top Square Button (Zero Shadow, Zero Blur) */
@@ -90,14 +103,19 @@
   box-shadow: none;
   cursor: pointer;
   opacity: 0;
-  visibility: hidden;
+  transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 180ms var(--ease-apple), background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), border-color 160ms var(--ease-apple);
+  transition:
+    opacity 220ms var(--ease-apple),
+    transform 220ms var(--ease-apple),
+    background-color 180ms var(--ease-apple),
+    color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple);
 }
 
 .back-to-top.is-visible {
   opacity: 1;
-  visibility: visible;
+  transform: translateY(0);
   pointer-events: auto;
 }
 
@@ -105,6 +123,11 @@
   background: #ffffff;
   border-color: #ffffff;
   color: #000000;
+}
+
+.back-to-top:active,
+.back-to-top.is-visible:active {
+  transform: scale(0.96);
 }
 
 @media (max-width: 600px) {

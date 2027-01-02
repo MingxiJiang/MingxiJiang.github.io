@@ -2,6 +2,7 @@ import React from "react";
 import "../css/About.css";
 import { useSiteConfig } from "../siteConfig";
 import useLanguage from "../hooks/useLanguage";
+import { handleInternalHashClick } from "../utils/internalNavigation";
 
 function renderRichSegment(segment, key) {
   let content = segment.text;
@@ -13,7 +14,9 @@ function renderRichSegment(segment, key) {
       <a
         key={key}
         href={segment.href}
-        {...(isHash ? {} : { target: "_blank", rel: "noreferrer" })}
+        {...(isHash
+          ? { onClick: (event) => handleInternalHashClick(event, segment.href) }
+          : { target: "_blank", rel: "noreferrer" })}
       >
         {content}
       </a>
@@ -26,13 +29,13 @@ export default function About() {
   const { about } = useSiteConfig();
   const { isZh, zh } = useLanguage();
 
-  const pillars = isZh && Array.isArray(zh.about?.pillars) && zh.about.pillars.length
+  const pillars = isZh && Array.isArray(zh?.about?.pillars) && zh.about.pillars.length
     ? zh.about.pillars
-    : (Array.isArray(about.pillars) ? about.pillars : []);
-  const paragraphs = isZh && Array.isArray(zh.about?.paragraphs) && zh.about.paragraphs.length
+    : (Array.isArray(about?.pillars) ? about.pillars : []);
+  const paragraphs = isZh && Array.isArray(zh?.about?.paragraphs) && zh.about.paragraphs.length
     ? zh.about.paragraphs
-    : (Array.isArray(about.paragraphs) ? about.paragraphs : []);
-  const quote = isZh && zh.about?.quote ? zh.about.quote : about.quote;
+    : (Array.isArray(about?.paragraphs) ? about.paragraphs : []);
+  const quote = isZh && zh?.about?.quote?.text ? zh.about.quote : about?.quote;
 
   return (
     <div className="dayos-curtain-opening">
@@ -48,7 +51,7 @@ export default function About() {
               className="dayos-pillar-col"
               role="listitem"
               data-reveal=""
-              style={{ "--reveal-delay": `${index * 120}ms` }}
+              style={{ "--reveal-delay": `${index * 65}ms` }}
             >
               <span className="dayos-pillar-index">
                 {String(index + 1).padStart(2, "0")}
@@ -76,7 +79,7 @@ export default function About() {
         <div
           className="dayos-bio-main intro-text"
           data-reveal=""
-          style={{ "--reveal-delay": "80ms" }}
+          style={{ "--reveal-delay": "65ms" }}
         >
           {paragraphs.map((paragraph, paragraphIndex) => (
             <p key={paragraphIndex}>

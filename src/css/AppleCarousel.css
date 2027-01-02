@@ -1,6 +1,6 @@
 /* ======== Dayos Flat Horizontal Carousel Controls (Zero Glass, Zero Shadow) ======== */
 .apple-carousel {
-  --carousel-gutter: max(24px, calc((100% - 1200px) / 2 + 24px));
+  --carousel-gutter: max(28px, calc((100% - 1220px) / 2 + 28px));
   --carousel-gap: 24px;
   width: 100%;
   position: relative;
@@ -21,6 +21,9 @@
   -webkit-overflow-scrolling: touch;
   padding: 4px var(--carousel-gutter) 16px;
   scroll-padding-inline: var(--carousel-gutter);
+}
+
+.apple-carousel-track.is-scrollable {
   cursor: grab;
 }
 
@@ -109,7 +112,16 @@
   color: var(--page-text);
   cursor: pointer;
   box-shadow: none;
-  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple), opacity 160ms var(--ease-apple);
+  transition:
+    background-color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple),
+    opacity 160ms var(--ease-apple),
+    transform 160ms var(--ease-apple);
+}
+
+.apple-carousel-paddle:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .apple-carousel-paddle:hover:not(:disabled) {
@@ -154,14 +166,14 @@
 
 @media (max-width: 960px) {
   .apple-carousel {
-    --carousel-gutter: max(24px, calc((100% - 1200px) / 2 + 24px));
+    --carousel-gutter: max(28px, calc((100% - 1220px) / 2 + 28px));
     --carousel-gap: 18px;
   }
 }
 
 @media (max-width: 600px) {
   .apple-carousel {
-    --carousel-gutter: 16px;
+    --carousel-gutter: 18px;
     --carousel-gap: 14px;
   }
 
@@ -175,5 +187,15 @@
 
   .apple-carousel-dots {
     justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-carousel-track {
+    scroll-behavior: auto;
+  }
+
+  .apple-carousel-paddle:active:not(:disabled) {
+    transform: none;
   }
 }

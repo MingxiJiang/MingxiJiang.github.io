@@ -1,4 +1,26 @@
 /* ======== Open-Canvas Editorial Showroom Hero (2-Column Architectural Split) ======== */
+@keyframes dayosHeroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dayosHeroPlateRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .dayos-open-hero {
   width: 100%;
   display: grid;
@@ -9,6 +31,7 @@
 }
 
 .dayos-hero-copy {
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -18,13 +41,17 @@
 .dayos-hero-meta {
   display: flex;
   align-items: center;
+  max-width: 100%;
   margin-bottom: 24px;
+  animation: dayosHeroRise 760ms var(--ease-out-silk) 0ms both;
 }
 
 .about-status-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 6px 14px;
   border-radius: 64px;
   border: 0;
@@ -51,6 +78,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  max-width: 100%;
+  animation: dayosHeroRise 760ms var(--ease-out-silk) 45ms both;
 }
 
 .iphone-hero-title {
@@ -61,15 +90,16 @@
   line-height: 0.9;
   letter-spacing: -0.03em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--page-text);
 }
 
 :root[data-lang="zh"] .iphone-hero-title {
   font-family: var(--font-suisseintl);
   font-size: clamp(3.8rem, 6.8vw, 5.5rem);
-  font-weight: 850;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   text-transform: none;
 }
 
@@ -93,6 +123,7 @@
   line-height: 1.45;
   letter-spacing: -0.01em;
   color: var(--page-text);
+  animation: dayosHeroRise 760ms var(--ease-out-silk) 90ms both;
 }
 
 /* Editorial Motto */
@@ -104,7 +135,9 @@
   font-weight: 500;
   line-height: 1.42;
   letter-spacing: -0.018em;
+  text-wrap: balance;
   color: var(--page-secondary);
+  animation: dayosHeroRise 760ms var(--ease-out-silk) 130ms both;
 }
 
 /* Filled Dark 8px CTA + Signature Voltage Yellow Email Button */
@@ -113,7 +146,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  max-width: 100%;
   margin-top: 28px;
+  animation: dayosHeroRise 760ms var(--ease-out-silk) 170ms both;
 }
 
 .iphone-cta-primary {
@@ -121,6 +156,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  max-width: 100%;
   min-height: 48px;
   padding: 12px 22px;
   box-sizing: border-box;
@@ -132,12 +168,20 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1;
-  transition: background-color 180ms var(--ease-apple), color 180ms var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms var(--ease-apple),
+    color 180ms var(--ease-apple),
+    transform 140ms var(--ease-apple);
 }
 
 .iphone-cta-primary:hover {
   background: var(--color-graphite);
   color: var(--color-paper-white);
+}
+
+.iphone-cta-primary:active {
+  transform: scale(0.985);
 }
 
 :root[data-theme="dark"] .iphone-cta-primary {
@@ -155,6 +199,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  max-width: 100%;
   min-height: 48px;
   padding: 12px 18px;
   box-sizing: border-box;
@@ -166,6 +211,12 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple),
+    color 180ms var(--ease-apple),
+    transform 140ms var(--ease-apple);
 }
 
 .iphone-cta-chevron:hover {
@@ -174,17 +225,32 @@
   color: var(--color-paper-white);
 }
 
+:root[data-theme="dark"] .iphone-cta-chevron:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.iphone-cta-chevron:active {
+  transform: scale(0.985);
+}
+
 .cta-chevron-icon {
+  flex: 0 0 auto;
   transition: transform 180ms var(--ease-apple);
 }
 
 .iphone-cta-primary:hover .cta-chevron-icon,
-.iphone-cta-chevron:hover .cta-chevron-icon {
+.iphone-cta-primary:focus-visible .cta-chevron-icon,
+.iphone-cta-chevron:hover .cta-chevron-icon,
+.iphone-cta-chevron:focus-visible .cta-chevron-icon {
   transform: translate(2px, -2px);
 }
 
 .email-copy-pill {
   box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 11px 18px;
   border-radius: 8px;
@@ -194,6 +260,7 @@
   font-family: var(--font-suisseintlmono);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   display: inline-flex;
@@ -201,6 +268,11 @@
   gap: 8px;
   cursor: pointer;
   box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms var(--ease-apple),
+    color 180ms var(--ease-apple),
+    transform 140ms var(--ease-apple);
 }
 
 .email-copy-pill:hover {
@@ -209,32 +281,124 @@
 }
 
 :root[data-theme="dark"] .email-copy-pill:hover {
+  background: var(--color-paper-white);
+  color: #000000;
+}
+
+.email-copy-pill:active {
+  transform: scale(0.985);
+}
+
+.email-copy-pill.is-copied,
+.email-copy-pill.is-copied:hover,
+:root[data-theme="dark"] .email-copy-pill.is-copied:hover {
   background: var(--color-mint-chip);
   color: #000000;
 }
 
-.email-pill-icon,
-.email-pill-action svg {
+.email-pill-icon {
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
   stroke-width: 1.9;
+  color: currentColor;
 }
 
-.email-pill-icon,
+/* Width-locked inline-grid stack keeps button geometry stable across copy states */
+.email-pill-label-stack {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+.email-pill-label {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    opacity 180ms var(--ease-apple),
+    transform 180ms var(--ease-apple);
+}
+
+.email-pill-label.is-default {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.email-pill-label.is-copied {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+}
+
+.email-copy-pill.is-copied .email-pill-label.is-default {
+  opacity: 0;
+  transform: translateY(-3px);
+  pointer-events: none;
+}
+
+.email-copy-pill.is-copied .email-pill-label.is-copied {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 .email-pill-action {
   color: currentColor;
-  display: inline-flex;
-  align-items: center;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
 }
 
-.email-pill-text {
+.email-pill-action-icon {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.9;
+  transition:
+    opacity 180ms var(--ease-apple),
+    transform 180ms var(--ease-apple);
+}
+
+.email-pill-action-icon.is-copy {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.email-pill-action-icon.is-check {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.email-copy-pill.is-copied .email-pill-action-icon.is-copy {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.email-copy-pill.is-copied .email-pill-action-icon.is-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.email-copy-pill.is-copied {
-  background: var(--color-mint-chip);
-  color: #000000;
+  border: 0;
 }
 
 /* Right Column: Flat Matte Gallery Portrait Plate */
@@ -242,26 +406,33 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
   padding: 18px;
   box-sizing: border-box;
   border-radius: 28px;
   background: var(--surface-card);
   border: 0;
   box-shadow: none;
+  animation: dayosHeroPlateRise 840ms var(--ease-out-silk) 90ms both;
 }
 
 .hero-portrait-frame {
+  position: relative;
   width: 100%;
+  aspect-ratio: 4 / 4.15;
   border-radius: 18px;
   overflow: hidden;
+  isolation: isolate;
   background: var(--surface-mist);
   box-shadow: none;
 }
 
 .hero-portrait-pic {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 4.15;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
   margin: 0;
@@ -269,6 +440,7 @@
 
 .hero-meta-tray {
   width: 100%;
+  min-width: 0;
   margin-top: 14px;
   padding: 14px 16px;
   box-sizing: border-box;
@@ -294,6 +466,12 @@
   align-items: flex-start;
   gap: 9px;
   line-height: 1.45;
+  min-width: 0;
+}
+
+.hero-meta-row span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .hero-meta-row svg {
@@ -334,7 +512,11 @@
   color: var(--page-text);
   font-size: 15px;
   box-shadow: none;
-  transition: color 160ms var(--ease-apple), background-color 160ms var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms var(--ease-apple),
+    color 180ms var(--ease-apple),
+    transform 140ms var(--ease-apple);
 }
 
 :root[data-theme="dark"] .hero-social-icon {
@@ -350,6 +532,10 @@
 :root[data-theme="dark"] .hero-social-icon:hover {
   background: var(--color-mint-chip);
   color: #000000;
+}
+
+.hero-social-icon:active {
+  transform: scale(0.985);
 }
 
 .hero-updated-date {
@@ -378,10 +564,8 @@
   .hero-portrait-frame {
     width: 208px;
     flex: 0 0 208px;
-  }
-
-  .hero-portrait-pic {
-    height: 100%;
+    aspect-ratio: auto;
+    min-height: 216px;
   }
 
   .hero-meta-tray {
@@ -406,6 +590,8 @@
     max-width: 280px;
     margin: 0 auto;
     flex: none;
+    aspect-ratio: 4 / 4.15;
+    min-height: 0;
   }
 
   .hero-meta-tray {
@@ -445,13 +631,37 @@
     gap: 10px;
     margin-top: 22px;
   }
+}
 
+@media (max-width: 420px) {
   .email-copy-pill {
-    max-width: 100%;
+    padding: 11px 14px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dayos-hero-meta,
+  .hero-identity-block,
+  .dayos-hero-role-line,
+  .dayos-hero-motto,
+  .iphone-cta-row,
+  .dayos-hero-portrait-card {
+    animation: none;
   }
 
-  .email-pill-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .iphone-cta-primary:active,
+  .iphone-cta-chevron:active,
+  .email-copy-pill:active,
+  .hero-social-icon:active,
+  .iphone-cta-primary:hover .cta-chevron-icon,
+  .iphone-cta-primary:focus-visible .cta-chevron-icon,
+  .iphone-cta-chevron:hover .cta-chevron-icon,
+  .iphone-cta-chevron:focus-visible .cta-chevron-icon,
+  .email-pill-label.is-copied,
+  .email-copy-pill.is-copied .email-pill-label.is-default,
+  .email-pill-action-icon.is-check,
+  .email-copy-pill.is-copied .email-pill-action-icon.is-copy {
+    transform: none;
   }
 }

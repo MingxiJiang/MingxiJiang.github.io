@@ -74,6 +74,7 @@
   --font-serif: var(--font-suisseintl);
   --font-mono: var(--font-suisseintlmono);
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-silk: cubic-bezier(0.16, 1, 0.3, 1);
 
   --surface-canvas: var(--color-warm-canvas);
   --surface-card: var(--color-paper-white);
@@ -146,6 +147,8 @@
   --theme-color-translucent: rgba(209, 255, 202, 0.24);
   --theme-action-color: #ffffff;
   --theme-action-hover: #d1ffca;
+  accent-color: var(--color-mint-chip);
+  caret-color: var(--color-paper-white);
 }
 
 ::selection {
@@ -211,6 +214,35 @@ a:focus-visible {
   outline-color: var(--color-mint-chip);
 }
 
+/* Silky Light <-> Dark Theme Transitions (View Transitions API + Scoped Fallback) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-apple);
+}
+
+html.is-theme-switching,
+html.is-theme-switching body,
+html.is-theme-switching .apple-band,
+html.is-theme-switching .apple-band *,
+html.is-theme-switching .site-footer,
+html.is-theme-switching .site-footer *,
+html.is-theme-switching .studio-drawer,
+html.is-theme-switching .studio-drawer * {
+  transition:
+    background-color 220ms var(--ease-apple),
+    color 220ms var(--ease-apple),
+    border-color 220ms var(--ease-apple);
+}
+
+html.is-theme-switching body .App {
+  transition:
+    background-color 220ms var(--ease-apple),
+    color 220ms var(--ease-apple),
+    border-color 220ms var(--ease-apple),
+    padding-right 300ms var(--ease-apple);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -222,5 +254,11 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

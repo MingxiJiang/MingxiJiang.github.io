@@ -47,12 +47,26 @@
   white-space: nowrap;
   cursor: pointer;
   box-shadow: none;
-  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
+  transition:
+    background-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple),
+    transform 160ms var(--ease-apple);
 }
 
-.pub-filter-pill:hover {
-  background: #242429;
-  color: #ffffff;
+.pub-filter-pill:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pub-filter-pill:hover {
+    background: #242429;
+    color: #ffffff;
+  }
+
+  .pub-filter-pill.is-active:hover {
+    background: var(--color-mint-chip);
+    color: #000000;
+  }
 }
 
 .pub-filter-pill.is-active {
@@ -95,6 +109,8 @@
 
 /* ======== Left Editorial Copy Column ======== */
 .publication-content {
+  position: relative;
+  z-index: 2;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -173,8 +189,10 @@
   transition: color 160ms var(--ease-apple);
 }
 
-.publication-abstract-trigger:hover {
-  color: var(--color-mint-chip);
+@media (hover: hover) and (pointer: fine) {
+  .publication-abstract-trigger:hover {
+    color: var(--color-mint-chip);
+  }
 }
 
 .publication-author-row {
@@ -235,7 +253,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin-top: 26px;
 }
 
@@ -243,8 +261,12 @@
 .publication-links button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 10px 15px;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 9px 14px;
+  box-sizing: border-box;
   border: 1px solid #2d2d34;
   border-radius: 8px;
   background: #151519;
@@ -253,31 +275,30 @@
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: none;
-  transition: background-color 160ms var(--ease-apple), border-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
+  transition:
+    background-color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple),
+    transform 160ms var(--ease-apple);
 }
 
-.publication-links a:hover,
-.publication-links button:hover {
-  background: #23232a;
-  border-color: #4a4a55;
-  color: var(--color-mint-chip);
+.publication-links a:active,
+.publication-links button:active,
+.publication-links .publication-preview-btn:active {
+  transform: scale(0.985);
 }
 
 .publication-links .publication-preview-btn {
-  padding: 11px 20px;
-  border: 0;
+  padding: 9px 18px;
+  border: 1px solid transparent;
   border-radius: 8px;
   background: #ffffff;
   color: #000000;
   font-weight: 600;
   box-shadow: none;
-}
-
-.publication-links .publication-preview-btn:hover {
-  background: var(--color-mint-chip);
-  color: #000000;
 }
 
 .publication-links svg {
@@ -293,13 +314,46 @@
   color: #000000;
 }
 
+.cite-label-stack {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.cite-label-stack > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: opacity 160ms var(--ease-apple);
+}
+
+.cite-label-default {
+  opacity: 1;
+}
+
+.cite-label-copied {
+  opacity: 0;
+}
+
+.publication-cite.is-copied .cite-label-default {
+  opacity: 0;
+}
+
+.publication-cite.is-copied .cite-label-copied {
+  opacity: 1;
+}
+
 .publication-citation-preview {
   position: absolute;
   left: 0;
   bottom: calc(100% + 10px);
   z-index: 20;
-  width: min(460px, 84vw);
+  width: min(460px, calc(100vw - 36px));
   padding: 14px 16px;
+  box-sizing: border-box;
   border-radius: 16px;
   border: 1px solid #3a3a42;
   background: #16161a;
@@ -307,10 +361,15 @@
   box-shadow: none;
   font-size: 12px;
   line-height: 1.55;
+  overflow-wrap: anywhere;
   opacity: 0;
   visibility: hidden;
+  transform: translateY(6px);
   pointer-events: none;
-  transition: opacity 160ms var(--ease-apple);
+  transition:
+    opacity 180ms var(--ease-apple),
+    transform 180ms var(--ease-apple),
+    visibility 0s linear 180ms;
 }
 
 .publication-citation-preview.is-bibtex {
@@ -320,10 +379,45 @@
   line-height: 1.48;
 }
 
-.publication-links:has(.publication-cite:hover) .publication-citation-preview,
 .publication-links:has(.publication-cite:focus-visible) .publication-citation-preview {
   opacity: 1;
   visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 180ms var(--ease-apple),
+    transform 180ms var(--ease-apple),
+    visibility 0s linear 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .publication-links a:hover,
+  .publication-links button:hover {
+    background: #23232a;
+    border-color: #4a4a55;
+    color: var(--color-mint-chip);
+  }
+
+  .publication-links .publication-preview-btn:hover {
+    background: var(--color-mint-chip);
+    border-color: var(--color-mint-chip);
+    color: #000000;
+  }
+
+  .publication-links button.is-copied:hover {
+    background: var(--color-mint-chip);
+    border-color: var(--color-mint-chip);
+    color: #000000;
+  }
+
+  .publication-links:has(.publication-cite:hover) .publication-citation-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity 180ms var(--ease-apple),
+      transform 180ms var(--ease-apple),
+      visibility 0s linear 0s;
+  }
 }
 
 /* ======== Right Scientific Figure Plate (Matte Paper Mount) ======== */
@@ -352,6 +446,7 @@
 
 .publication-figure-frame.is-interactive {
   cursor: pointer;
+  transition: transform 260ms var(--ease-apple);
 }
 
 .publication-figure-frame.is-interactive:focus-visible {
@@ -366,10 +461,10 @@
   object-fit: contain;
   object-position: center;
   border-radius: 8px;
-  transition: transform 320ms var(--ease-apple);
+  transition: transform 360ms var(--ease-apple);
 }
 
-.publication-figure-frame.is-interactive:hover .publication-image {
+.publication-figure-frame.is-interactive:focus-visible .publication-image {
   transform: scale(1.012);
 }
 
@@ -388,12 +483,35 @@
 }
 
 .publication-plate-hint {
-  transition: color 160ms var(--ease-apple);
+  display: inline-flex;
+  align-items: center;
+  transition:
+    color 180ms var(--ease-apple),
+    transform 220ms var(--ease-apple);
 }
 
-.publication-plate:has(.publication-figure-frame.is-interactive:hover) .publication-plate-hint,
 .publication-plate:has(.publication-figure-frame.is-interactive:focus-visible) .publication-plate-hint {
   color: var(--color-mint-chip);
+  transform: translateX(3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .publication-figure-frame.is-interactive:hover {
+    transform: translateY(-2px);
+  }
+
+  .publication-figure-frame.is-interactive:hover .publication-image {
+    transform: scale(1.012);
+  }
+
+  .publication-plate:has(.publication-figure-frame.is-interactive:hover) .publication-plate-hint {
+    color: var(--color-mint-chip);
+    transform: translateX(3px);
+  }
+}
+
+.publication-figure-frame.is-interactive:active {
+  transform: scale(0.992);
 }
 
 @media (max-width: 980px) {

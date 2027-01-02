@@ -305,10 +305,31 @@
 }
 
 /* ======== Flat Monochrome Lightbox Dialog (Zero Blur, Zero Shadow) ======== */
+@keyframes dayosDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dayosBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .life-lightbox {
   max-width: min(1040px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   width: 100%;
+  margin: auto;
   padding: 0;
   border: 1px solid var(--border-hairline);
   border-radius: 24px;
@@ -318,8 +339,20 @@
   box-shadow: none;
 }
 
+.life-lightbox:focus {
+  outline: none;
+}
+
+.life-lightbox[open] {
+  animation: dayosDialogIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .life-lightbox::backdrop {
   background: rgba(0, 0, 0, 0.78);
+}
+
+.life-lightbox[open]::backdrop {
+  animation: dayosBackdropIn 200ms ease-out both;
 }
 
 .life-lightbox-frame {
@@ -371,6 +404,22 @@
   border: 0;
   background: var(--color-carbon-black);
   color: var(--color-paper-white);
+  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
+}
+
+.life-lightbox-close:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
+}
+
+:root[data-theme="dark"] .life-lightbox-close {
+  background: #ffffff;
+  color: #000000;
+}
+
+:root[data-theme="dark"] .life-lightbox-close:hover {
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .life-lightbox-stage {
@@ -401,10 +450,11 @@
   border: 0;
   background: #ffffff;
   color: #000000;
+  transition: background-color 160ms var(--ease-apple), color 160ms var(--ease-apple);
 }
 
 .life-lightbox-nav:hover {
-  background: #e5e5e5;
+  background: var(--color-mint-chip);
   color: #000000;
 }
 
@@ -477,6 +527,16 @@
   background: var(--color-graphite);
 }
 
+:root[data-theme="dark"] .life-home-compose {
+  background: #ffffff;
+  color: #000000;
+}
+
+:root[data-theme="dark"] .life-home-compose:hover {
+  background: #e5e5e5;
+  color: #000000;
+}
+
 .life-home-browse {
   padding: 9px 15px;
   border-radius: 4px;
@@ -489,6 +549,12 @@
   background: var(--color-carbon-black);
   border-color: var(--color-carbon-black);
   color: var(--color-paper-white);
+}
+
+:root[data-theme="dark"] .life-home-browse:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .life-carousel-card {
@@ -556,6 +622,11 @@
   color: #18181b;
 }
 
+:root[data-theme="dark"] .life-carousel-card.is-note .life-carousel-pill {
+  background: var(--surface-mist);
+  color: var(--page-text);
+}
+
 .life-carousel-loc {
   display: inline-flex;
   align-items: center;
@@ -571,6 +642,18 @@
   border-radius: 8px;
   background: var(--color-carbon-black);
   color: #ffffff;
+  transition: background-color 180ms var(--ease-apple), color 180ms var(--ease-apple);
+}
+
+:root[data-theme="dark"] .life-carousel-card.is-note .life-carousel-corner {
+  background: #2f2f2f;
+  color: #ffffff;
+}
+
+.life-carousel-card:hover .life-carousel-corner,
+:root[data-theme="dark"] .life-carousel-card.is-note:hover .life-carousel-corner {
+  background: var(--color-mint-chip);
+  color: #000000;
 }
 
 .life-carousel-body {
@@ -667,5 +750,12 @@
     height: 390px;
     padding: 20px 20px 24px;
     border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-lightbox[open],
+  .life-lightbox[open]::backdrop {
+    animation: none;
   }
 }

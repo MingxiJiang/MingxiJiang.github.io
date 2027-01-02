@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useSiteConfig } from "../siteConfig";
 import useLanguage from "../hooks/useLanguage";
+import { useModalDialog } from "../hooks/useModalDialog";
 import AppleCarousel from "./AppleCarousel";
 import "../css/LifeJournal.css";
 
@@ -48,12 +49,15 @@ function sortPosts(posts) {
 
 function LifeLightbox({ lightbox, onClose, onNavigate, isZh }) {
   const dialogRef = useRef(null);
+  useModalDialog(dialogRef);
+
+  const { images, index, title, caption, date, location } = lightbox;
+  const imageCount = images.length;
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (!dialog.open) dialog.showModal();
+    if (imageCount <= 1) return undefined;
     const onKeyDown = (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         onNavigate(-1);
@@ -65,11 +69,9 @@ function LifeLightbox({ lightbox, onClose, onNavigate, isZh }) {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      if (dialog.open) dialog.close();
     };
-  }, [onNavigate]);
+  }, [imageCount, onNavigate]);
 
-  const { images, index, title, caption, date, location } = lightbox;
   const currentSrc = images[index];
 
   return (
@@ -187,13 +189,17 @@ export default function LifeJournal({ onOpenStudioPost, onBackToAcademic }) {
   const postLabel = isZh ? (zh.ui?.actions?.postMoment || "发日常") : "Post Moment";
   const backLabel = isZh ? (zh.ui?.actions?.backToAcademic || "返回学术主页") : "Academic Monograph";
 
-  const handleNavigateLightbox = (delta) => {
+  const handleNavigateLightbox = useCallback((delta) => {
     setLightbox((current) => {
       if (!current || current.images.length <= 1) return current;
       const nextIndex = (current.index + delta + current.images.length) % current.images.length;
       return { ...current, index: nextIndex };
     });
-  };
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightbox(null);
+  }, []);
 
   return (
     <section className="life-journal" id="life" aria-labelledby="life-journal-heading">
@@ -337,7 +343,7 @@ export default function LifeJournal({ onOpenStudioPost, onBackToAcademic }) {
         <LifeLightbox
           lightbox={lightbox}
           isZh={isZh}
-          onClose={() => setLightbox(null)}
+          onClose={handleCloseLightbox}
           onNavigate={handleNavigateLightbox}
         />
       )}
@@ -353,7 +359,7 @@ export function LifeHomeStrip({ onOpenLifeView, onOpenStudioPost }) {
     return null;
   }
 
-  const previewCount = Math.max(4, Math.min(6, life.homePreviewCount || 4));
+  const previewCount = Math.max(1, Math.min(6, Number(life.homePreviewCount) || 4));
   const previewPosts = sortPosts(life.posts).slice(0, previewCount);
 
   const heading = isZh ? (zh.ui?.sections?.beyondResearch || "科研之外 · 生活随记") : "Beyond Research";
@@ -363,7 +369,7 @@ export function LifeHomeStrip({ onOpenLifeView, onOpenStudioPost }) {
   return (
     <section className="life-home-strip" id="beyond-research" aria-labelledby="life-home-heading">
       <div className="apple-stage">
-        <div className="life-home-header">
+        <div className="life-home-header" data-reveal="">
           <h2 className="card-title" id="life-home-heading">{heading}</h2>
           <div className="life-home-actions">
             {onOpenStudioPost && (
@@ -388,69 +394,71 @@ export function LifeHomeStrip({ onOpenLifeView, onOpenStudioPost }) {
         </div>
       </div>
 
-      <AppleCarousel
-        className="life-carousel"
-        ariaLabel={isZh ? "科研之外生活随记横向画廊" : "Beyond research photo and notes gallery"}
-      >
-        {previewPosts.map((post) => {
-          const thumb = post.resolvedImages?.[0];
-          const title = resolvePostTitle(post, isZh);
-          const text = resolvePostText(post, isZh);
-          const location = resolvePostLocation(post, isZh);
-          const isPhoto = Boolean(thumb);
+      <div className="life-carousel-reveal" data-reveal="plate" style={{ "--reveal-delay": "65ms" }}>
+        <AppleCarousel
+          className="life-carousel"
+          ariaLabel={isZh ? "科研之外生活随记横向画廊" : "Beyond research photo and notes gallery"}
+        >
+          {previewPosts.map((post) => {
+            const thumb = post.resolvedImages?.[0];
+            const title = resolvePostTitle(post, isZh);
+            const text = resolvePostText(post, isZh);
+            const location = resolvePostLocation(post, isZh);
+            const isPhoto = Boolean(thumb);
 
-          return (
-            <button
-              key={post.id}
-              type="button"
-              className={`life-carousel-card apple-carousel-slide${isPhoto ? " is-photo" : " is-note"}`}
-              onClick={onOpenLifeView}
-            >
-              {isPhoto && (
-                <>
-                  <img
-                    className="life-carousel-bg"
-                    src={thumb}
-                    alt={title || ""}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="life-carousel-scrim" aria-hidden="true" />
-                </>
-              )}
-
-              <div className="life-carousel-top">
-                <span className="life-carousel-pill">
-                  <time>{post.date}</time>
-                  {location && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="life-carousel-loc">
-                        <MapPin size={11} strokeWidth={1.8} aria-hidden="true" />
-                        <span>{location}</span>
-                      </span>
-                    </>
-                  )}
-                </span>
-                <span className="life-carousel-corner" aria-hidden="true">
-                  <ArrowUpRight size={15} strokeWidth={2} />
-                </span>
-              </div>
-
-              <div className="life-carousel-body">
-                {title && <h3 className="life-carousel-title">{title}</h3>}
-                <p className="life-carousel-excerpt">{text}</p>
-                {!isPhoto && (
-                  <span className="life-carousel-read">
-                    <span>{isZh ? "阅读随记" : "Read note"}</span>
-                    <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                  </span>
+            return (
+              <button
+                key={post.id}
+                type="button"
+                className={`life-carousel-card apple-carousel-slide${isPhoto ? " is-photo" : " is-note"}`}
+                onClick={onOpenLifeView}
+              >
+                {isPhoto && (
+                  <>
+                    <img
+                      className="life-carousel-bg"
+                      src={thumb}
+                      alt={title || ""}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="life-carousel-scrim" aria-hidden="true" />
+                  </>
                 )}
-              </div>
-            </button>
-          );
-        })}
-      </AppleCarousel>
+
+                <div className="life-carousel-top">
+                  <span className="life-carousel-pill">
+                    <time>{post.date}</time>
+                    {location && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="life-carousel-loc">
+                          <MapPin size={11} strokeWidth={1.8} aria-hidden="true" />
+                          <span>{location}</span>
+                        </span>
+                      </>
+                    )}
+                  </span>
+                  <span className="life-carousel-corner" aria-hidden="true">
+                    <ArrowUpRight size={15} strokeWidth={2} />
+                  </span>
+                </div>
+
+                <div className="life-carousel-body">
+                  {title && <h3 className="life-carousel-title">{title}</h3>}
+                  <p className="life-carousel-excerpt">{text}</p>
+                  {!isPhoto && (
+                    <span className="life-carousel-read">
+                      <span>{isZh ? "阅读随记" : "Read note"}</span>
+                      <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </AppleCarousel>
+      </div>
     </section>
   );
 }

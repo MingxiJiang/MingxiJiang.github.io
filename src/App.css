@@ -27,6 +27,7 @@ video {
   display: flex;
   flex-direction: column;
   background: var(--page-bg);
+  transition: padding-right 300ms var(--ease-apple);
 }
 
 .apple-main {
@@ -36,24 +37,56 @@ video {
   flex-direction: column;
 }
 
-/* ======== Progressive Scroll Reveal (Subtle Studio Restraint) ======== */
+/* ======== View Switch Entrance (Academic <-> Life) ======== */
+@keyframes dayosViewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dayos-view-shell {
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  animation: dayosViewEnter 480ms var(--ease-out-silk);
+}
+
+/* ======== Progressive Scroll Reveal (Repeatable Below-Fold Silk Choreography) ======== */
 html.has-reveal [data-reveal] {
-  opacity: 0.16;
-  transform: translateY(16px);
-  transition:
-    opacity 520ms var(--ease-apple) var(--reveal-delay, 0ms),
-    transform 520ms var(--ease-apple) var(--reveal-delay, 0ms);
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance, 24px), 0) scale(var(--reveal-scale, 1));
+  transition: none;
+  will-change: opacity, transform;
+}
+
+html.has-reveal [data-reveal="plate"] {
+  --reveal-distance: 28px;
+  --reveal-scale: 0.986;
 }
 
 html.has-reveal [data-reveal].is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 640ms var(--ease-out-silk) var(--reveal-delay, 0ms),
+    transform 860ms var(--ease-out-silk) var(--reveal-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dayos-view-shell {
+    animation: none;
+  }
+
   html.has-reveal [data-reveal] {
     opacity: 1;
     transform: none;
+    will-change: auto;
   }
 }
 
@@ -82,13 +115,14 @@ html.has-reveal [data-reveal].is-revealed {
 .apple-band.dayos-dark-curtain {
   background: #000000;
   color: #ffffff;
+  border-top: 1px solid #000000;
   border-radius: 52px 52px 0 0;
   padding: 88px 0 108px;
 }
 
 :root[data-theme="dark"] .apple-band.dayos-dark-curtain {
   background: #000000;
-  border-top: 1px solid #242428;
+  border-top-color: #242428;
 }
 
 .dayos-dark-curtain .card-title {
